@@ -1,0 +1,25 @@
+[0m[[0m[0minfo[0m] [0m[0mFast optimizing C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\target\scala-3.3.4\stocktani-fastopt[0m
+[0m[[0m[0mdebug[0m] [0m[0mLinker: Compute reachability: 1828204 us[0m
+[0m[[0m[0mdebug[0m] [0m[0mLinker: Assemble LinkedClasses: 71986 us[0m
+[0m[[0m[0mdebug[0m] [0m[0mLinker: 1947086 us[0m
+[0m[[0m[0mdebug[0m] [0m[0mOptimizer: Batch mode: true[0m
+[0m[[0m[0mdebug[0m] [0m[0mOptimizer: Incremental part: 231189 us[0m
+[0m[[0m[0mdebug[0m] [0m[0mOptimizer: Elidable constructors: 12815 us[0m
+[0m[[0m[0mdebug[0m] [0m[0mOptimizer: Optimizing 3464 methods.[0m
+[0m[[0m[0mdebug[0m] [0m[0mOptimizer: Optimizer part: 2485021 us[0m
+[0m[[0m[0mdebug[0m] [0m[0mOptimizer: 2749014 us[0m
+[0m[[0m[0mdebug[0m] [0m[0mRefiner: Compute reachability: 220536 us[0m
+[0m[[0m[0mdebug[0m] [0m[0mRefiner: Assemble LinkedClasses: 73052 us[0m
+[0m[[0m[0mdebug[0m] [0m[0mRefiner: 298771 us[0m
+[0m[[0m[0mdebug[0m] [0m[0mModule Splitter: Calculate Dependency Info: 7424 us[0m
+[0m[[0m[0mdebug[0m] [0m[0mModule Splitter: Analyze Modules: 6685 us[0m
+[0m[[0m[0mdebug[0m] [0m[0mModule Splitter: Assemble Modules: 13747 us[0m
+[0m[[0m[0mdebug[0m] [0m[0mModule Splitter: 29923 us[0m
+[0m[[0m[0mdebug[0m] [0m[0mEmitter: Generate Classes: 2939671 us[0m
+[0m[[0m[0mdebug[0m] [0m[0mEmitter: Write trees: 190015 us[0m
+[0m[[0m[0mdebug[0m] [0m[0mEmitter: Class tree cache stats: reused: 0 -- invalidated: 383[0m
+[0m[[0m[0mdebug[0m] [0m[0mEmitter: Method tree cache stats: reused: 0 -- invalidated: 1444[0m
+[0m[[0m[0mdebug[0m] [0m[0mEmitter: Pre prints: 2187[0m
+[0m[[0m[0mdebug[0m] [0m[0mEmitter: 3203140 us[0m
+[0m[[0m[0mdebug[0m] [0m[0mBasicBackend: Write result: 118808 us[0m
+[0m[[0m[0mdebug[0m] [0m[0mBasicBackend: total modules: 1; re-written: 1[0m
