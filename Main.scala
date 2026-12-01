@@ -9,7 +9,6 @@ import stocktani.core.BusinessLogic
 
 object Main:
 
-  // 1. DATA STATUS APLIKASI (State)
   private var currentTab: String = "tab-produk"
   private var searchKeyword: String = ""
   private var activeFilterKey: String = "SEMUA"
@@ -31,9 +30,6 @@ object Main:
   private var products: List[Product] = List.empty
   private var mutations: List[StockMutation] = List.empty
 
-  // =========================================================================
-  // SISTEM PENYIMPANAN LOCALSTORAGE
-  // =========================================================================
   private def saveToStorage(): Unit =
     val pJson = "[" + products.map { p =>
       s"""{"id":"${p.id}","name":"${p.name}","category":"${p.category}","stock":${p.stock},"buyPrice":${p.buyPrice},"sellPrice":${p.sellPrice},"minStock":${p.minStock},"expiryDate":"${p.expiryDate}"}"""
@@ -96,9 +92,6 @@ object Main:
     saveToStorage()
     renderApp()
 
-  // =========================================================================
-  // ENTRY POINT
-  // =========================================================================
   def main(args: Array[String]): Unit =
     dom.window.onload = _ =>
       loadFromStorage()
@@ -211,7 +204,6 @@ object Main:
       }.mkString
 
   private def renderTabProduk(): String =
-    // Hitung otomatis ID berikutnya untuk form
     val autoNextId = BusinessLogic.generateNextProductId(products)
 
     s"""
@@ -306,7 +298,6 @@ object Main:
       </div>
     """
 
-  // TAB 2: MUTASI
   private def renderTabMutasi(): String =
     val options = products.map(p => s"""<option value="${p.id}">${p.name} (Sisa: ${p.stock})</option>""").mkString
     val rows = mutations.map { m =>
@@ -347,7 +338,6 @@ object Main:
       </div>
     """
 
-  // TAB 3: DISKON
   private def renderTabDiskon(): String =
     val rows = products.map { p =>
       val daysLeft = if p.expiryDate.contains("2026-12-05") then 5 else if p.expiryDate.contains("2026-12-10") then 10 else 100
@@ -376,7 +366,6 @@ object Main:
       </div>
     """
 
-  // TAB 4: LABA
   private def renderTabLaba(): String =
     val modal = BusinessLogic.calculateWarehouseAsset(products)
     val omset = BusinessLogic.calculateProjectedRevenueChaining(products, 0)
@@ -395,7 +384,6 @@ object Main:
       </div>
     """
 
-  // EVENT HANDLER
   private def attachDelete(): Unit =
     val btns = document.querySelectorAll(".btn-hapus")
     for i <- 0 until btns.length do
@@ -428,7 +416,6 @@ object Main:
     val btnCloseX = document.getElementById("btn-close-popup-x")
     if btnCloseX != null then btnCloseX.addEventListener("click", _ => { showNotificationPopup = false; renderApp() })
 
-    // Event Tab Produk
     if currentTab == "tab-produk" then
       val search = document.getElementById("input-cari").asInstanceOf[html.Input]
       if search != null then
@@ -453,7 +440,7 @@ object Main:
         formTambah.addEventListener("submit", e => {
           e.preventDefault()
           val newP = Product(
-            id = BusinessLogic.generateNextProductId(products), // ID OTOMATIS DARI SISTEM
+            id = BusinessLogic.generateNextProductId(products),
             name = document.getElementById("p-nama").asInstanceOf[html.Input].value.trim,
             category = document.getElementById("p-kategori").asInstanceOf[html.Select].value,
             stock = document.getElementById("p-stok").asInstanceOf[html.Input].value.toIntOption.getOrElse(0),
@@ -475,7 +462,6 @@ object Main:
 
       attachDelete()
 
-    // Event Tab Mutasi
     if currentTab == "tab-mutasi" then
       val formMut = document.getElementById("form-mutasi")
       if formMut != null then
