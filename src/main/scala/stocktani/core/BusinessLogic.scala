@@ -23,6 +23,27 @@ object BusinessLogic:
     else if daysUntilExpiry <= 30 then 0.15
     else 0.0
 
+  private def toEpochDays(dateStr: String): Option[Long] =
+    dateStr.split("-").toList match
+      case List(yStr, mStr, dStr) =>
+        for
+          y <- yStr.toIntOption
+          m <- mStr.toIntOption
+          d <- dStr.toIntOption
+        yield
+          val yr  = if m <= 2 then y - 1 else y
+          val era = (if yr >= 0 then yr else yr - 399) / 400
+          val yoe = yr - era * 400
+          val doy = (153 * (m + (if m > 2 then -3 else 9)) + 2) / 5 + d - 1
+          val doe = yoe * 365 + yoe / 4 - yoe / 100 + doy
+          era * 146097L + doe - 719468L
+      case _ => None
+
+  def calculateDaysUntilExpiry(todayDate: String, expiryDate: String): Int =
+    (toEpochDays(todayDate), toEpochDays(expiryDate)) match
+      case (Some(today), Some(exp)) => (exp - today).toInt
+      case _                        => 999
+
   def applyDiscount(price: Double, discountRate: Double): Double =
     price * (1.0 - discountRate)
 
