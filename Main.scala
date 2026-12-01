@@ -204,6 +204,7 @@ object Main:
       }.mkString
 
   private def renderTabProduk(): String =
+    // Hitung otomatis ID berikutnya untuk form
     val autoNextId = BusinessLogic.generateNextProductId(products)
 
     s"""
@@ -338,18 +339,31 @@ object Main:
       </div>
     """
 
+  private def getTodayDateString(): String =
+    val now = new js.Date()
+    val y = now.getFullYear().toInt
+    val m = now.getMonth().toInt + 1
+    val d = now.getDate().toInt
+    f"$y%04d-$m%02d-$d%02d"
+
   private def renderTabDiskon(): String =
+    val today = getTodayDateString()
     val rows = products.map { p =>
-      val daysLeft = if p.expiryDate.contains("2026-12-05") then 5 else if p.expiryDate.contains("2026-12-10") then 10 else 100
+      val daysLeft = BusinessLogic.calculateDaysUntilExpiry(today, p.expiryDate)
       val diskonExp = BusinessLogic.calculateExpiryDiscount(daysLeft)
       val diskonBulk = BusinessLogic.calculateBulkDiscount(p.stock, List((10, 0.05), (20, 0.10)))
       val diskonFinal = math.max(diskonExp, diskonBulk)
       val hargaDiskon = BusinessLogic.applyDiscount(p.sellPrice, diskonFinal)
 
+      val badgeText =
+        if daysLeft < 0 then s"Lewat ${math.abs(daysLeft)} hari"
+        else if daysLeft == 0 then "Hari ini!"
+        else s"$daysLeft hari"
+
       s"""<tr>
         <td><b>${p.name}</b></td>
         <td>${p.stock}</td>
-        <td><span class="badge ${if daysLeft <= 14 then "bg-danger" else "bg-info"}">$daysLeft hari</span></td>
+        <td><span class="badge ${if daysLeft <= 14 then "bg-danger" else "bg-info"}">$badgeText</span></td>
         <td class="text-danger fw-bold">${(diskonFinal * 100).toInt}%</td>
         <td>${formatRp(hargaDiskon)}</td>
       </tr>"""
@@ -358,7 +372,7 @@ object Main:
     s"""
       <div class="card p-3 shadow-sm border-0">
         <h6 class="fw-bold text-success mb-2">🏷️ Evaluasi Diskon Otomatis</h6>
-        <p class="small text-muted">Diskon dihitung otomatis berdasarkan tanggal kadaluarsa dan evaluasi kuantitas stok secara rekursif.</p>
+        <p class="small text-muted">Diskon dihitung otomatis berdasarkan tanggal kadaluarsa (per $today) dan evaluasi kuantitas stok secara rekursif.</p>
         <table class="table table-hover small">
           <thead class="table-light"><tr><th>Pupuk</th><th>Sisa Stok</th><th>Kadaluarsa</th><th>Saran Diskon</th><th>Harga Diskon</th></tr></thead>
           <tbody>$rows</tbody>
@@ -440,7 +454,7 @@ object Main:
         formTambah.addEventListener("submit", e => {
           e.preventDefault()
           val newP = Product(
-            id = BusinessLogic.generateNextProductId(products),
+            id = BusinessLogic.generateNextProductId(products), // ID OTOMATIS DARI SISTEM
             name = document.getElementById("p-nama").asInstanceOf[html.Input].value.trim,
             category = document.getElementById("p-kategori").asInstanceOf[html.Select].value,
             stock = document.getElementById("p-stok").asInstanceOf[html.Input].value.toIntOption.getOrElse(0),
