@@ -13,7 +13,7 @@ case class Product(
 
 enum MutationType:
   case In
-  case Out 
+  case Out
 
 case class StockMutation(
   id: String,
@@ -28,5 +28,12 @@ case class ProfitSummary(
   totalAssetValue: Double,
   projectedRevenue: Double,
   grossProfit: Double,
-  netProfitEstimate: Double 
+  netProfitEstimate: Double
+)
+
+case class UserAccount(
+  username: String,
+  password: String,
+  fullName: String,
+  role: String
 )
