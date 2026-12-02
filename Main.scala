@@ -13,6 +13,11 @@ object Main:
   private var searchKeyword: String = ""
   private var activeFilterKey: String = "SEMUA"
   private var showNotificationPopup: Boolean = false
+  private var currentUser: Option[UserAccount] = None
+
+    private val registeredUsers: List[UserAccount] = List(
+    UserAccount("owner", "stocktani123", "Pemilik Toko Pupuk", "Owner")
+  )
 
   private val defaultProducts: List[Product] = List(
     Product("P-01", "Urea Petrokimia 50kg", "Urea", 25, 110000, 130000, 10, "2027-01-15"),
@@ -95,49 +100,100 @@ object Main:
   def main(args: Array[String]): Unit =
     dom.window.onload = _ =>
       loadFromStorage()
-      val hasIssues = products.exists(p => p.stock <= p.minStock)
-      showNotificationPopup = hasIssues
+      val savedUsername = dom.window.localStorage.getItem("stocktani_user")
+      currentUser = Option(savedUsername).flatMap(u => registeredUsers.find(_.username == u))
+      showNotificationPopup = currentUser.isDefined && products.exists(p => p.stock <= p.minStock)
       renderApp()
 
   private def formatRp(amount: Double): String =
     "Rp " + f"$amount%,.0f".replace(',', '.')
 
+  private def getTodayDateString(): String =
+    val now = new js.Date()
+    val y = now.getFullYear().toInt
+    val m = now.getMonth().toInt + 1
+    val d = now.getDate().toInt
+    f"$y%04d-$m%02d-$d%02d"
+
+  private def renderLoginPage(): String =
+    """
+      <div class="row justify-content-center align-items-center" style="min-height: 85vh;">
+        <div class="col-md-5 col-lg-4">
+          <div class="card shadow border-0 overflow-hidden">
+            <div class="card-header bg-success text-white text-center py-4">
+              <h3 class="fw-bold mb-1">🌾 StockTani</h3>
+              <small class="text-white-50">Masuk ke Sistem Manajemen Stok Pupuk</small>
+            </div>
+            <div class="card-body p-4">
+              <div id="login-alert"></div>
+              <form id="form-login">
+                <div class="mb-3">
+                  <label class="form-label small fw-bold">Username</label>
+                  <input id="login-user" type="text" class="form-control" placeholder="Masukkan username" required>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label small fw-bold">Password</label>
+                  <input id="login-pass" type="password" class="form-control" placeholder="Masukkan password" required>
+                </div>
+                <button type="submit" class="btn btn-success w-100 fw-bold">Masuk</button>
+              </form>
+              <div class="alert alert-light border small mt-3 mb-0">
+                <b>Akun Owner:</b> <code>owner</code> / <code>stocktani123</code>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    """
+
   private def renderApp(): Unit =
     val appDiv = document.getElementById("app")
     if appDiv == null then return
 
-    val depleted = products.filter(_.stock == 0)
-    val lowStock = products.filter(p => p.stock > 0 && p.stock <= p.minStock)
-    val totalAlerts = depleted.length + lowStock.length
+    currentUser match
+      case None =>
+        appDiv.innerHTML = renderLoginPage()
+        attachLoginEvents()
 
-    appDiv.innerHTML = s"""
-      <nav class="navbar navbar-dark bg-success shadow-sm rounded-bottom mb-4 px-3 py-2">
-        <span class="navbar-brand fw-bold">🌾 StockTani</span>
-        <div class="d-flex gap-2">
-          <button id="btn-reset-data" class="btn btn-outline-light btn-sm" title="Kembalikan data ke contoh awal">
-            🔄 Reset Demo
-          </button>
-          <button id="btn-open-popup" class="btn btn-warning btn-sm fw-bold">
-            🔔 Notifikasi Stok <span class="badge bg-danger">$totalAlerts</span>
-          </button>
-        </div>
-      </nav>
+      case Some(user) =>
+        val depleted = products.filter(_.stock == 0)
+        val lowStock = products.filter(p => p.stock > 0 && p.stock <= p.minStock)
+        val totalAlerts = depleted.length + lowStock.length
 
-      <div class="btn-group w-100 mb-4 shadow-sm bg-white p-1 rounded">
-        <button id="nav-produk" class="btn ${if currentTab == "tab-produk" then "btn-success" else "btn-light"}">📦 1. Data Produk</button>
-        <button id="nav-mutasi" class="btn ${if currentTab == "tab-mutasi" then "btn-success" else "btn-light"}">🔄 2. Mutasi Stok</button>
-        <button id="nav-diskon" class="btn ${if currentTab == "tab-diskon" then "btn-success" else "btn-light"}">🏷️ 3. Rekomendasi Diskon</button>
-        <button id="nav-laba"   class="btn ${if currentTab == "tab-laba" then "btn-success" else "btn-light"}">📊 4. Estimasi Laba</button>
-      </div>
+        appDiv.innerHTML = s"""
+          <nav class="navbar navbar-dark bg-success shadow-sm rounded-bottom mb-4 px-3 py-2">
+            <div>
+              <span class="navbar-brand fw-bold">🌾 StockTani</span>
+              <span class="badge bg-light text-success ms-1">${user.fullName} (${user.role})</span>
+            </div>
+            <div class="d-flex gap-2">
+              <button id="btn-reset-data" class="btn btn-outline-light btn-sm" title="Kembalikan data ke contoh awal">
+                🔄 Reset Demo
+              </button>
+              <button id="btn-open-popup" class="btn btn-warning btn-sm fw-bold">
+                🔔 Notifikasi Stok <span class="badge bg-danger">$totalAlerts</span>
+              </button>
+              <button id="btn-logout" class="btn btn-danger btn-sm fw-bold">
+                🚪 Keluar
+              </button>
+            </div>
+          </nav>
 
-      <div id="tab-content">
-        ${renderActiveTab()}
-      </div>
+          <div class="btn-group w-100 mb-4 shadow-sm bg-white p-1 rounded">
+            <button id="nav-produk" class="btn ${if currentTab == "tab-produk" then "btn-success" else "btn-light"}">📦 1. Data Produk</button>
+            <button id="nav-mutasi" class="btn ${if currentTab == "tab-mutasi" then "btn-success" else "btn-light"}">🔄 2. Mutasi Stok</button>
+            <button id="nav-diskon" class="btn ${if currentTab == "tab-diskon" then "btn-success" else "btn-light"}">🏷️ 3. Rekomendasi Diskon</button>
+            <button id="nav-laba"   class="btn ${if currentTab == "tab-laba" then "btn-success" else "btn-light"}">📊 4. Estimasi Laba</button>
+          </div>
 
-      ${if showNotificationPopup then renderNotificationPopup(depleted, lowStock) else ""}
-    """
+          <div id="tab-content">
+            ${renderActiveTab()}
+          </div>
 
-    attachEvents()
+          ${if showNotificationPopup then renderNotificationPopup(depleted, lowStock) else ""}
+        """
+
+        attachEvents()
 
   private def renderNotificationPopup(depleted: List[Product], lowStock: List[Product]): String =
     val depletedItems = depleted.map(p => s"<li class='text-danger'>🚨 <b>${p.name}:</b> Stok HABIS (0 sak)! Segera kulakan.</li>").mkString
@@ -204,12 +260,10 @@ object Main:
       }.mkString
 
   private def renderTabProduk(): String =
-    // Hitung otomatis ID berikutnya untuk form
     val autoNextId = BusinessLogic.generateNextProductId(products)
 
     s"""
       <div class="row g-3">
-        <!-- Form Tambah Produk (ID Otomatis) -->
         <div class="col-md-4">
           <div class="card p-3 shadow-sm border-0">
             <h6 class="fw-bold text-success mb-3">➕ Tambah Pupuk Baru</h6>
@@ -262,7 +316,6 @@ object Main:
           </div>
         </div>
 
-        <!-- Tabel Produk & Kotak Pencarian -->
         <div class="col-md-8">
           <div class="card p-3 shadow-sm border-0">
             <div class="d-flex justify-content-between align-items-center mb-3">
@@ -300,6 +353,7 @@ object Main:
     """
 
   private def renderTabMutasi(): String =
+    val today = getTodayDateString()
     val options = products.map(p => s"""<option value="${p.id}">${p.name} (Sisa: ${p.stock})</option>""").mkString
     val rows = mutations.map { m =>
       val nama = products.find(_.id == m.productId).map(_.name).getOrElse(m.productId)
@@ -321,7 +375,7 @@ object Main:
                 </select>
               </div>
               <div class="mb-2"><input id="m-qty" type="number" class="form-control form-control-sm" value="5" min="1" required></div>
-              <div class="mb-2"><input id="m-date" type="date" class="form-control form-control-sm" value="2026-11-30" required></div>
+              <div class="mb-2"><input id="m-date" type="date" class="form-control form-control-sm" value="$today" required></div>
               <div class="mb-3"><input id="m-note" type="text" class="form-control form-control-sm" placeholder="Keterangan / Pembeli" required></div>
               <button type="submit" class="btn btn-success w-100 btn-sm fw-bold">Simpan Mutasi</button>
             </form>
@@ -338,13 +392,6 @@ object Main:
         </div>
       </div>
     """
-
-  private def getTodayDateString(): String =
-    val now = new js.Date()
-    val y = now.getFullYear().toInt
-    val m = now.getMonth().toInt + 1
-    val d = now.getDate().toInt
-    f"$y%04d-$m%02d-$d%02d"
 
   private def renderTabDiskon(): String =
     val today = getTodayDateString()
@@ -398,6 +445,26 @@ object Main:
       </div>
     """
 
+  private def attachLoginEvents(): Unit =
+    val formLogin = document.getElementById("form-login")
+    if formLogin != null then
+      formLogin.addEventListener("submit", e => {
+        e.preventDefault()
+        val username = document.getElementById("login-user").asInstanceOf[html.Input].value
+        val password = document.getElementById("login-pass").asInstanceOf[html.Input].value
+
+        BusinessLogic.authenticate(username, password, registeredUsers) match
+          case Left(err) =>
+            val alertDiv = document.getElementById("login-alert")
+            if alertDiv != null then
+              alertDiv.innerHTML = s"""<div class="alert alert-danger py-2 small">$err</div>"""
+          case Right(user) =>
+            currentUser = Some(user)
+            dom.window.localStorage.setItem("stocktani_user", user.username)
+            showNotificationPopup = products.exists(p => p.stock <= p.minStock)
+            renderApp()
+      })
+
   private def attachDelete(): Unit =
     val btns = document.querySelectorAll(".btn-hapus")
     for i <- 0 until btns.length do
@@ -420,6 +487,13 @@ object Main:
     if btnReset != null then btnReset.addEventListener("click", _ => {
       if dom.window.confirm("Yakin ingin mengembalikan data ke contoh awal?") then
         resetToDefault()
+    })
+
+    val btnLogout = document.getElementById("btn-logout")
+    if btnLogout != null then btnLogout.addEventListener("click", _ => {
+      currentUser = None
+      dom.window.localStorage.removeItem("stocktani_user")
+      renderApp()
     })
 
     val btnOpen = document.getElementById("btn-open-popup")
@@ -454,7 +528,7 @@ object Main:
         formTambah.addEventListener("submit", e => {
           e.preventDefault()
           val newP = Product(
-            id = BusinessLogic.generateNextProductId(products), // ID OTOMATIS DARI SISTEM
+            id = BusinessLogic.generateNextProductId(products),
             name = document.getElementById("p-nama").asInstanceOf[html.Input].value.trim,
             category = document.getElementById("p-kategori").asInstanceOf[html.Select].value,
             stock = document.getElementById("p-stok").asInstanceOf[html.Input].value.toIntOption.getOrElse(0),
