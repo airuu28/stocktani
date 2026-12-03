@@ -93,4 +93,18 @@ object BusinessLogic:
         else
           calculateBulkDiscount(remainingStock, tail, currentMaxDiscount)
 
+  // Pure Function: Verifikasi login menggunakan Either & koleksi fungsional (.find)
+  def authenticate(
+    username: String,
+    password: String,
+    users: List[UserAccount]
+  ): Either[String, UserAccount] =
+    val cleanUser = username.trim
+    if cleanUser.isEmpty || password.isEmpty then
+      Left("Username dan password wajib diisi!")
+    else
+      users
+        .find(u => u.username == cleanUser && u.password == password)
+        .toRight("Username atau password salah!")
+
 end BusinessLogic
