@@ -151,6 +151,13 @@ function $objectClassName(arg0) {
     }
   }
 }
+function $dp_codePointAt__I__I(instance, x0) {
+  if (((typeof instance) === "string")) {
+    return $f_T__codePointAt__I__I(instance, x0);
+  } else {
+    return instance.codePointAt__I__I(x0);
+  }
+}
 function $dp_equals__O__Z(instance, x0) {
   switch ((typeof instance)) {
     case "string": {
@@ -217,6 +224,20 @@ function $dp_indexOf__I__I(instance, x0) {
     return $f_T__indexOf__I__I(instance, x0);
   } else {
     return instance.indexOf__I__I(x0);
+  }
+}
+function $dp_repeat__I__T(instance, x0) {
+  if (((typeof instance) === "string")) {
+    return $f_T__repeat__I__T(instance, x0);
+  } else {
+    return instance.repeat__I__T(x0);
+  }
+}
+function $dp_split__T__I__AT(instance, x0, x1) {
+  if (((typeof instance) === "string")) {
+    return $f_T__split__T__I__AT(instance, x0, x1);
+  } else {
+    return instance.split__T__I__AT(x0, x1);
   }
 }
 function $dp_toString__T(instance) {
@@ -1748,6 +1769,1451 @@ $c_ju_Formatter$LocaleInfo.prototype.constructor = $c_ju_Formatter$LocaleInfo;
 function $h_ju_Formatter$LocaleInfo() {
 }
 $h_ju_Formatter$LocaleInfo.prototype = $c_ju_Formatter$LocaleInfo.prototype;
+function $p_ju_regex_PatternCompiler__parseError__T__E($thiz, desc) {
+  throw new $c_ju_regex_PatternSyntaxException(desc, $thiz.ju_regex_PatternCompiler__f_pattern, $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex);
+}
+function $p_ju_regex_PatternCompiler__processLeadingEmbeddedFlags__V($thiz) {
+  var m = $m_ju_regex_PatternCompiler$().ju_regex_PatternCompiler$__f_java$util$regex$PatternCompiler$$leadingEmbeddedFlagSpecifierRegExp.exec($thiz.ju_regex_PatternCompiler__f_pattern);
+  if ((m !== null)) {
+    var x = m[1];
+    if ((x !== (void 0))) {
+      var t = $as_T(x);
+      var this$3 = $n(t);
+      var end = this$3.length;
+      var i = 0;
+      while ((i < end)) {
+        var value = i;
+        var $x_2 = $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$flags;
+        var $x_1 = $m_ju_regex_PatternCompiler$();
+        var this$5 = $n(t);
+        $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$flags = ($x_2 | $x_1.java$util$regex$PatternCompiler$$charToFlag__C__I($charAt(this$5, value)));
+        i = ((1 + i) | 0);
+      }
+    }
+    if (((256 & $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$flags) !== 0)) {
+      $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$flags = (64 | $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$flags);
+    }
+    var x$1 = m[2];
+    if ((x$1 !== (void 0))) {
+      var t$1 = $as_T(x$1);
+      var this$8 = $n(t$1);
+      var end$1 = this$8.length;
+      var i$1 = 0;
+      while ((i$1 < end$1)) {
+        var value$1 = i$1;
+        var $x_4 = $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$flags;
+        var $x_3 = $m_ju_regex_PatternCompiler$();
+        var this$10 = $n(t$1);
+        $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$flags = ($x_4 & (~$x_3.java$util$regex$PatternCompiler$$charToFlag__C__I($charAt(this$10, value$1))));
+        i$1 = ((1 + i$1) | 0);
+      }
+    }
+    var $x_5 = $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex;
+    var x$2 = m[0];
+    var this$12 = $n($as_T(x$2));
+    $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = (($x_5 + this$12.length) | 0);
+  }
+}
+function $p_ju_regex_PatternCompiler__literal__T__T($thiz, s) {
+  var result = "";
+  var this$1 = $n(s);
+  var len = this$1.length;
+  var i = 0;
+  while ((i !== len)) {
+    var cp = $f_T__codePointAt__I__I($n(s), i);
+    result = (("" + result) + $p_ju_regex_PatternCompiler__literal__I__T($thiz, cp));
+    i = ((i + ((cp >= 65536) ? 2 : 1)) | 0);
+  }
+  return result;
+}
+function $p_ju_regex_PatternCompiler__literal__I__T($thiz, cp) {
+  var s = $m_ju_regex_PatternCompiler$().java$util$regex$PatternCompiler$$codePointToString__I__T(cp);
+  if ((cp < 128)) {
+    switch (cp) {
+      case 94:
+      case 36:
+      case 92:
+      case 46:
+      case 42:
+      case 43:
+      case 63:
+      case 40:
+      case 41:
+      case 91:
+      case 93:
+      case 123:
+      case 125:
+      case 124: {
+        return ("\\" + s);
+        break;
+      }
+      default: {
+        return (((66 & $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$flags) !== 2) ? s : (((cp >= 65) && (cp <= 90)) ? ((("[" + s) + $m_ju_regex_PatternCompiler$().java$util$regex$PatternCompiler$$codePointToString__I__T(((32 + cp) | 0))) + "]") : (((cp >= 97) && (cp <= 122)) ? ((("[" + $m_ju_regex_PatternCompiler$().java$util$regex$PatternCompiler$$codePointToString__I__T((((-32) + cp) | 0))) + s) + "]") : s)));
+      }
+    }
+  } else {
+    return ((((-1024) & cp) === 56320) ? (("(?:" + s) + ")") : s);
+  }
+}
+function $p_ju_regex_PatternCompiler__skipComments__V($thiz) {
+  var pattern = $thiz.ju_regex_PatternCompiler__f_pattern;
+  var this$1 = $n(pattern);
+  var len = this$1.length;
+  while (true) {
+    if (($thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex !== len)) {
+      var this$2 = $n(pattern);
+      var index = $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex;
+      var x1 = $charAt(this$2, index);
+      switch (x1) {
+        case 32:
+        case 9:
+        case 10:
+        case 11:
+        case 12:
+        case 13: {
+          $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = ((1 + $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex) | 0);
+          continue;
+          break;
+        }
+        case 35: {
+          $thiz.java$util$regex$PatternCompiler$$skipSharpComment__V();
+          continue;
+          break;
+        }
+      }
+    }
+    break;
+  }
+}
+function $p_ju_regex_PatternCompiler__compileRepeater__I__T__T($thiz, compiledGroupCountBeforeThisToken, compiledToken) {
+  var pattern = $thiz.ju_regex_PatternCompiler__f_pattern;
+  var this$1 = $n(pattern);
+  var len = this$1.length;
+  var startOfRepeater = $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex;
+  if ((startOfRepeater === len)) {
+    var repeaterDispatchChar = 46;
+  } else {
+    var this$2 = $n(pattern);
+    var repeaterDispatchChar = $charAt(this$2, startOfRepeater);
+  }
+  if (((((repeaterDispatchChar === 63) || (repeaterDispatchChar === 42)) || (repeaterDispatchChar === 43)) || (repeaterDispatchChar === 123))) {
+    var this$3 = $n(compiledToken);
+    var x1 = $charAt(this$3, 0);
+    switch (x1) {
+      case 94:
+      case 36: {
+        var isTokenAnAssertion = true;
+        break;
+      }
+      case 40: {
+        var this$4 = $n(compiledToken);
+        if (($charAt(this$4, 1) === 63)) {
+          var this$5 = $n(compiledToken);
+          var isTokenAnAssertion = ($charAt(this$5, 2) !== 58);
+        } else {
+          var isTokenAnAssertion = false;
+        }
+        break;
+      }
+      case 92: {
+        var this$6 = $n(compiledToken);
+        var c = $charAt(this$6, 1);
+        var isTokenAnAssertion = ((c === 98) || (c === 66));
+        break;
+      }
+      default: {
+        var isTokenAnAssertion = false;
+      }
+    }
+    var wrappedToken = (isTokenAnAssertion ? (("(?:" + compiledToken) + ")") : compiledToken);
+    var baseRepeater = $p_ju_regex_PatternCompiler__parseBaseRepeater__C__T($thiz, repeaterDispatchChar);
+    if (($thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex !== len)) {
+      var this$7 = $n(pattern);
+      var index = $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex;
+      var x1$2 = $charAt(this$7, index);
+      switch (x1$2) {
+        case 43: {
+          $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = ((1 + $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex) | 0);
+          return $p_ju_regex_PatternCompiler__buildPossessiveQuantifier__I__T__T__T($thiz, compiledGroupCountBeforeThisToken, wrappedToken, baseRepeater);
+          break;
+        }
+        case 63: {
+          $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = ((1 + $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex) | 0);
+          return ((("" + wrappedToken) + baseRepeater) + "?");
+          break;
+        }
+        default: {
+          return (("" + wrappedToken) + baseRepeater);
+        }
+      }
+    } else {
+      return (("" + wrappedToken) + baseRepeater);
+    }
+  } else {
+    return compiledToken;
+  }
+}
+function $p_ju_regex_PatternCompiler__parseBaseRepeater__C__T($thiz, repeaterDispatchChar) {
+  var pattern = $thiz.ju_regex_PatternCompiler__f_pattern;
+  var startOfRepeater = $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex;
+  $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = ((1 + $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex) | 0);
+  if ((repeaterDispatchChar === 123)) {
+    var this$1 = $n(pattern);
+    var len = this$1.length;
+    if (($thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex === len)) {
+      var $x_1 = true;
+    } else {
+      var this$2 = $n(pattern);
+      var index = $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex;
+      var c = $charAt(this$2, index);
+      var $x_1 = (!((c >= 48) && (c <= 57)));
+    }
+    if ($x_1) {
+      $p_ju_regex_PatternCompiler__parseError__T__E($thiz, "Illegal repetition");
+    }
+    while (true) {
+      if (($thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex !== len)) {
+        var this$4 = $n(pattern);
+        var index$1 = $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex;
+        var c$1 = $charAt(this$4, index$1);
+        var $x_2 = ((c$1 >= 48) && (c$1 <= 57));
+      } else {
+        var $x_2 = false;
+      }
+      if ($x_2) {
+        $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = ((1 + $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex) | 0);
+      } else {
+        break;
+      }
+    }
+    if (($thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex === len)) {
+      $p_ju_regex_PatternCompiler__parseError__T__E($thiz, "Illegal repetition");
+    }
+    var this$6 = $n(pattern);
+    var index$2 = $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex;
+    if (($charAt(this$6, index$2) === 44)) {
+      $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = ((1 + $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex) | 0);
+      while (true) {
+        if (($thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex !== len)) {
+          var this$7 = $n(pattern);
+          var index$3 = $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex;
+          var c$2 = $charAt(this$7, index$3);
+          var $x_3 = ((c$2 >= 48) && (c$2 <= 57));
+        } else {
+          var $x_3 = false;
+        }
+        if ($x_3) {
+          $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = ((1 + $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex) | 0);
+        } else {
+          break;
+        }
+      }
+    }
+    if (($thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex === len)) {
+      var $x_4 = true;
+    } else {
+      var this$9 = $n(pattern);
+      var index$4 = $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex;
+      var $x_4 = ($charAt(this$9, index$4) !== 125);
+    }
+    if ($x_4) {
+      $p_ju_regex_PatternCompiler__parseError__T__E($thiz, "Illegal repetition");
+    }
+    $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = ((1 + $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex) | 0);
+  }
+  return $as_T(pattern.substring(startOfRepeater, $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex));
+}
+function $p_ju_regex_PatternCompiler__buildPossessiveQuantifier__I__T__T__T($thiz, compiledGroupCountBeforeThisToken, compiledToken, baseRepeater) {
+  var end = $uI($thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$groupNumberMap.length);
+  var i = 0;
+  while ((i < end)) {
+    var value = i;
+    var mapped = $uI($thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$groupNumberMap[value]);
+    if ((mapped > compiledGroupCountBeforeThisToken)) {
+      $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$groupNumberMap[value] = ((1 + mapped) | 0);
+    }
+    i = ((1 + i) | 0);
+  }
+  var amendedToken = $as_T(compiledToken.replace($m_ju_regex_PatternCompiler$().ju_regex_PatternCompiler$__f_java$util$regex$PatternCompiler$$renumberingRegExp, ((arg1$2, arg2$2, arg3$2) => {
+    var arg1 = $as_T(arg1$2);
+    var arg2 = $as_T(arg2$2);
+    var arg3 = $as_T(arg3$2);
+    var this$3 = $n(arg2);
+    if ((((this$3.length % 2) | 0) === 0)) {
+      return arg1;
+    } else {
+      var groupNumber = $uI(parseInt(arg3, 10));
+      return ((groupNumber > compiledGroupCountBeforeThisToken) ? (("" + arg2) + ((1 + groupNumber) | 0)) : arg1);
+    }
+  })));
+  $thiz.ju_regex_PatternCompiler__f_compiledGroupCount = ((1 + $thiz.ju_regex_PatternCompiler__f_compiledGroupCount) | 0);
+  var myGroupNumber = ((1 + compiledGroupCountBeforeThisToken) | 0);
+  return ((((("(?:(?=(" + amendedToken) + baseRepeater) + "))\\") + myGroupNumber) + ")");
+}
+function $p_ju_regex_PatternCompiler__compileEscape__T($thiz) {
+  var pattern = $thiz.ju_regex_PatternCompiler__f_pattern;
+  var this$1 = $n(pattern);
+  var len = this$1.length;
+  if ((((1 + $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex) | 0) === len)) {
+    $p_ju_regex_PatternCompiler__parseError__T__E($thiz, "\\ at end of pattern");
+  }
+  $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = ((1 + $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex) | 0);
+  var this$2 = $n(pattern);
+  var index = $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex;
+  var dispatchChar = $charAt(this$2, index);
+  switch (dispatchChar) {
+    case 100:
+    case 68:
+    case 104:
+    case 72:
+    case 115:
+    case 83:
+    case 118:
+    case 86:
+    case 119:
+    case 87:
+    case 112:
+    case 80: {
+      var cls = $p_ju_regex_PatternCompiler__parsePredefinedCharacterClass__C__ju_regex_PatternCompiler$CompiledCharClass($thiz, dispatchChar);
+      var x1$2 = $n(cls).ju_regex_PatternCompiler$CompiledCharClass__f_kind;
+      switch (x1$2) {
+        case 0: {
+          return (("\\p{" + $n(cls).ju_regex_PatternCompiler$CompiledCharClass__f_data) + "}");
+          break;
+        }
+        case 1: {
+          return (("\\P{" + $n(cls).ju_regex_PatternCompiler$CompiledCharClass__f_data) + "}");
+          break;
+        }
+        case 2: {
+          return (("[" + $n(cls).ju_regex_PatternCompiler$CompiledCharClass__f_data) + "]");
+          break;
+        }
+        case 3: {
+          return $m_ju_regex_PatternCompiler$().java$util$regex$PatternCompiler$$codePointNotAmong__T__T($n(cls).ju_regex_PatternCompiler$CompiledCharClass__f_data);
+          break;
+        }
+        default: {
+          throw new $c_jl_AssertionError(x1$2);
+        }
+      }
+      break;
+    }
+    case 98: {
+      if (($as_T(pattern.substring($thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex, ((4 + $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex) | 0))) === "b{g}")) {
+        $p_ju_regex_PatternCompiler__parseError__T__E($thiz, "\\b{g} is not supported");
+      } else if (((320 & $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$flags) !== 0)) {
+        $thiz.java$util$regex$PatternCompiler$$parseErrorRequireESVersion__T__T__E("\\b with UNICODE_CASE", "2018");
+      } else {
+        $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = ((1 + $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex) | 0);
+        return "\\b";
+      }
+      break;
+    }
+    case 66: {
+      if (((320 & $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$flags) !== 0)) {
+        $thiz.java$util$regex$PatternCompiler$$parseErrorRequireESVersion__T__T__E("\\B with UNICODE_CASE", "2018");
+      } else {
+        $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = ((1 + $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex) | 0);
+        return "\\B";
+      }
+      break;
+    }
+    case 65: {
+      $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = ((1 + $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex) | 0);
+      return "^";
+      break;
+    }
+    case 71: {
+      $p_ju_regex_PatternCompiler__parseError__T__E($thiz, "\\G in the middle of a pattern is not supported");
+      break;
+    }
+    case 90: {
+      $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = ((1 + $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex) | 0);
+      var lineTerminator = (((1 & $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$flags) !== 0) ? "\n" : "(?:\r\n?|[\n\u0085\u2028\u2029])");
+      return (("(?=" + lineTerminator) + "?$)");
+      break;
+    }
+    case 122: {
+      $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = ((1 + $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex) | 0);
+      return "$";
+      break;
+    }
+    case 82: {
+      $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = ((1 + $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex) | 0);
+      return "(?:\r\n|[\n-\r\u0085\u2028\u2029])";
+      break;
+    }
+    case 88: {
+      $p_ju_regex_PatternCompiler__parseError__T__E($thiz, "\\X is not supported");
+      break;
+    }
+    case 49:
+    case 50:
+    case 51:
+    case 52:
+    case 53:
+    case 54:
+    case 55:
+    case 56:
+    case 57: {
+      var start = $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex;
+      var end = ((1 + start) | 0);
+      while (true) {
+        if ((end !== len)) {
+          var this$7 = $n(pattern);
+          var index$1 = end;
+          var c = $charAt(this$7, index$1);
+          var $x_2 = ((c >= 48) && (c <= 57));
+        } else {
+          var $x_2 = false;
+        }
+        if ($x_2) {
+          var s = $as_T(pattern.substring(start, ((1 + end) | 0)));
+          var $x_1 = ($uI(parseInt(s, 10)) <= (((-1) + $uI($thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$groupNumberMap.length)) | 0));
+        } else {
+          var $x_1 = false;
+        }
+        if ($x_1) {
+          end = ((1 + end) | 0);
+        } else {
+          break;
+        }
+      }
+      var groupString = $as_T(pattern.substring(start, end));
+      var groupNumber = $uI(parseInt(groupString, 10));
+      if ((groupNumber > (((-1) + $uI($thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$groupNumberMap.length)) | 0))) {
+        $p_ju_regex_PatternCompiler__parseError__T__E($thiz, (("numbered capturing group <" + groupNumber) + "> does not exist"));
+      }
+      var compiledGroupNumber = $uI($thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$groupNumberMap[groupNumber]);
+      $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = end;
+      return (("(?:\\" + compiledGroupNumber) + ")");
+      break;
+    }
+    case 107: {
+      $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = ((1 + $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex) | 0);
+      if (($thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex === len)) {
+        var $x_3 = true;
+      } else {
+        var this$11 = $n(pattern);
+        var index$2 = $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex;
+        var $x_3 = ($charAt(this$11, index$2) !== 60);
+      }
+      if ($x_3) {
+        $p_ju_regex_PatternCompiler__parseError__T__E($thiz, "\\k is not followed by '<' for named capturing group");
+      }
+      $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = ((1 + $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex) | 0);
+      var groupName = $p_ju_regex_PatternCompiler__parseGroupName__T($thiz);
+      var dict = $thiz.ju_regex_PatternCompiler__f_namedGroups;
+      if ((!$uZ($m_jl_Utils$Cache$().jl_Utils$Cache$__f_safeHasOwnProperty.call(dict, groupName)))) {
+        $p_ju_regex_PatternCompiler__parseError__T__E($thiz, (("named capturing group <" + groupName) + "> does not exit"));
+      }
+      var groupNumber$2 = $uI(dict[groupName]);
+      var compiledGroupNumber$2 = $uI($thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$groupNumberMap[groupNumber$2]);
+      $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = ((1 + $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex) | 0);
+      return (("(?:\\" + compiledGroupNumber$2) + ")");
+      break;
+    }
+    case 81: {
+      var start$2 = ((1 + $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex) | 0);
+      var this$13 = $n(pattern);
+      var end$2 = $uI(this$13.indexOf("\\E", start$2));
+      if ((end$2 < 0)) {
+        var this$14 = $n(pattern);
+        $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = this$14.length;
+        return $p_ju_regex_PatternCompiler__literal__T__T($thiz, $as_T(pattern.substring(start$2)));
+      } else {
+        $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = ((2 + end$2) | 0);
+        return $p_ju_regex_PatternCompiler__literal__T__T($thiz, $as_T(pattern.substring(start$2, end$2)));
+      }
+      break;
+    }
+    default: {
+      return $p_ju_regex_PatternCompiler__literal__I__T($thiz, $p_ju_regex_PatternCompiler__parseSingleCodePointEscape__I($thiz));
+    }
+  }
+}
+function $p_ju_regex_PatternCompiler__parseSingleCodePointEscape__I($thiz) {
+  var pattern = $thiz.ju_regex_PatternCompiler__f_pattern;
+  var x1 = $f_T__codePointAt__I__I($n(pattern), $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex);
+  switch (x1) {
+    case 48: {
+      return $p_ju_regex_PatternCompiler__parseOctalEscape__I($thiz);
+      break;
+    }
+    case 120: {
+      return $p_ju_regex_PatternCompiler__parseHexEscape__I($thiz);
+      break;
+    }
+    case 117: {
+      return $p_ju_regex_PatternCompiler__parseUnicodeHexEscape__I($thiz);
+      break;
+    }
+    case 78: {
+      $p_ju_regex_PatternCompiler__parseError__T__E($thiz, "\\N is not supported");
+      break;
+    }
+    case 97: {
+      $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = ((1 + $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex) | 0);
+      return 7;
+      break;
+    }
+    case 116: {
+      $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = ((1 + $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex) | 0);
+      return 9;
+      break;
+    }
+    case 110: {
+      $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = ((1 + $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex) | 0);
+      return 10;
+      break;
+    }
+    case 102: {
+      $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = ((1 + $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex) | 0);
+      return 12;
+      break;
+    }
+    case 114: {
+      $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = ((1 + $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex) | 0);
+      return 13;
+      break;
+    }
+    case 101: {
+      $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = ((1 + $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex) | 0);
+      return 27;
+      break;
+    }
+    case 99: {
+      $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = ((1 + $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex) | 0);
+      var $x_1 = $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex;
+      var this$1 = $n(pattern);
+      if (($x_1 === this$1.length)) {
+        $p_ju_regex_PatternCompiler__parseError__T__E($thiz, "Illegal control escape sequence");
+      }
+      var cp = $f_T__codePointAt__I__I($n(pattern), $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex);
+      $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = (($thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex + ((cp >= 65536) ? 2 : 1)) | 0);
+      return (64 ^ cp);
+      break;
+    }
+    default: {
+      if ((((x1 >= 65) && (x1 <= 90)) || ((x1 >= 97) && (x1 <= 122)))) {
+        $p_ju_regex_PatternCompiler__parseError__T__E($thiz, "Illegal/unsupported escape sequence");
+      }
+      $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = (($thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex + ((x1 >= 65536) ? 2 : 1)) | 0);
+      return x1;
+    }
+  }
+}
+function $p_ju_regex_PatternCompiler__parseOctalEscape__I($thiz) {
+  var pattern = $thiz.ju_regex_PatternCompiler__f_pattern;
+  var this$1 = $n(pattern);
+  var len = this$1.length;
+  var start = $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex;
+  if ((((1 + start) | 0) < len)) {
+    var this$2 = $n(pattern);
+    var index = ((1 + start) | 0);
+    var d1 = (((-48) + $charAt(this$2, index)) | 0);
+  } else {
+    var d1 = (-1);
+  }
+  if (((d1 < 0) || (d1 > 7))) {
+    $p_ju_regex_PatternCompiler__parseError__T__E($thiz, "Illegal octal escape sequence");
+  }
+  if ((((2 + start) | 0) < len)) {
+    var this$3 = $n(pattern);
+    var index$1 = ((2 + start) | 0);
+    var d2 = (((-48) + $charAt(this$3, index$1)) | 0);
+  } else {
+    var d2 = (-1);
+  }
+  if (((d2 < 0) || (d2 > 7))) {
+    $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = ((2 + $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex) | 0);
+    return d1;
+  } else if ((d1 > 3)) {
+    $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = ((3 + $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex) | 0);
+    return (((d1 << 3) + d2) | 0);
+  } else {
+    if ((((3 + start) | 0) < len)) {
+      var this$4 = $n(pattern);
+      var index$2 = ((3 + start) | 0);
+      var d3 = (((-48) + $charAt(this$4, index$2)) | 0);
+    } else {
+      var d3 = (-1);
+    }
+    if (((d3 < 0) || (d3 > 7))) {
+      $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = ((3 + $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex) | 0);
+      return (((d1 << 3) + d2) | 0);
+    } else {
+      $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = ((4 + $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex) | 0);
+      return (((((d1 << 6) + (d2 << 3)) | 0) + d3) | 0);
+    }
+  }
+}
+function $p_ju_regex_PatternCompiler__parseHexEscape__I($thiz) {
+  var pattern = $thiz.ju_regex_PatternCompiler__f_pattern;
+  var this$1 = $n(pattern);
+  var len = this$1.length;
+  var start = ((1 + $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex) | 0);
+  if ((start !== len)) {
+    var this$2 = $n(pattern);
+    var $x_1 = ($charAt(this$2, start) === 123);
+  } else {
+    var $x_1 = false;
+  }
+  if ($x_1) {
+    var innerStart = ((1 + start) | 0);
+    var this$3 = $n(pattern);
+    var innerEnd = $uI(this$3.indexOf("}", innerStart));
+    if ((innerEnd < 0)) {
+      $p_ju_regex_PatternCompiler__parseError__T__E($thiz, "Unclosed hexadecimal escape sequence");
+    }
+    var cp = $p_ju_regex_PatternCompiler__parseHexCodePoint__I__I__T__I($thiz, innerStart, innerEnd, "hexadecimal");
+    $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = ((1 + innerEnd) | 0);
+    return cp;
+  } else {
+    var cp$2 = $p_ju_regex_PatternCompiler__parseHexCodePoint__I__I__T__I($thiz, start, ((2 + start) | 0), "hexadecimal");
+    $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = ((2 + start) | 0);
+    return cp$2;
+  }
+}
+function $p_ju_regex_PatternCompiler__parseUnicodeHexEscape__I($thiz) {
+  var pattern = $thiz.ju_regex_PatternCompiler__f_pattern;
+  var start = ((1 + $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex) | 0);
+  var end = ((4 + start) | 0);
+  var codeUnit = $p_ju_regex_PatternCompiler__parseHexCodePoint__I__I__T__I($thiz, start, end, "Unicode");
+  $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = end;
+  var lowStart = ((2 + end) | 0);
+  var lowEnd = ((4 + lowStart) | 0);
+  if (((((-1024) & codeUnit) === 55296) && ($as_T(pattern.substring(end, lowStart)) === "\\u"))) {
+    var low = $p_ju_regex_PatternCompiler__parseHexCodePoint__I__I__T__I($thiz, lowStart, lowEnd, "Unicode");
+    if ((((-1024) & low) === 56320)) {
+      $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = lowEnd;
+      return ((((64 + (1023 & codeUnit)) | 0) << 10) | (1023 & low));
+    } else {
+      return codeUnit;
+    }
+  } else {
+    return codeUnit;
+  }
+}
+function $p_ju_regex_PatternCompiler__parseHexCodePoint__I__I__T__I($thiz, start, end, nameForError) {
+  var pattern = $thiz.ju_regex_PatternCompiler__f_pattern;
+  var this$1 = $n(pattern);
+  var len = this$1.length;
+  if (((start === end) || (end > len))) {
+    $p_ju_regex_PatternCompiler__parseError__T__E($thiz, (("Illegal " + nameForError) + " escape sequence"));
+  }
+  var i = start;
+  while ((i < end)) {
+    var value = i;
+    var this$4 = $n(pattern);
+    var c = $charAt(this$4, value);
+    if ((!((((c >= 48) && (c <= 57)) || ((c >= 65) && (c <= 70))) || ((c >= 97) && (c <= 102))))) {
+      $p_ju_regex_PatternCompiler__parseError__T__E($thiz, (("Illegal " + nameForError) + " escape sequence"));
+    }
+    i = ((1 + i) | 0);
+  }
+  if ((((end - start) | 0) > 6)) {
+    var cp = 1114112;
+  } else {
+    var s = $as_T(pattern.substring(start, end));
+    var cp = $uI(parseInt(s, 16));
+  }
+  if ((cp > 1114111)) {
+    $p_ju_regex_PatternCompiler__parseError__T__E($thiz, "Hexadecimal codepoint is too big");
+  }
+  return cp;
+}
+function $p_ju_regex_PatternCompiler__parsePredefinedCharacterClass__C__ju_regex_PatternCompiler$CompiledCharClass($thiz, dispatchChar) {
+  $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = ((1 + $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex) | 0);
+  switch (dispatchChar) {
+    case 100:
+    case 68: {
+      var positive = $m_ju_regex_PatternCompiler$().ju_regex_PatternCompiler$__f_java$util$regex$PatternCompiler$$ASCIIDigit;
+      break;
+    }
+    case 104:
+    case 72: {
+      var positive = $m_ju_regex_PatternCompiler$().ju_regex_PatternCompiler$__f_java$util$regex$PatternCompiler$$UniversalHorizontalWhiteSpace;
+      break;
+    }
+    case 115:
+    case 83: {
+      var positive = $m_ju_regex_PatternCompiler$().ju_regex_PatternCompiler$__f_java$util$regex$PatternCompiler$$ASCIIWhiteSpace;
+      break;
+    }
+    case 118:
+    case 86: {
+      var positive = $m_ju_regex_PatternCompiler$().ju_regex_PatternCompiler$__f_java$util$regex$PatternCompiler$$UniversalVerticalWhiteSpace;
+      break;
+    }
+    case 119:
+    case 87: {
+      var positive = $m_ju_regex_PatternCompiler$().ju_regex_PatternCompiler$__f_java$util$regex$PatternCompiler$$ASCIIWordChar;
+      break;
+    }
+    case 112:
+    case 80: {
+      var positive = $p_ju_regex_PatternCompiler__parsePCharacterClass__ju_regex_PatternCompiler$CompiledCharClass($thiz);
+      break;
+    }
+    default: {
+      var positive;
+      throw new $c_jl_AssertionError($bC(dispatchChar));
+    }
+  }
+  return ((dispatchChar >= 97) ? positive : $n(positive).negated__ju_regex_PatternCompiler$CompiledCharClass());
+}
+function $p_ju_regex_PatternCompiler__parsePCharacterClass__ju_regex_PatternCompiler$CompiledCharClass($thiz) {
+  var pattern = $thiz.ju_regex_PatternCompiler__f_pattern;
+  var this$1 = $n(pattern);
+  var len = this$1.length;
+  var start = $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex;
+  if ((start === len)) {
+    var property = "?";
+  } else {
+    var this$2 = $n(pattern);
+    if (($charAt(this$2, start) === 123)) {
+      var innerStart = ((1 + start) | 0);
+      var this$3 = $n(pattern);
+      var innerEnd = $uI(this$3.indexOf("}", innerStart));
+      if ((innerEnd < 0)) {
+        $p_ju_regex_PatternCompiler__parseError__T__E($thiz, "Unclosed character family");
+      }
+      $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = innerEnd;
+      var property = $as_T(pattern.substring(innerStart, innerEnd));
+    } else {
+      var property = $as_T(pattern.substring(start, ((1 + start) | 0)));
+    }
+  }
+  var dict = $m_ju_regex_PatternCompiler$().ju_regex_PatternCompiler$__f_java$util$regex$PatternCompiler$$asciiPOSIXCharacterClasses;
+  if ((!$uZ($m_jl_Utils$Cache$().jl_Utils$Cache$__f_safeHasOwnProperty.call(dict, property)))) {
+    $thiz.java$util$regex$PatternCompiler$$parseErrorRequireESVersion__T__T__E("Unicode character family", "2018");
+  }
+  var property2 = ((((66 & $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$flags) === 2) && ((property === "Lower") || (property === "Upper"))) ? "Alpha" : property);
+  var dict$1 = $m_ju_regex_PatternCompiler$().ju_regex_PatternCompiler$__f_java$util$regex$PatternCompiler$$asciiPOSIXCharacterClasses;
+  var result = $as_ju_regex_PatternCompiler$CompiledCharClass(dict$1[property2]);
+  $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = ((1 + $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex) | 0);
+  return result;
+}
+function $p_ju_regex_PatternCompiler__compileCharacterClass__T($thiz) {
+  var pattern = $thiz.ju_regex_PatternCompiler__f_pattern;
+  var this$1 = $n(pattern);
+  var len = this$1.length;
+  $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = ((1 + $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex) | 0);
+  if (($thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex !== len)) {
+    var this$2 = $n(pattern);
+    var index = $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex;
+    var isNegated = ($charAt(this$2, index) === 94);
+  } else {
+    var isNegated = false;
+  }
+  if (isNegated) {
+    $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = ((1 + $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex) | 0);
+  }
+  var builder = new $c_ju_regex_PatternCompiler$CharacterClassBuilder(((66 & $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$flags) === 2), isNegated);
+  while (($thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex !== len)) {
+    var x1 = $f_T__codePointAt__I__I($n(pattern), $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex);
+    matchResult: {
+      switch (x1) {
+        case 93: {
+          $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = ((1 + $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex) | 0);
+          return builder.finish__T();
+          break;
+        }
+        case 38: {
+          $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = ((1 + $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex) | 0);
+          if (($thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex !== len)) {
+            var this$3 = $n(pattern);
+            var index$1 = $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex;
+            var $x_1 = ($charAt(this$3, index$1) === 38);
+          } else {
+            var $x_1 = false;
+          }
+          if ($x_1) {
+            $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = ((1 + $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex) | 0);
+            builder.startNewConjunct__V();
+            break matchResult;
+          } else {
+            $p_ju_regex_PatternCompiler__processRangeOrSingleCodePoint$1__I__I__T__ju_regex_PatternCompiler$CharacterClassBuilder__V($thiz, 38, len, pattern, builder);
+            break matchResult;
+          }
+          break;
+        }
+        case 91: {
+          var cls = $p_ju_regex_PatternCompiler__compileCharacterClass__T($thiz);
+          $p_ju_regex_PatternCompiler$CharacterClassBuilder__addAlternative__T__V(builder, cls);
+          break matchResult;
+          break;
+        }
+        case 92: {
+          $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = ((1 + $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex) | 0);
+          if (($thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex === len)) {
+            $p_ju_regex_PatternCompiler__parseError__T__E($thiz, "Illegal escape sequence");
+          }
+          var this$4 = $n(pattern);
+          var index$2 = $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex;
+          var c2 = $charAt(this$4, index$2);
+          switch (c2) {
+            case 100:
+            case 68:
+            case 104:
+            case 72:
+            case 115:
+            case 83:
+            case 118:
+            case 86:
+            case 119:
+            case 87:
+            case 112:
+            case 80: {
+              builder.addCharacterClass__ju_regex_PatternCompiler$CompiledCharClass__V($p_ju_regex_PatternCompiler__parsePredefinedCharacterClass__C__ju_regex_PatternCompiler$CompiledCharClass($thiz, c2));
+              break matchResult;
+              break;
+            }
+            case 81: {
+              $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = ((1 + $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex) | 0);
+              var this$5 = $n(pattern);
+              var fromIndex = $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex;
+              var end = $uI(this$5.indexOf("\\E", fromIndex));
+              if ((end < 0)) {
+                $p_ju_regex_PatternCompiler__parseError__T__E($thiz, "Unclosed character class");
+              }
+              builder.addCodePointsInString__T__I__I__V(pattern, $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex, end);
+              $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = ((2 + end) | 0);
+              break matchResult;
+              break;
+            }
+            default: {
+              $p_ju_regex_PatternCompiler__processRangeOrSingleCodePoint$1__I__I__T__ju_regex_PatternCompiler$CharacterClassBuilder__V($thiz, $p_ju_regex_PatternCompiler__parseSingleCodePointEscape__I($thiz), len, pattern, builder);
+              break matchResult;
+            }
+          }
+          break;
+        }
+        case 32:
+        case 9:
+        case 10:
+        case 11:
+        case 12:
+        case 13: {
+          if (((4 & $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$flags) !== 0)) {
+            $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = ((1 + $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex) | 0);
+            break matchResult;
+          }
+          break;
+        }
+        case 35: {
+          if (((4 & $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$flags) !== 0)) {
+            $thiz.java$util$regex$PatternCompiler$$skipSharpComment__V();
+            break matchResult;
+          }
+          break;
+        }
+      }
+      $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = (($thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex + ((x1 >= 65536) ? 2 : 1)) | 0);
+      $p_ju_regex_PatternCompiler__processRangeOrSingleCodePoint$1__I__I__T__ju_regex_PatternCompiler$CharacterClassBuilder__V($thiz, x1, len, pattern, builder);
+    }
+  }
+  $p_ju_regex_PatternCompiler__parseError__T__E($thiz, "Unclosed character class");
+}
+function $p_ju_regex_PatternCompiler__compileGroup__T($thiz) {
+  var pattern = $thiz.ju_regex_PatternCompiler__f_pattern;
+  var this$1 = $n(pattern);
+  var len = this$1.length;
+  var start = $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex;
+  if ((((1 + start) | 0) === len)) {
+    var $x_1 = true;
+  } else {
+    var this$2 = $n(pattern);
+    var index = ((1 + start) | 0);
+    var $x_1 = ($charAt(this$2, index) !== 63);
+  }
+  if ($x_1) {
+    $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = ((1 + start) | 0);
+    $thiz.ju_regex_PatternCompiler__f_compiledGroupCount = ((1 + $thiz.ju_regex_PatternCompiler__f_compiledGroupCount) | 0);
+    $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$groupNumberMap.push($thiz.ju_regex_PatternCompiler__f_compiledGroupCount);
+    return (("(" + $thiz.java$util$regex$PatternCompiler$$compileTopLevelOrInsideGroup__Z__T(true)) + ")");
+  } else {
+    if ((((2 + start) | 0) === len)) {
+      $p_ju_regex_PatternCompiler__parseError__T__E($thiz, "Unclosed group");
+    }
+    var this$3 = $n(pattern);
+    var index$1 = ((2 + start) | 0);
+    var c1 = $charAt(this$3, index$1);
+    if ((((c1 === 58) || (c1 === 61)) || (c1 === 33))) {
+      $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = ((3 + start) | 0);
+      return ((("" + $as_T(pattern.substring(start, ((3 + start) | 0)))) + $thiz.java$util$regex$PatternCompiler$$compileTopLevelOrInsideGroup__Z__T(true)) + ")");
+    } else if ((c1 === 60)) {
+      if ((((3 + start) | 0) === len)) {
+        $p_ju_regex_PatternCompiler__parseError__T__E($thiz, "Unclosed group");
+      }
+      var this$4 = $n(pattern);
+      var index$2 = ((3 + start) | 0);
+      var c2 = $charAt(this$4, index$2);
+      if ((((c2 >= 65) && (c2 <= 90)) || ((c2 >= 97) && (c2 <= 122)))) {
+        $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = ((3 + start) | 0);
+        var name = $p_ju_regex_PatternCompiler__parseGroupName__T($thiz);
+        var dict = $thiz.ju_regex_PatternCompiler__f_namedGroups;
+        if ($uZ($m_jl_Utils$Cache$().jl_Utils$Cache$__f_safeHasOwnProperty.call(dict, name))) {
+          $p_ju_regex_PatternCompiler__parseError__T__E($thiz, (("named capturing group <" + name) + "> is already defined"));
+        }
+        $thiz.ju_regex_PatternCompiler__f_compiledGroupCount = ((1 + $thiz.ju_regex_PatternCompiler__f_compiledGroupCount) | 0);
+        $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$groupNumberMap.push($thiz.ju_regex_PatternCompiler__f_compiledGroupCount);
+        var dict$1 = $thiz.ju_regex_PatternCompiler__f_namedGroups;
+        var value = (((-1) + $uI($thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$groupNumberMap.length)) | 0);
+        dict$1[name] = value;
+        $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = ((1 + $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex) | 0);
+        return (("(" + $thiz.java$util$regex$PatternCompiler$$compileTopLevelOrInsideGroup__Z__T(true)) + ")");
+      } else {
+        if (((c2 !== 61) && (c2 !== 33))) {
+          $p_ju_regex_PatternCompiler__parseError__T__E($thiz, "Unknown look-behind group");
+        }
+        $thiz.java$util$regex$PatternCompiler$$parseErrorRequireESVersion__T__T__E("Look-behind group", "2018");
+      }
+    } else if ((c1 === 62)) {
+      $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = ((3 + start) | 0);
+      $thiz.ju_regex_PatternCompiler__f_compiledGroupCount = ((1 + $thiz.ju_regex_PatternCompiler__f_compiledGroupCount) | 0);
+      var groupNumber = $thiz.ju_regex_PatternCompiler__f_compiledGroupCount;
+      return (((("(?:(?=(" + $thiz.java$util$regex$PatternCompiler$$compileTopLevelOrInsideGroup__Z__T(true)) + "))\\") + groupNumber) + ")");
+    } else {
+      $p_ju_regex_PatternCompiler__parseError__T__E($thiz, "Embedded flag expression in the middle of a pattern is not supported");
+    }
+  }
+}
+function $p_ju_regex_PatternCompiler__parseGroupName__T($thiz) {
+  var pattern = $thiz.ju_regex_PatternCompiler__f_pattern;
+  var this$1 = $n(pattern);
+  var len = this$1.length;
+  var start = $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex;
+  while (true) {
+    if (($thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex !== len)) {
+      var this$2 = $n(pattern);
+      var index = $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex;
+      var c = $charAt(this$2, index);
+      var $x_1 = ((((c >= 65) && (c <= 90)) || ((c >= 97) && (c <= 122))) || ((c >= 48) && (c <= 57)));
+    } else {
+      var $x_1 = false;
+    }
+    if ($x_1) {
+      $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = ((1 + $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex) | 0);
+    } else {
+      break;
+    }
+  }
+  if (($thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex === len)) {
+    var $x_2 = true;
+  } else {
+    var this$4 = $n(pattern);
+    var index$1 = $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex;
+    var $x_2 = ($charAt(this$4, index$1) !== 62);
+  }
+  if ($x_2) {
+    $p_ju_regex_PatternCompiler__parseError__T__E($thiz, "named capturing group is missing trailing '>'");
+  }
+  return $as_T(pattern.substring(start, $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex));
+}
+function $p_ju_regex_PatternCompiler__processRangeOrSingleCodePoint$1__I__I__T__ju_regex_PatternCompiler$CharacterClassBuilder__V($thiz, startCodePoint, len$2, pattern$3, builder$1) {
+  if (((4 & $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$flags) !== 0)) {
+    $p_ju_regex_PatternCompiler__skipComments__V($thiz);
+  }
+  if (($thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex !== len$2)) {
+    var this$1 = $n(pattern$3);
+    var index = $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex;
+    var $x_1 = ($charAt(this$1, index) === 45);
+  } else {
+    var $x_1 = false;
+  }
+  if ($x_1) {
+    $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = ((1 + $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex) | 0);
+    if (((4 & $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$flags) !== 0)) {
+      $p_ju_regex_PatternCompiler__skipComments__V($thiz);
+    }
+    if (($thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex === len$2)) {
+      $p_ju_regex_PatternCompiler__parseError__T__E($thiz, "Unclosed character class");
+    }
+    var cpEnd = $f_T__codePointAt__I__I($n(pattern$3), $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex);
+    if (((cpEnd === 91) || (cpEnd === 93))) {
+      $n(builder$1).addSingleCodePoint__I__V(startCodePoint);
+      $n(builder$1).addSingleCodePoint__I__V(45);
+    } else {
+      $thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = (($thiz.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex + ((cpEnd >= 65536) ? 2 : 1)) | 0);
+      var endCodePoint = ((cpEnd === 92) ? $p_ju_regex_PatternCompiler__parseSingleCodePointEscape__I($thiz) : cpEnd);
+      if ((endCodePoint < startCodePoint)) {
+        $p_ju_regex_PatternCompiler__parseError__T__E($thiz, "Illegal character range");
+      }
+      $n(builder$1).addCodePointRange__I__I__V(startCodePoint, endCodePoint);
+    }
+  } else {
+    $n(builder$1).addSingleCodePoint__I__V(startCodePoint);
+  }
+}
+/** @constructor */
+function $c_ju_regex_PatternCompiler(pattern, flags) {
+  this.ju_regex_PatternCompiler__f_pattern = null;
+  this.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$flags = 0;
+  this.ju_regex_PatternCompiler__f_sticky = false;
+  this.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = 0;
+  this.ju_regex_PatternCompiler__f_compiledGroupCount = 0;
+  this.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$groupNumberMap = null;
+  this.ju_regex_PatternCompiler__f_namedGroups = null;
+  this.ju_regex_PatternCompiler__f_pattern = pattern;
+  this.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$flags = flags;
+  this.ju_regex_PatternCompiler__f_sticky = false;
+  this.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = 0;
+  this.ju_regex_PatternCompiler__f_compiledGroupCount = 0;
+  this.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$groupNumberMap = [0];
+  this.ju_regex_PatternCompiler__f_namedGroups = ({});
+}
+$c_ju_regex_PatternCompiler.prototype = new $h_O();
+$c_ju_regex_PatternCompiler.prototype.constructor = $c_ju_regex_PatternCompiler;
+/** @constructor */
+function $h_ju_regex_PatternCompiler() {
+}
+$h_ju_regex_PatternCompiler.prototype = $c_ju_regex_PatternCompiler.prototype;
+$c_ju_regex_PatternCompiler.prototype.compile__ju_regex_Pattern = (function() {
+  if (((256 & this.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$flags) !== 0)) {
+    this.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$flags = (64 | this.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$flags);
+  }
+  var isLiteral = ((16 & this.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$flags) !== 0);
+  if ((!isLiteral)) {
+    $p_ju_regex_PatternCompiler__processLeadingEmbeddedFlags__V(this);
+  }
+  if (((128 & this.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$flags) !== 0)) {
+    $p_ju_regex_PatternCompiler__parseError__T__E(this, "CANON_EQ is not supported");
+  }
+  if (((8 & this.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$flags) !== 0)) {
+    this.java$util$regex$PatternCompiler$$parseErrorRequireESVersion__T__T__E("MULTILINE", "2018");
+  }
+  if (((256 & this.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$flags) !== 0)) {
+    this.java$util$regex$PatternCompiler$$parseErrorRequireESVersion__T__T__E("UNICODE_CHARACTER_CLASS", "2018");
+  }
+  if (isLiteral) {
+    var jsPattern = $p_ju_regex_PatternCompiler__literal__T__T(this, this.ju_regex_PatternCompiler__f_pattern);
+  } else {
+    if (($as_T(this.ju_regex_PatternCompiler__f_pattern.substring(this.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex, ((2 + this.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex) | 0))) === "\\G")) {
+      this.ju_regex_PatternCompiler__f_sticky = true;
+      this.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = ((2 + this.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex) | 0);
+    }
+    var jsPattern = this.java$util$regex$PatternCompiler$$compileTopLevelOrInsideGroup__Z__T(false);
+  }
+  var baseJSFlags = ($m_ju_regex_PatternCompiler$().ju_regex_PatternCompiler$__f_java$util$regex$PatternCompiler$$_supportsDotAll ? "us" : "u");
+  var jsFlags = (((66 & this.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$flags) === 66) ? (baseJSFlags + "i") : baseJSFlags);
+  return new $c_ju_regex_Pattern(this.ju_regex_PatternCompiler__f_pattern, this.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$flags, jsPattern, jsFlags, this.ju_regex_PatternCompiler__f_sticky, (((-1) + $uI(this.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$groupNumberMap.length)) | 0), this.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$groupNumberMap, this.ju_regex_PatternCompiler__f_namedGroups);
+});
+$c_ju_regex_PatternCompiler.prototype.java$util$regex$PatternCompiler$$parseErrorRequireESVersion__T__T__E = (function(purpose, es) {
+  $p_ju_regex_PatternCompiler__parseError__T__E(this, (((((((purpose + " is not supported because it requires RegExp features of ECMAScript ") + es) + ".\n") + ((("If you only target environments with ES" + es) + "+, you can enable ES") + es)) + " features with\n") + ("  scalaJSLinkerConfig ~= { _.withESFeatures(_.withESVersion(ESVersion.ES" + es)) + ")) }\nor an equivalent configuration depending on your build tool."));
+});
+$c_ju_regex_PatternCompiler.prototype.java$util$regex$PatternCompiler$$compileTopLevelOrInsideGroup__Z__T = (function(insideGroup) {
+  var pattern = this.ju_regex_PatternCompiler__f_pattern;
+  var this$1 = $n(pattern);
+  var len = this$1.length;
+  var result = "";
+  while ((this.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex !== len)) {
+    var dispatchCP = $f_T__codePointAt__I__I($n(pattern), this.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex);
+    matchResult: {
+      switch (dispatchCP) {
+        case 41: {
+          if ((!insideGroup)) {
+            $p_ju_regex_PatternCompiler__parseError__T__E(this, "Unmatched closing ')'");
+          }
+          this.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = ((1 + this.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex) | 0);
+          return result;
+          break;
+        }
+        case 124: {
+          if ((this.ju_regex_PatternCompiler__f_sticky && (!insideGroup))) {
+            $p_ju_regex_PatternCompiler__parseError__T__E(this, "\\G is not supported when there is an alternative at the top level");
+          }
+          this.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = ((1 + this.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex) | 0);
+          result = (result + "|");
+          break matchResult;
+          break;
+        }
+        case 32:
+        case 9:
+        case 10:
+        case 11:
+        case 12:
+        case 13: {
+          if (((4 & this.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$flags) !== 0)) {
+            this.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = ((1 + this.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex) | 0);
+            break matchResult;
+          }
+          break;
+        }
+        case 35: {
+          if (((4 & this.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$flags) !== 0)) {
+            this.java$util$regex$PatternCompiler$$skipSharpComment__V();
+            break matchResult;
+          }
+          break;
+        }
+        case 63:
+        case 42:
+        case 43:
+        case 123: {
+          $p_ju_regex_PatternCompiler__parseError__T__E(this, (("Dangling meta character '" + $m_ju_regex_PatternCompiler$().java$util$regex$PatternCompiler$$codePointToString__I__T(dispatchCP)) + "'"));
+          break;
+        }
+      }
+      var compiledGroupCountBeforeThisToken = this.ju_regex_PatternCompiler__f_compiledGroupCount;
+      switch (dispatchCP) {
+        case 92: {
+          var compiledToken = $p_ju_regex_PatternCompiler__compileEscape__T(this);
+          break;
+        }
+        case 91: {
+          var compiledToken = $p_ju_regex_PatternCompiler__compileCharacterClass__T(this);
+          break;
+        }
+        case 40: {
+          var compiledToken = $p_ju_regex_PatternCompiler__compileGroup__T(this);
+          break;
+        }
+        case 94: {
+          this.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = ((1 + this.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex) | 0);
+          var compiledToken = "^";
+          break;
+        }
+        case 36: {
+          this.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = ((1 + this.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex) | 0);
+          var compiledToken = "$";
+          break;
+        }
+        case 46: {
+          this.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = ((1 + this.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex) | 0);
+          var rejected = (((32 & this.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$flags) !== 0) ? "" : (((1 & this.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$flags) !== 0) ? "\n" : "\n\r\u0085\u2028\u2029"));
+          var compiledToken = $m_ju_regex_PatternCompiler$().java$util$regex$PatternCompiler$$codePointNotAmong__T__T(rejected);
+          break;
+        }
+        default: {
+          this.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = ((this.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex + ((dispatchCP >= 65536) ? 2 : 1)) | 0);
+          var compiledToken = $p_ju_regex_PatternCompiler__literal__I__T(this, dispatchCP);
+        }
+      }
+      result = (("" + result) + $p_ju_regex_PatternCompiler__compileRepeater__I__T__T(this, compiledGroupCountBeforeThisToken, compiledToken));
+    }
+  }
+  if (insideGroup) {
+    $p_ju_regex_PatternCompiler__parseError__T__E(this, "Unclosed group");
+  }
+  return result;
+});
+$c_ju_regex_PatternCompiler.prototype.java$util$regex$PatternCompiler$$skipSharpComment__V = (function() {
+  var pattern = this.ju_regex_PatternCompiler__f_pattern;
+  var this$1 = $n(pattern);
+  var len = this$1.length;
+  while (true) {
+    if ((this.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex !== len)) {
+      var this$2 = $n(pattern);
+      var index = this.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex;
+      var c = $charAt(this$2, index);
+      var $x_1 = (!(((((c === 10) || (c === 13)) || (c === 133)) || (c === 8232)) || (c === 8233)));
+    } else {
+      var $x_1 = false;
+    }
+    if ($x_1) {
+      this.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex = ((1 + this.ju_regex_PatternCompiler__f_java$util$regex$PatternCompiler$$pIndex) | 0);
+    } else {
+      break;
+    }
+  }
+});
+var $d_ju_regex_PatternCompiler = new $TypeData().initClass($c_ju_regex_PatternCompiler, "java.util.regex.PatternCompiler", ({
+  ju_regex_PatternCompiler: 1
+}));
+function $p_ju_regex_PatternCompiler$__featureTest__T__Z($thiz, flags) {
+  try {
+    new RegExp("", flags);
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+/** @constructor */
+function $c_ju_regex_PatternCompiler$() {
+  this.ju_regex_PatternCompiler$__f_java$util$regex$PatternCompiler$$leadingEmbeddedFlagSpecifierRegExp = null;
+  this.ju_regex_PatternCompiler$__f_java$util$regex$PatternCompiler$$renumberingRegExp = null;
+  this.ju_regex_PatternCompiler$__f_java$util$regex$PatternCompiler$$_supportsUnicode = false;
+  this.ju_regex_PatternCompiler$__f_java$util$regex$PatternCompiler$$_supportsSticky = false;
+  this.ju_regex_PatternCompiler$__f_java$util$regex$PatternCompiler$$_supportsDotAll = false;
+  this.ju_regex_PatternCompiler$__f_java$util$regex$PatternCompiler$$ASCIIDigit = null;
+  this.ju_regex_PatternCompiler$__f_java$util$regex$PatternCompiler$$UnicodeDigit = null;
+  this.ju_regex_PatternCompiler$__f_java$util$regex$PatternCompiler$$UniversalHorizontalWhiteSpace = null;
+  this.ju_regex_PatternCompiler$__f_java$util$regex$PatternCompiler$$ASCIIWhiteSpace = null;
+  this.ju_regex_PatternCompiler$__f_java$util$regex$PatternCompiler$$UnicodeWhitespace = null;
+  this.ju_regex_PatternCompiler$__f_java$util$regex$PatternCompiler$$UniversalVerticalWhiteSpace = null;
+  this.ju_regex_PatternCompiler$__f_java$util$regex$PatternCompiler$$ASCIIWordChar = null;
+  this.ju_regex_PatternCompiler$__f_java$util$regex$PatternCompiler$$UnicodeWordChar = null;
+  this.ju_regex_PatternCompiler$__f_java$util$regex$PatternCompiler$$asciiPOSIXCharacterClasses = null;
+  this.ju_regex_PatternCompiler$__f_java$util$regex$PatternCompiler$$scriptCanonicalizeRegExp = null;
+  $n_ju_regex_PatternCompiler$ = this;
+  this.ju_regex_PatternCompiler$__f_java$util$regex$PatternCompiler$$leadingEmbeddedFlagSpecifierRegExp = new RegExp("^\\(\\?([idmsuxU]*)(?:-([idmsuxU]*))?\\)");
+  this.ju_regex_PatternCompiler$__f_java$util$regex$PatternCompiler$$renumberingRegExp = new RegExp("(\\\\+)(\\d+)", "g");
+  this.ju_regex_PatternCompiler$__f_java$util$regex$PatternCompiler$$_supportsUnicode = true;
+  this.ju_regex_PatternCompiler$__f_java$util$regex$PatternCompiler$$_supportsSticky = true;
+  this.ju_regex_PatternCompiler$__f_java$util$regex$PatternCompiler$$_supportsDotAll = $p_ju_regex_PatternCompiler$__featureTest__T__Z(this, "us");
+  $p_ju_regex_PatternCompiler$__featureTest__T__Z(this, "d");
+  this.ju_regex_PatternCompiler$__f_java$util$regex$PatternCompiler$$ASCIIDigit = new $c_ju_regex_PatternCompiler$CompiledCharClass(2, "0-9");
+  this.ju_regex_PatternCompiler$__f_java$util$regex$PatternCompiler$$UnicodeDigit = new $c_ju_regex_PatternCompiler$CompiledCharClass(0, "Nd");
+  this.ju_regex_PatternCompiler$__f_java$util$regex$PatternCompiler$$UniversalHorizontalWhiteSpace = new $c_ju_regex_PatternCompiler$CompiledCharClass(2, "\t \u00a0\u1680\u180e\u2000-\u200a\u202f\u205f\u3000");
+  this.ju_regex_PatternCompiler$__f_java$util$regex$PatternCompiler$$ASCIIWhiteSpace = new $c_ju_regex_PatternCompiler$CompiledCharClass(2, "\t-\r ");
+  this.ju_regex_PatternCompiler$__f_java$util$regex$PatternCompiler$$UnicodeWhitespace = new $c_ju_regex_PatternCompiler$CompiledCharClass(0, "White_Space");
+  this.ju_regex_PatternCompiler$__f_java$util$regex$PatternCompiler$$UniversalVerticalWhiteSpace = new $c_ju_regex_PatternCompiler$CompiledCharClass(2, "\n-\r\u0085\u2028\u2029");
+  this.ju_regex_PatternCompiler$__f_java$util$regex$PatternCompiler$$ASCIIWordChar = new $c_ju_regex_PatternCompiler$CompiledCharClass(2, "a-zA-Z_0-9");
+  this.ju_regex_PatternCompiler$__f_java$util$regex$PatternCompiler$$UnicodeWordChar = new $c_ju_regex_PatternCompiler$CompiledCharClass(2, "\\p{Alphabetic}\\p{Mn}\\p{Me}\\p{Mc}\\p{Nd}\\p{Pc}\\p{Join_Control}");
+  var r = ({});
+  var value = new $c_ju_regex_PatternCompiler$CompiledCharClass(2, "a-z");
+  r.Lower = value;
+  var value$1 = new $c_ju_regex_PatternCompiler$CompiledCharClass(2, "A-Z");
+  r.Upper = value$1;
+  var value$2 = new $c_ju_regex_PatternCompiler$CompiledCharClass(2, "\u0000-\u007f");
+  r.ASCII = value$2;
+  var value$3 = new $c_ju_regex_PatternCompiler$CompiledCharClass(2, "A-Za-z");
+  r.Alpha = value$3;
+  var value$4 = new $c_ju_regex_PatternCompiler$CompiledCharClass(2, "0-9");
+  r.Digit = value$4;
+  var value$5 = new $c_ju_regex_PatternCompiler$CompiledCharClass(2, "0-9A-Za-z");
+  r.Alnum = value$5;
+  var value$6 = new $c_ju_regex_PatternCompiler$CompiledCharClass(2, "!-/:-@[-`{-~");
+  r.Punct = value$6;
+  var value$7 = new $c_ju_regex_PatternCompiler$CompiledCharClass(2, "!-~");
+  r.Graph = value$7;
+  var value$8 = new $c_ju_regex_PatternCompiler$CompiledCharClass(2, " -~");
+  r.Print = value$8;
+  var value$9 = new $c_ju_regex_PatternCompiler$CompiledCharClass(2, "\t ");
+  r.Blank = value$9;
+  var value$10 = new $c_ju_regex_PatternCompiler$CompiledCharClass(2, "\u0000-\u001f\u007f");
+  r.Cntrl = value$10;
+  var value$11 = new $c_ju_regex_PatternCompiler$CompiledCharClass(2, "0-9A-Fa-f");
+  r.XDigit = value$11;
+  var value$12 = new $c_ju_regex_PatternCompiler$CompiledCharClass(2, "\t-\r ");
+  r.Space = value$12;
+  this.ju_regex_PatternCompiler$__f_java$util$regex$PatternCompiler$$asciiPOSIXCharacterClasses = r;
+  this.ju_regex_PatternCompiler$__f_java$util$regex$PatternCompiler$$scriptCanonicalizeRegExp = new RegExp("(?:^|_)[a-z]", "g");
+}
+$c_ju_regex_PatternCompiler$.prototype = new $h_O();
+$c_ju_regex_PatternCompiler$.prototype.constructor = $c_ju_regex_PatternCompiler$;
+/** @constructor */
+function $h_ju_regex_PatternCompiler$() {
+}
+$h_ju_regex_PatternCompiler$.prototype = $c_ju_regex_PatternCompiler$.prototype;
+$c_ju_regex_PatternCompiler$.prototype.compile__T__I__ju_regex_Pattern = (function(regex, flags) {
+  return new $c_ju_regex_PatternCompiler(regex, flags).compile__ju_regex_Pattern();
+});
+$c_ju_regex_PatternCompiler$.prototype.java$util$regex$PatternCompiler$$charToFlag__C__I = (function(c) {
+  switch (c) {
+    case 105: {
+      return 2;
+      break;
+    }
+    case 100: {
+      return 1;
+      break;
+    }
+    case 109: {
+      return 8;
+      break;
+    }
+    case 115: {
+      return 32;
+      break;
+    }
+    case 117: {
+      return 64;
+      break;
+    }
+    case 120: {
+      return 4;
+      break;
+    }
+    case 85: {
+      return 256;
+      break;
+    }
+    default: {
+      throw $ct_jl_IllegalArgumentException__T__(new $c_jl_IllegalArgumentException(), "bad in-pattern flag");
+    }
+  }
+});
+$c_ju_regex_PatternCompiler$.prototype.java$util$regex$PatternCompiler$$codePointNotAmong__T__T = (function(characters) {
+  return ((characters !== "") ? (("[^" + characters) + "]") : ($m_ju_regex_PatternCompiler$().ju_regex_PatternCompiler$__f_java$util$regex$PatternCompiler$$_supportsDotAll ? "." : "[\\d\\D]"));
+});
+$c_ju_regex_PatternCompiler$.prototype.java$util$regex$PatternCompiler$$codePointToString__I__T = (function(codePoint) {
+  return $as_T(String.fromCodePoint(codePoint));
+});
+var $d_ju_regex_PatternCompiler$ = new $TypeData().initClass($c_ju_regex_PatternCompiler$, "java.util.regex.PatternCompiler$", ({
+  ju_regex_PatternCompiler$: 1
+}));
+var $n_ju_regex_PatternCompiler$;
+function $m_ju_regex_PatternCompiler$() {
+  if ((!$n_ju_regex_PatternCompiler$)) {
+    $n_ju_regex_PatternCompiler$ = new $c_ju_regex_PatternCompiler$();
+  }
+  return $n_ju_regex_PatternCompiler$;
+}
+function $p_ju_regex_PatternCompiler$CharacterClassBuilder__addAlternative__T__V($thiz, alt) {
+  if (($thiz.ju_regex_PatternCompiler$CharacterClassBuilder__f_thisConjunct === "")) {
+    $thiz.ju_regex_PatternCompiler$CharacterClassBuilder__f_thisConjunct = alt;
+  } else {
+    $thiz.ju_regex_PatternCompiler$CharacterClassBuilder__f_thisConjunct = (($thiz.ju_regex_PatternCompiler$CharacterClassBuilder__f_thisConjunct + "|") + alt);
+  }
+}
+function $p_ju_regex_PatternCompiler$CharacterClassBuilder__conjunctResult__T($thiz) {
+  if ($thiz.ju_regex_PatternCompiler$CharacterClassBuilder__f_isNegated) {
+    var negThisSegment = $m_ju_regex_PatternCompiler$().java$util$regex$PatternCompiler$$codePointNotAmong__T__T($thiz.ju_regex_PatternCompiler$CharacterClassBuilder__f_thisSegment);
+    return (($thiz.ju_regex_PatternCompiler$CharacterClassBuilder__f_thisConjunct === "") ? negThisSegment : (((("(?:(?!" + $thiz.ju_regex_PatternCompiler$CharacterClassBuilder__f_thisConjunct) + ")") + negThisSegment) + ")"));
+  } else {
+    return (($thiz.ju_regex_PatternCompiler$CharacterClassBuilder__f_thisSegment === "") ? (($thiz.ju_regex_PatternCompiler$CharacterClassBuilder__f_thisConjunct === "") ? "[^\\d\\D]" : (("(?:" + $thiz.ju_regex_PatternCompiler$CharacterClassBuilder__f_thisConjunct) + ")")) : (($thiz.ju_regex_PatternCompiler$CharacterClassBuilder__f_thisConjunct === "") ? (("[" + $thiz.ju_regex_PatternCompiler$CharacterClassBuilder__f_thisSegment) + "]") : (((("(?:" + $thiz.ju_regex_PatternCompiler$CharacterClassBuilder__f_thisConjunct) + "|[") + $thiz.ju_regex_PatternCompiler$CharacterClassBuilder__f_thisSegment) + "])")));
+  }
+}
+function $p_ju_regex_PatternCompiler$CharacterClassBuilder__literalCodePoint__I__T($thiz, codePoint) {
+  var s = $m_ju_regex_PatternCompiler$().java$util$regex$PatternCompiler$$codePointToString__I__T(codePoint);
+  return (((((codePoint === 93) || (codePoint === 92)) || (codePoint === 45)) || (codePoint === 94)) ? ("\\" + s) : s);
+}
+/** @constructor */
+function $c_ju_regex_PatternCompiler$CharacterClassBuilder(asciiCaseInsensitive, isNegated) {
+  this.ju_regex_PatternCompiler$CharacterClassBuilder__f_asciiCaseInsensitive = false;
+  this.ju_regex_PatternCompiler$CharacterClassBuilder__f_isNegated = false;
+  this.ju_regex_PatternCompiler$CharacterClassBuilder__f_conjunction = null;
+  this.ju_regex_PatternCompiler$CharacterClassBuilder__f_thisConjunct = null;
+  this.ju_regex_PatternCompiler$CharacterClassBuilder__f_thisSegment = null;
+  this.ju_regex_PatternCompiler$CharacterClassBuilder__f_asciiCaseInsensitive = asciiCaseInsensitive;
+  this.ju_regex_PatternCompiler$CharacterClassBuilder__f_isNegated = isNegated;
+  this.ju_regex_PatternCompiler$CharacterClassBuilder__f_conjunction = "";
+  this.ju_regex_PatternCompiler$CharacterClassBuilder__f_thisConjunct = "";
+  this.ju_regex_PatternCompiler$CharacterClassBuilder__f_thisSegment = "";
+}
+$c_ju_regex_PatternCompiler$CharacterClassBuilder.prototype = new $h_O();
+$c_ju_regex_PatternCompiler$CharacterClassBuilder.prototype.constructor = $c_ju_regex_PatternCompiler$CharacterClassBuilder;
+/** @constructor */
+function $h_ju_regex_PatternCompiler$CharacterClassBuilder() {
+}
+$h_ju_regex_PatternCompiler$CharacterClassBuilder.prototype = $c_ju_regex_PatternCompiler$CharacterClassBuilder.prototype;
+$c_ju_regex_PatternCompiler$CharacterClassBuilder.prototype.finish__T = (function() {
+  var conjunct = $p_ju_regex_PatternCompiler$CharacterClassBuilder__conjunctResult__T(this);
+  return ((this.ju_regex_PatternCompiler$CharacterClassBuilder__f_conjunction === "") ? conjunct : ((("(?:" + this.ju_regex_PatternCompiler$CharacterClassBuilder__f_conjunction) + conjunct) + ")"));
+});
+$c_ju_regex_PatternCompiler$CharacterClassBuilder.prototype.startNewConjunct__V = (function() {
+  var conjunct = $p_ju_regex_PatternCompiler$CharacterClassBuilder__conjunctResult__T(this);
+  this.ju_regex_PatternCompiler$CharacterClassBuilder__f_conjunction = (this.ju_regex_PatternCompiler$CharacterClassBuilder__f_conjunction + (this.ju_regex_PatternCompiler$CharacterClassBuilder__f_isNegated ? (conjunct + "|") : (("(?=" + conjunct) + ")")));
+  this.ju_regex_PatternCompiler$CharacterClassBuilder__f_thisConjunct = "";
+  this.ju_regex_PatternCompiler$CharacterClassBuilder__f_thisSegment = "";
+});
+$c_ju_regex_PatternCompiler$CharacterClassBuilder.prototype.addCharacterClass__ju_regex_PatternCompiler$CompiledCharClass__V = (function(cls) {
+  var x1 = $n(cls).ju_regex_PatternCompiler$CompiledCharClass__f_kind;
+  switch (x1) {
+    case 0: {
+      this.ju_regex_PatternCompiler$CharacterClassBuilder__f_thisSegment = ((this.ju_regex_PatternCompiler$CharacterClassBuilder__f_thisSegment + ("\\p{" + $n(cls).ju_regex_PatternCompiler$CompiledCharClass__f_data)) + "}");
+      break;
+    }
+    case 1: {
+      this.ju_regex_PatternCompiler$CharacterClassBuilder__f_thisSegment = ((this.ju_regex_PatternCompiler$CharacterClassBuilder__f_thisSegment + ("\\P{" + $n(cls).ju_regex_PatternCompiler$CompiledCharClass__f_data)) + "}");
+      break;
+    }
+    case 2: {
+      this.ju_regex_PatternCompiler$CharacterClassBuilder__f_thisSegment = (("" + this.ju_regex_PatternCompiler$CharacterClassBuilder__f_thisSegment) + $n(cls).ju_regex_PatternCompiler$CompiledCharClass__f_data);
+      break;
+    }
+    case 3: {
+      $p_ju_regex_PatternCompiler$CharacterClassBuilder__addAlternative__T__V(this, $m_ju_regex_PatternCompiler$().java$util$regex$PatternCompiler$$codePointNotAmong__T__T($n(cls).ju_regex_PatternCompiler$CompiledCharClass__f_data));
+      break;
+    }
+    default: {
+      throw new $c_jl_AssertionError(x1);
+    }
+  }
+});
+$c_ju_regex_PatternCompiler$CharacterClassBuilder.prototype.addCodePointsInString__T__I__I__V = (function(str, start, end) {
+  var i = start;
+  while ((i !== end)) {
+    var codePoint = $f_T__codePointAt__I__I($n(str), i);
+    this.addSingleCodePoint__I__V(codePoint);
+    i = ((i + ((codePoint >= 65536) ? 2 : 1)) | 0);
+  }
+});
+$c_ju_regex_PatternCompiler$CharacterClassBuilder.prototype.addSingleCodePoint__I__V = (function(codePoint) {
+  var s = $p_ju_regex_PatternCompiler$CharacterClassBuilder__literalCodePoint__I__T(this, codePoint);
+  if ((((-1024) & codePoint) === 56320)) {
+    this.ju_regex_PatternCompiler$CharacterClassBuilder__f_thisSegment = (("" + s) + this.ju_regex_PatternCompiler$CharacterClassBuilder__f_thisSegment);
+  } else {
+    this.ju_regex_PatternCompiler$CharacterClassBuilder__f_thisSegment = (("" + this.ju_regex_PatternCompiler$CharacterClassBuilder__f_thisSegment) + s);
+  }
+  if (this.ju_regex_PatternCompiler$CharacterClassBuilder__f_asciiCaseInsensitive) {
+    if (((codePoint >= 65) && (codePoint <= 90))) {
+      this.ju_regex_PatternCompiler$CharacterClassBuilder__f_thisSegment = (("" + this.ju_regex_PatternCompiler$CharacterClassBuilder__f_thisSegment) + $m_ju_regex_PatternCompiler$().java$util$regex$PatternCompiler$$codePointToString__I__T(((32 + codePoint) | 0)));
+    } else if (((codePoint >= 97) && (codePoint <= 122))) {
+      this.ju_regex_PatternCompiler$CharacterClassBuilder__f_thisSegment = (("" + this.ju_regex_PatternCompiler$CharacterClassBuilder__f_thisSegment) + $m_ju_regex_PatternCompiler$().java$util$regex$PatternCompiler$$codePointToString__I__T((((-32) + codePoint) | 0)));
+    }
+  }
+});
+$c_ju_regex_PatternCompiler$CharacterClassBuilder.prototype.addCodePointRange__I__I__V = (function(startCodePoint, endCodePoint) {
+  var s = (($p_ju_regex_PatternCompiler$CharacterClassBuilder__literalCodePoint__I__T(this, startCodePoint) + "-") + $p_ju_regex_PatternCompiler$CharacterClassBuilder__literalCodePoint__I__T(this, endCodePoint));
+  if ((((-1024) & startCodePoint) === 56320)) {
+    this.ju_regex_PatternCompiler$CharacterClassBuilder__f_thisSegment = (s + this.ju_regex_PatternCompiler$CharacterClassBuilder__f_thisSegment);
+  } else {
+    this.ju_regex_PatternCompiler$CharacterClassBuilder__f_thisSegment = (this.ju_regex_PatternCompiler$CharacterClassBuilder__f_thisSegment + s);
+  }
+  if (this.ju_regex_PatternCompiler$CharacterClassBuilder__f_asciiCaseInsensitive) {
+    var start = ((startCodePoint > 65) ? startCodePoint : 65);
+    var end = ((endCodePoint < 90) ? endCodePoint : 90);
+    if ((start <= end)) {
+      var $x_1 = this.ju_regex_PatternCompiler$CharacterClassBuilder__f_thisSegment;
+      var start$1 = ((32 + start) | 0);
+      var end$1 = ((32 + end) | 0);
+      this.ju_regex_PatternCompiler$CharacterClassBuilder__f_thisSegment = ($x_1 + (($p_ju_regex_PatternCompiler$CharacterClassBuilder__literalCodePoint__I__T(this, start$1) + "-") + $p_ju_regex_PatternCompiler$CharacterClassBuilder__literalCodePoint__I__T(this, end$1)));
+    }
+    var start$2 = ((startCodePoint > 97) ? startCodePoint : 97);
+    var end$2 = ((endCodePoint < 122) ? endCodePoint : 122);
+    if ((start$2 <= end$2)) {
+      var $x_2 = this.ju_regex_PatternCompiler$CharacterClassBuilder__f_thisSegment;
+      var start$3 = (((-32) + start$2) | 0);
+      var end$3 = (((-32) + end$2) | 0);
+      this.ju_regex_PatternCompiler$CharacterClassBuilder__f_thisSegment = ($x_2 + (($p_ju_regex_PatternCompiler$CharacterClassBuilder__literalCodePoint__I__T(this, start$3) + "-") + $p_ju_regex_PatternCompiler$CharacterClassBuilder__literalCodePoint__I__T(this, end$3)));
+    }
+  }
+});
+var $d_ju_regex_PatternCompiler$CharacterClassBuilder = new $TypeData().initClass($c_ju_regex_PatternCompiler$CharacterClassBuilder, "java.util.regex.PatternCompiler$CharacterClassBuilder", ({
+  ju_regex_PatternCompiler$CharacterClassBuilder: 1
+}));
+function $p_ju_regex_PatternCompiler$CompiledCharClass__negated$lzycompute__ju_regex_PatternCompiler$CompiledCharClass($thiz) {
+  if ((!$thiz.ju_regex_PatternCompiler$CompiledCharClass__f_bitmap$0)) {
+    $thiz.ju_regex_PatternCompiler$CompiledCharClass__f_negated = new $c_ju_regex_PatternCompiler$CompiledCharClass((1 ^ $thiz.ju_regex_PatternCompiler$CompiledCharClass__f_kind), $thiz.ju_regex_PatternCompiler$CompiledCharClass__f_data);
+    $thiz.ju_regex_PatternCompiler$CompiledCharClass__f_bitmap$0 = true;
+  }
+  return $thiz.ju_regex_PatternCompiler$CompiledCharClass__f_negated;
+}
+/** @constructor */
+function $c_ju_regex_PatternCompiler$CompiledCharClass(kind, data) {
+  this.ju_regex_PatternCompiler$CompiledCharClass__f_negated = null;
+  this.ju_regex_PatternCompiler$CompiledCharClass__f_kind = 0;
+  this.ju_regex_PatternCompiler$CompiledCharClass__f_data = null;
+  this.ju_regex_PatternCompiler$CompiledCharClass__f_bitmap$0 = false;
+  this.ju_regex_PatternCompiler$CompiledCharClass__f_kind = kind;
+  this.ju_regex_PatternCompiler$CompiledCharClass__f_data = data;
+}
+$c_ju_regex_PatternCompiler$CompiledCharClass.prototype = new $h_O();
+$c_ju_regex_PatternCompiler$CompiledCharClass.prototype.constructor = $c_ju_regex_PatternCompiler$CompiledCharClass;
+/** @constructor */
+function $h_ju_regex_PatternCompiler$CompiledCharClass() {
+}
+$h_ju_regex_PatternCompiler$CompiledCharClass.prototype = $c_ju_regex_PatternCompiler$CompiledCharClass.prototype;
+$c_ju_regex_PatternCompiler$CompiledCharClass.prototype.negated__ju_regex_PatternCompiler$CompiledCharClass = (function() {
+  return ((!this.ju_regex_PatternCompiler$CompiledCharClass__f_bitmap$0) ? $p_ju_regex_PatternCompiler$CompiledCharClass__negated$lzycompute__ju_regex_PatternCompiler$CompiledCharClass(this) : this.ju_regex_PatternCompiler$CompiledCharClass__f_negated);
+});
+function $as_ju_regex_PatternCompiler$CompiledCharClass(obj) {
+  return (((obj instanceof $c_ju_regex_PatternCompiler$CompiledCharClass) || (obj === null)) ? obj : $throwClassCastException(obj, "java.util.regex.PatternCompiler$CompiledCharClass"));
+}
+function $isArrayOf_ju_regex_PatternCompiler$CompiledCharClass(obj, depth) {
+  return (!(!(((obj && obj.$classData) && (obj.$classData.arrayDepth === depth)) && obj.$classData.arrayBase.ancestors.ju_regex_PatternCompiler$CompiledCharClass)));
+}
+function $asArrayOf_ju_regex_PatternCompiler$CompiledCharClass(obj, depth) {
+  return (($isArrayOf_ju_regex_PatternCompiler$CompiledCharClass(obj, depth) || (obj === null)) ? obj : $throwArrayCastException(obj, "Ljava.util.regex.PatternCompiler$CompiledCharClass;", depth));
+}
+var $d_ju_regex_PatternCompiler$CompiledCharClass = new $TypeData().initClass($c_ju_regex_PatternCompiler$CompiledCharClass, "java.util.regex.PatternCompiler$CompiledCharClass", ({
+  ju_regex_PatternCompiler$CompiledCharClass: 1
+}));
 /** @constructor */
 function $c_RTLong(lo, hi) {
   this.RTLong__f_lo = 0;
@@ -2253,6 +3719,9 @@ function $m_s_Array$EmptyArrays$() {
     $n_s_Array$EmptyArrays$ = new $c_s_Array$EmptyArrays$();
   }
   return $n_s_Array$EmptyArrays$;
+}
+function $f_F1__andThen__F1__F1($thiz, g) {
+  return new $c_sjsr_AnonFunction1(((x$2$2) => $n(g).apply__O__O($thiz.apply__O__O(x$2$2))));
 }
 function $is_F1(obj) {
   return (!(!((obj && obj.$classData) && obj.$classData.ancestors.F1)));
@@ -4382,150 +5851,171 @@ function $p_Lstocktani_Main$__formatRp__D__T($thiz, amount) {
   var this$1 = $n($m_sc_StringOps$().format$extension__T__sci_Seq__T("%,.0f", $m_sr_ScalaRunTime$().genericWrapArray__O__sci_ArraySeq(new $ac_O([amount]))));
   return ("Rp " + $as_T(this$1.split(",").join(".")));
 }
+function $p_Lstocktani_Main$__getTodayDateString__T($thiz) {
+  var now = new Date();
+  var y = $doubleToInt($uD(now.getFullYear()));
+  var m = ((1 + $doubleToInt($uD(now.getMonth()))) | 0);
+  var d = $doubleToInt($uD(now.getDate()));
+  return $m_sc_StringOps$().format$extension__T__sci_Seq__T("%04d-%02d-%02d", $m_sr_ScalaRunTime$().genericWrapArray__O__sci_ArraySeq(new $ac_O([y, m, d])));
+}
 function $p_Lstocktani_Main$__renderApp__V($thiz) {
   var appDiv = document.getElementById("app");
   if ((appDiv === null)) {
     return (void 0);
   }
-  var this$1 = $n($thiz.Lstocktani_Main$__f_products);
-  var f = ((_$2) => {
-    var _$2$1 = $as_Lstocktani_model_Product(_$2);
-    return ($n(_$2$1).Lstocktani_model_Product__f_stock === 0);
-  });
-  var l = this$1;
-  block: {
-    var result;
-    while (true) {
-      if ($n(l).isEmpty__Z()) {
-        var result = $m_sci_Nil$();
-        break;
-      } else {
-        var h = $n(l).head__O();
-        var t = $as_sci_List($n(l).tail__O());
-        if (($uZ(f(h)) === false)) {
-          l = t;
-          continue;
-        }
-        var start = l;
-        var remaining = t;
+  matchResult1: {
+    var x1 = $thiz.Lstocktani_Main$__f_currentUser;
+    var x = $m_s_None$();
+    if ((x === x1)) {
+      appDiv.innerHTML = "\r\n      <div class=\"row justify-content-center align-items-center\" style=\"min-height: 85vh;\">\r\n        <div class=\"col-md-5 col-lg-4\">\r\n          <div class=\"card shadow border-0 overflow-hidden\">\r\n            <div class=\"card-header bg-success text-white text-center py-4\">\r\n              <h3 class=\"fw-bold mb-1\">\ud83c\udf3e StockTani</h3>\r\n              <small class=\"text-white-50\">Masuk ke Sistem Manajemen Stok Pupuk</small>\r\n            </div>\r\n            <div class=\"card-body p-4\">\r\n              <div id=\"login-alert\"></div>\r\n              <form id=\"form-login\">\r\n                <div class=\"mb-3\">\r\n                  <label class=\"form-label small fw-bold\">Username</label>\r\n                  <input id=\"login-user\" type=\"text\" class=\"form-control\" placeholder=\"Masukkan username\" required>\r\n                </div>\r\n                <div class=\"mb-3\">\r\n                  <label class=\"form-label small fw-bold\">Password</label>\r\n                  <input id=\"login-pass\" type=\"password\" class=\"form-control\" placeholder=\"Masukkan password\" required>\r\n                </div>\r\n                <button type=\"submit\" class=\"btn btn-success w-100 fw-bold\">Masuk</button>\r\n              </form>\r\n              <div class=\"alert alert-light border small mt-3 mb-0\">\r\n                <b>Akun Owner:</b> <code>owner</code> / <code>stocktani123</code>\r\n              </div>\r\n            </div>\r\n          </div>\r\n        </div>\r\n      </div>\r\n    ";
+      $p_Lstocktani_Main$__attachLoginEvents__V($thiz);
+      break matchResult1;
+    }
+    if ((x1 instanceof $c_s_Some)) {
+      var user = $as_Lstocktani_model_UserAccount($n($as_s_Some(x1)).s_Some__f_value);
+      var this$1 = $n($thiz.Lstocktani_Main$__f_products);
+      var f = ((_$3) => {
+        var _$3$1 = $as_Lstocktani_model_Product(_$3);
+        return ($n(_$3$1).Lstocktani_model_Product__f_stock === 0);
+      });
+      var l = this$1;
+      block: {
+        var result;
         while (true) {
-          if ($n(remaining).isEmpty__Z()) {
-            var result = start;
-            break block;
+          if ($n(l).isEmpty__Z()) {
+            var result = $m_sci_Nil$();
+            break;
           } else {
-            var x = $n(remaining).head__O();
-            if (($uZ(f(x)) !== false)) {
-              remaining = $as_sci_List($n(remaining).tail__O());
+            var h = $n(l).head__O();
+            var t = $as_sci_List($n(l).tail__O());
+            if (($uZ(f(h)) === false)) {
+              l = t;
               continue;
             }
-            var firstMiss = remaining;
-            var newHead = new $c_sci_$colon$colon($n(start).head__O(), $m_sci_Nil$());
-            var toProcess = $as_sci_List($n(start).tail__O());
-            var currentLast = newHead;
-            while ((toProcess !== firstMiss)) {
-              var newElem = new $c_sci_$colon$colon($n(toProcess).head__O(), $m_sci_Nil$());
-              $n(currentLast).sci_$colon$colon__f_next = newElem;
-              currentLast = newElem;
-              toProcess = $as_sci_List($n(toProcess).tail__O());
-            }
-            var next = $as_sci_List($n(firstMiss).tail__O());
-            var nextToCopy = next;
-            while ((!$n(next).isEmpty__Z())) {
-              var head = $n(next).head__O();
-              if (($uZ(f(head)) !== false)) {
-                next = $as_sci_List($n(next).tail__O());
+            var start = l;
+            var remaining = t;
+            while (true) {
+              if ($n(remaining).isEmpty__Z()) {
+                var result = start;
+                break block;
               } else {
-                while ((nextToCopy !== next)) {
-                  var newElem$2 = new $c_sci_$colon$colon($n(nextToCopy).head__O(), $m_sci_Nil$());
-                  $n(currentLast).sci_$colon$colon__f_next = newElem$2;
-                  currentLast = newElem$2;
-                  nextToCopy = $as_sci_List($n(nextToCopy).tail__O());
+                var x$1 = $n(remaining).head__O();
+                if (($uZ(f(x$1)) !== false)) {
+                  remaining = $as_sci_List($n(remaining).tail__O());
+                  continue;
                 }
-                nextToCopy = $as_sci_List($n(next).tail__O());
-                next = $as_sci_List($n(next).tail__O());
+                var firstMiss = remaining;
+                var newHead = new $c_sci_$colon$colon($n(start).head__O(), $m_sci_Nil$());
+                var toProcess = $as_sci_List($n(start).tail__O());
+                var currentLast = newHead;
+                while ((toProcess !== firstMiss)) {
+                  var newElem = new $c_sci_$colon$colon($n(toProcess).head__O(), $m_sci_Nil$());
+                  $n(currentLast).sci_$colon$colon__f_next = newElem;
+                  currentLast = newElem;
+                  toProcess = $as_sci_List($n(toProcess).tail__O());
+                }
+                var next = $as_sci_List($n(firstMiss).tail__O());
+                var nextToCopy = next;
+                while ((!$n(next).isEmpty__Z())) {
+                  var head = $n(next).head__O();
+                  if (($uZ(f(head)) !== false)) {
+                    next = $as_sci_List($n(next).tail__O());
+                  } else {
+                    while ((nextToCopy !== next)) {
+                      var newElem$2 = new $c_sci_$colon$colon($n(nextToCopy).head__O(), $m_sci_Nil$());
+                      $n(currentLast).sci_$colon$colon__f_next = newElem$2;
+                      currentLast = newElem$2;
+                      nextToCopy = $as_sci_List($n(nextToCopy).tail__O());
+                    }
+                    nextToCopy = $as_sci_List($n(next).tail__O());
+                    next = $as_sci_List($n(next).tail__O());
+                  }
+                }
+                if ((!$n(nextToCopy).isEmpty__Z())) {
+                  $n(currentLast).sci_$colon$colon__f_next = nextToCopy;
+                }
+                var result = newHead;
+                break block;
               }
             }
-            if ((!$n(nextToCopy).isEmpty__Z())) {
-              $n(currentLast).sci_$colon$colon__f_next = nextToCopy;
-            }
-            var result = newHead;
-            break block;
           }
         }
       }
-    }
-  }
-  var this$2 = $n($thiz.Lstocktani_Main$__f_products);
-  var f$1 = ((p) => {
-    var p$1 = $as_Lstocktani_model_Product(p);
-    return (($n(p$1).Lstocktani_model_Product__f_stock > 0) && ($n(p$1).Lstocktani_model_Product__f_stock <= $n(p$1).Lstocktani_model_Product__f_minStock));
-  });
-  var l$1 = this$2;
-  block$2: {
-    var result$1;
-    while (true) {
-      if ($n(l$1).isEmpty__Z()) {
-        var result$1 = $m_sci_Nil$();
-        break;
-      } else {
-        var h$1 = $n(l$1).head__O();
-        var t$1 = $as_sci_List($n(l$1).tail__O());
-        if (($uZ(f$1(h$1)) === false)) {
-          l$1 = t$1;
-          continue;
-        }
-        var start$1 = l$1;
-        var remaining$1 = t$1;
+      var this$2 = $n($thiz.Lstocktani_Main$__f_products);
+      var f$1 = ((p) => {
+        var p$1 = $as_Lstocktani_model_Product(p);
+        return (($n(p$1).Lstocktani_model_Product__f_stock > 0) && ($n(p$1).Lstocktani_model_Product__f_stock <= $n(p$1).Lstocktani_model_Product__f_minStock));
+      });
+      var l$1 = this$2;
+      block$2: {
+        var result$1;
         while (true) {
-          if ($n(remaining$1).isEmpty__Z()) {
-            var result$1 = start$1;
-            break block$2;
+          if ($n(l$1).isEmpty__Z()) {
+            var result$1 = $m_sci_Nil$();
+            break;
           } else {
-            var x$1 = $n(remaining$1).head__O();
-            if (($uZ(f$1(x$1)) !== false)) {
-              remaining$1 = $as_sci_List($n(remaining$1).tail__O());
+            var h$1 = $n(l$1).head__O();
+            var t$1 = $as_sci_List($n(l$1).tail__O());
+            if (($uZ(f$1(h$1)) === false)) {
+              l$1 = t$1;
               continue;
             }
-            var firstMiss$1 = remaining$1;
-            var newHead$1 = new $c_sci_$colon$colon($n(start$1).head__O(), $m_sci_Nil$());
-            var toProcess$1 = $as_sci_List($n(start$1).tail__O());
-            var currentLast$1 = newHead$1;
-            while ((toProcess$1 !== firstMiss$1)) {
-              var newElem$1 = new $c_sci_$colon$colon($n(toProcess$1).head__O(), $m_sci_Nil$());
-              $n(currentLast$1).sci_$colon$colon__f_next = newElem$1;
-              currentLast$1 = newElem$1;
-              toProcess$1 = $as_sci_List($n(toProcess$1).tail__O());
-            }
-            var next$1 = $as_sci_List($n(firstMiss$1).tail__O());
-            var nextToCopy$1 = next$1;
-            while ((!$n(next$1).isEmpty__Z())) {
-              var head$1 = $n(next$1).head__O();
-              if (($uZ(f$1(head$1)) !== false)) {
-                next$1 = $as_sci_List($n(next$1).tail__O());
+            var start$1 = l$1;
+            var remaining$1 = t$1;
+            while (true) {
+              if ($n(remaining$1).isEmpty__Z()) {
+                var result$1 = start$1;
+                break block$2;
               } else {
-                while ((nextToCopy$1 !== next$1)) {
-                  var newElem$2$1 = new $c_sci_$colon$colon($n(nextToCopy$1).head__O(), $m_sci_Nil$());
-                  $n(currentLast$1).sci_$colon$colon__f_next = newElem$2$1;
-                  currentLast$1 = newElem$2$1;
-                  nextToCopy$1 = $as_sci_List($n(nextToCopy$1).tail__O());
+                var x$2 = $n(remaining$1).head__O();
+                if (($uZ(f$1(x$2)) !== false)) {
+                  remaining$1 = $as_sci_List($n(remaining$1).tail__O());
+                  continue;
                 }
-                nextToCopy$1 = $as_sci_List($n(next$1).tail__O());
-                next$1 = $as_sci_List($n(next$1).tail__O());
+                var firstMiss$1 = remaining$1;
+                var newHead$1 = new $c_sci_$colon$colon($n(start$1).head__O(), $m_sci_Nil$());
+                var toProcess$1 = $as_sci_List($n(start$1).tail__O());
+                var currentLast$1 = newHead$1;
+                while ((toProcess$1 !== firstMiss$1)) {
+                  var newElem$1 = new $c_sci_$colon$colon($n(toProcess$1).head__O(), $m_sci_Nil$());
+                  $n(currentLast$1).sci_$colon$colon__f_next = newElem$1;
+                  currentLast$1 = newElem$1;
+                  toProcess$1 = $as_sci_List($n(toProcess$1).tail__O());
+                }
+                var next$1 = $as_sci_List($n(firstMiss$1).tail__O());
+                var nextToCopy$1 = next$1;
+                while ((!$n(next$1).isEmpty__Z())) {
+                  var head$1 = $n(next$1).head__O();
+                  if (($uZ(f$1(head$1)) !== false)) {
+                    next$1 = $as_sci_List($n(next$1).tail__O());
+                  } else {
+                    while ((nextToCopy$1 !== next$1)) {
+                      var newElem$2$1 = new $c_sci_$colon$colon($n(nextToCopy$1).head__O(), $m_sci_Nil$());
+                      $n(currentLast$1).sci_$colon$colon__f_next = newElem$2$1;
+                      currentLast$1 = newElem$2$1;
+                      nextToCopy$1 = $as_sci_List($n(nextToCopy$1).tail__O());
+                    }
+                    nextToCopy$1 = $as_sci_List($n(next$1).tail__O());
+                    next$1 = $as_sci_List($n(next$1).tail__O());
+                  }
+                }
+                if ((!$n(nextToCopy$1).isEmpty__Z())) {
+                  $n(currentLast$1).sci_$colon$colon__f_next = nextToCopy$1;
+                }
+                var result$1 = newHead$1;
+                break block$2;
               }
             }
-            if ((!$n(nextToCopy$1).isEmpty__Z())) {
-              $n(currentLast$1).sci_$colon$colon__f_next = nextToCopy$1;
-            }
-            var result$1 = newHead$1;
-            break block$2;
           }
         }
       }
+      var totalAlerts = (($n(result).length__I() + $n(result$1).length__I()) | 0);
+      appDiv.innerHTML = (((((((((((((((((("\r\n          <nav class=\"navbar navbar-dark bg-success shadow-sm rounded-bottom mb-4 px-3 py-2\">\r\n            <div>\r\n              <span class=\"navbar-brand fw-bold\">\ud83c\udf3e StockTani</span>\r\n              <span class=\"badge bg-light text-success ms-1\">" + $n(user).Lstocktani_model_UserAccount__f_fullName) + " (") + $n(user).Lstocktani_model_UserAccount__f_role) + ")</span>\r\n            </div>\r\n            <div class=\"d-flex gap-2\">\r\n              <button id=\"btn-reset-data\" class=\"btn btn-outline-light btn-sm\" title=\"Kembalikan data ke contoh awal\">\r\n                \ud83d\udd04 Reset Demo\r\n              </button>\r\n              <button id=\"btn-open-popup\" class=\"btn btn-warning btn-sm fw-bold\">\r\n                \ud83d\udd14 Notifikasi Stok <span class=\"badge bg-danger\">") + totalAlerts) + "</span>\r\n              </button>\r\n              <button id=\"btn-logout\" class=\"btn btn-danger btn-sm fw-bold\">\r\n                \ud83d\udeaa Keluar\r\n              </button>\r\n            </div>\r\n          </nav>\r\n\r\n          <div class=\"btn-group w-100 mb-4 shadow-sm bg-white p-1 rounded\">\r\n            <button id=\"nav-produk\" class=\"btn ") + (($thiz.Lstocktani_Main$__f_currentTab === "tab-produk") ? "btn-success" : "btn-light")) + "\">\ud83d\udce6 1. Data Produk</button>\r\n            <button id=\"nav-mutasi\" class=\"btn ") + (($thiz.Lstocktani_Main$__f_currentTab === "tab-mutasi") ? "btn-success" : "btn-light")) + "\">\ud83d\udd04 2. Mutasi Stok</button>\r\n            <button id=\"nav-diskon\" class=\"btn ") + (($thiz.Lstocktani_Main$__f_currentTab === "tab-diskon") ? "btn-success" : "btn-light")) + "\">\ud83c\udff7\ufe0f 3. Rekomendasi Diskon</button>\r\n            <button id=\"nav-laba\"   class=\"btn ") + (($thiz.Lstocktani_Main$__f_currentTab === "tab-laba") ? "btn-success" : "btn-light")) + "\">\ud83d\udcca 4. Estimasi Laba</button>\r\n          </div>\r\n\r\n          <div id=\"tab-content\">\r\n            ") + $p_Lstocktani_Main$__renderActiveTab__T($thiz)) + "\r\n          </div>\r\n\r\n          ") + ($thiz.Lstocktani_Main$__f_showNotificationPopup ? $p_Lstocktani_Main$__renderNotificationPopup__sci_List__sci_List__T($thiz, result, result$1) : "")) + "\r\n        ");
+      $p_Lstocktani_Main$__attachEvents__V($thiz);
+      break matchResult1;
     }
+    throw new $c_s_MatchError(x1);
   }
-  var totalAlerts = (($n(result).length__I() + $n(result$1).length__I()) | 0);
-  appDiv.innerHTML = (((((((((((((("\r\n      <nav class=\"navbar navbar-dark bg-success shadow-sm rounded-bottom mb-4 px-3 py-2\">\r\n        <span class=\"navbar-brand fw-bold\">\ud83c\udf3e StockTani</span>\r\n        <div class=\"d-flex gap-2\">\r\n          <button id=\"btn-reset-data\" class=\"btn btn-outline-light btn-sm\" title=\"Kembalikan data ke contoh awal\">\r\n            \ud83d\udd04 Reset Demo\r\n          </button>\r\n          <button id=\"btn-open-popup\" class=\"btn btn-warning btn-sm fw-bold\">\r\n            \ud83d\udd14 Notifikasi Stok <span class=\"badge bg-danger\">" + totalAlerts) + "</span>\r\n          </button>\r\n        </div>\r\n      </nav>\r\n\r\n      <div class=\"btn-group w-100 mb-4 shadow-sm bg-white p-1 rounded\">\r\n        <button id=\"nav-produk\" class=\"btn ") + (($thiz.Lstocktani_Main$__f_currentTab === "tab-produk") ? "btn-success" : "btn-light")) + "\">\ud83d\udce6 1. Data Produk</button>\r\n        <button id=\"nav-mutasi\" class=\"btn ") + (($thiz.Lstocktani_Main$__f_currentTab === "tab-mutasi") ? "btn-success" : "btn-light")) + "\">\ud83d\udd04 2. Mutasi Stok</button>\r\n        <button id=\"nav-diskon\" class=\"btn ") + (($thiz.Lstocktani_Main$__f_currentTab === "tab-diskon") ? "btn-success" : "btn-light")) + "\">\ud83c\udff7\ufe0f 3. Rekomendasi Diskon</button>\r\n        <button id=\"nav-laba\"   class=\"btn ") + (($thiz.Lstocktani_Main$__f_currentTab === "tab-laba") ? "btn-success" : "btn-light")) + "\">\ud83d\udcca 4. Estimasi Laba</button>\r\n      </div>\r\n\r\n      <div id=\"tab-content\">\r\n        ") + $p_Lstocktani_Main$__renderActiveTab__T($thiz)) + "\r\n      </div>\r\n\r\n      ") + ($thiz.Lstocktani_Main$__f_showNotificationPopup ? $p_Lstocktani_Main$__renderNotificationPopup__sci_List__sci_List__T($thiz, result, result$1) : "")) + "\r\n    ");
-  $p_Lstocktani_Main$__attachEvents__V($thiz);
 }
 function $p_Lstocktani_Main$__renderNotificationPopup__sci_List__sci_List__T($thiz, depleted, lowStock) {
   var this$1 = $n(depleted);
@@ -4575,8 +6065,8 @@ function $p_Lstocktani_Main$__renderNotificationPopup__sci_List__sci_List__T($th
   return (((("\r\n      <div class=\"modal show d-block\" style=\"background-color: rgba(0,0,0,0.5);\">\r\n        <div class=\"modal-dialog modal-dialog-centered\">\r\n          <div class=\"modal-content shadow border-0\">\r\n            <div class=\"modal-header bg-warning\">\r\n              <h5 class=\"modal-title fw-bold text-dark\">\ud83d\udd14 Peringatan Dini Stok Pupuk</h5>\r\n              <button id=\"btn-close-popup-x\" class=\"btn-close\"></button>\r\n            </div>\r\n            <div class=\"modal-body\">\r\n              <p class=\"small text-muted mb-2\">Sistem mendeteksi beberapa persediaan pupuk perlu perhatian:</p>\r\n              <ul class=\"small mb-3\">\r\n                " + depletedItems) + "\r\n                ") + lowStockItems) + "\r\n              </ul>\r\n              <div class=\"text-end\">\r\n                <button id=\"btn-close-popup\" class=\"btn btn-success btn-sm px-4 fw-bold\">Saya Mengerti</button>\r\n              </div>\r\n            </div>\r\n          </div>\r\n        </div>\r\n      </div>\r\n    ");
 }
 function $p_Lstocktani_Main$__renderActiveTab__T($thiz) {
-  var x1 = $thiz.Lstocktani_Main$__f_currentTab;
-  switch (x1) {
+  var x4 = $thiz.Lstocktani_Main$__f_currentTab;
+  switch (x4) {
     case "tab-produk": {
       return $p_Lstocktani_Main$__renderTabProduk__T($thiz);
       break;
@@ -4599,8 +6089,8 @@ function $p_Lstocktani_Main$__renderActiveTab__T($thiz) {
   }
 }
 function $p_Lstocktani_Main$__renderProductRows__T($thiz) {
-  var currentPredicate = $as_F1($n($m_Lstocktani_core_BusinessLogic$().Lstocktani_core_BusinessLogic$__f_stockFilters).getOrElse__O__F0__O($thiz.Lstocktani_Main$__f_activeFilterKey, new $c_sjsr_AnonFunction0((() => new $c_sjsr_AnonFunction1(((_$3) => {
-    $as_Lstocktani_model_Product(_$3);
+  var currentPredicate = $as_F1($n($m_Lstocktani_core_BusinessLogic$().Lstocktani_core_BusinessLogic$__f_stockFilters).getOrElse__O__F0__O($thiz.Lstocktani_Main$__f_activeFilterKey, new $c_sjsr_AnonFunction0((() => new $c_sjsr_AnonFunction1(((_$4) => {
+    $as_Lstocktani_model_Product(_$4);
     return true;
   }))))));
   $m_Lstocktani_core_BusinessLogic$();
@@ -4718,9 +6208,10 @@ function $p_Lstocktani_Main$__renderProductRows__T($thiz) {
 }
 function $p_Lstocktani_Main$__renderTabProduk__T($thiz) {
   var autoNextId = $m_Lstocktani_core_BusinessLogic$().generateNextProductId__sci_List__T($thiz.Lstocktani_Main$__f_products);
-  return (((((((((((("\r\n      <div class=\"row g-3\">\r\n        <!-- Form Tambah Produk (ID Otomatis) -->\r\n        <div class=\"col-md-4\">\r\n          <div class=\"card p-3 shadow-sm border-0\">\r\n            <h6 class=\"fw-bold text-success mb-3\">\u2795 Tambah Pupuk Baru</h6>\r\n            <div id=\"product-alert\"></div>\r\n            <form id=\"form-tambah-produk\">\r\n              <div class=\"mb-2\">\r\n                <label class=\"form-label small text-muted mb-1\">ID Produk (Auto):</label>\r\n                <input type=\"text\" class=\"form-control form-control-sm bg-light fw-bold text-success\" value=\"" + autoNextId) + "\" readonly disabled>\r\n              </div>\r\n              <div class=\"mb-2\">\r\n                <label class=\"form-label small text-muted mb-1\">Nama Pupuk & Bobot:</label>\r\n                <input id=\"p-nama\" type=\"text\" class=\"form-control form-control-sm\" placeholder=\"Contoh: Pupuk Za Petro 50kg\" required>\r\n              </div>\r\n              <div class=\"mb-2\">\r\n                <label class=\"form-label small text-muted mb-1\">Kategori:</label>\r\n                <select id=\"p-kategori\" class=\"form-select form-select-sm\">\r\n                  <option value=\"Urea\">Urea</option>\r\n                  <option value=\"NPK\">NPK</option>\r\n                  <option value=\"Organik\">Organik</option>\r\n                  <option value=\"Hayati\">Hayati</option>\r\n                  <option value=\"Fosfat\">Fosfat</option>\r\n                </select>\r\n              </div>\r\n              <div class=\"row g-2 mb-2\">\r\n                <div class=\"col-6\">\r\n                  <label class=\"form-label small text-muted mb-1\">Stok Awal:</label>\r\n                  <input id=\"p-stok\" type=\"number\" class=\"form-control form-control-sm\" value=\"10\" required>\r\n                </div>\r\n                <div class=\"col-6\">\r\n                  <label class=\"form-label small text-muted mb-1\">Batas Min:</label>\r\n                  <input id=\"p-min\" type=\"number\" class=\"form-control form-control-sm\" value=\"5\" required>\r\n                </div>\r\n              </div>\r\n              <div class=\"row g-2 mb-2\">\r\n                <div class=\"col-6\">\r\n                  <label class=\"form-label small text-muted mb-1\">Harga Beli (Rp):</label>\r\n                  <input id=\"p-beli\" type=\"number\" class=\"form-control form-control-sm\" value=\"50000\" required>\r\n                </div>\r\n                <div class=\"col-6\">\r\n                  <label class=\"form-label small text-muted mb-1\">Harga Jual (Rp):</label>\r\n                  <input id=\"p-jual\" type=\"number\" class=\"form-control form-control-sm\" value=\"65000\" required>\r\n                </div>\r\n              </div>\r\n              <div class=\"mb-3\">\r\n                <label class=\"form-label small text-muted mb-1\">Tgl Kadaluarsa:</label>\r\n                <input id=\"p-exp\" type=\"date\" class=\"form-control form-control-sm\" value=\"2027-01-01\" required>\r\n              </div>\r\n              <button type=\"submit\" class=\"btn btn-success w-100 btn-sm fw-bold\">Simpan Produk</button>\r\n            </form>\r\n          </div>\r\n        </div>\r\n\r\n        <!-- Tabel Produk & Kotak Pencarian -->\r\n        <div class=\"col-md-8\">\r\n          <div class=\"card p-3 shadow-sm border-0\">\r\n            <div class=\"d-flex justify-content-between align-items-center mb-3\">\r\n              <h6 class=\"fw-bold text-success m-0\">\ud83d\udccb Inventaris Pupuk</h6>\r\n              <div class=\"btn-group btn-group-sm\">\r\n                <button class=\"btn btn-outline-secondary btn-filter ") + (($thiz.Lstocktani_Main$__f_activeFilterKey === "SEMUA") ? "active" : "")) + "\" data-key=\"SEMUA\">Semua</button>\r\n                <button class=\"btn btn-outline-warning btn-filter ") + (($thiz.Lstocktani_Main$__f_activeFilterKey === "MENIPIS") ? "active" : "")) + "\" data-key=\"MENIPIS\">Menipis</button>\r\n                <button class=\"btn btn-outline-danger btn-filter ") + (($thiz.Lstocktani_Main$__f_activeFilterKey === "HABIS") ? "active" : "")) + "\" data-key=\"HABIS\">Habis</button>\r\n              </div>\r\n            </div>\r\n\r\n            <input id=\"input-cari\" type=\"text\" class=\"form-control form-control-sm mb-3\" placeholder=\"\ud83d\udd0d Cari nama pupuk atau kategori...\" value=\"") + $thiz.Lstocktani_Main$__f_searchKeyword) + "\">\r\n\r\n            <div class=\"table-responsive\">\r\n              <table class=\"table table-hover align-middle small\">\r\n                <thead class=\"table-light\">\r\n                  <tr>\r\n                    <th>ID</th>\r\n                    <th>Nama Pupuk</th>\r\n                    <th class=\"text-center\">Stok</th>\r\n                    <th>Harga Beli</th>\r\n                    <th>Harga Jual</th>\r\n                    <th class=\"text-center\">Status</th>\r\n                    <th class=\"text-center\">Aksi</th>\r\n                  </tr>\r\n                </thead>\r\n                <tbody id=\"tabel-body-produk\">\r\n                  ") + $p_Lstocktani_Main$__renderProductRows__T($thiz)) + "\r\n                </tbody>\r\n              </table>\r\n            </div>\r\n          </div>\r\n        </div>\r\n      </div>\r\n    ");
+  return (((((((((((("\r\n      <div class=\"row g-3\">\r\n        <div class=\"col-md-4\">\r\n          <div class=\"card p-3 shadow-sm border-0\">\r\n            <h6 class=\"fw-bold text-success mb-3\">\u2795 Tambah Pupuk Baru</h6>\r\n            <div id=\"product-alert\"></div>\r\n            <form id=\"form-tambah-produk\">\r\n              <div class=\"mb-2\">\r\n                <label class=\"form-label small text-muted mb-1\">ID Produk (Auto):</label>\r\n                <input type=\"text\" class=\"form-control form-control-sm bg-light fw-bold text-success\" value=\"" + autoNextId) + "\" readonly disabled>\r\n              </div>\r\n              <div class=\"mb-2\">\r\n                <label class=\"form-label small text-muted mb-1\">Nama Pupuk & Bobot:</label>\r\n                <input id=\"p-nama\" type=\"text\" class=\"form-control form-control-sm\" placeholder=\"Contoh: Pupuk Za Petro 50kg\" required>\r\n              </div>\r\n              <div class=\"mb-2\">\r\n                <label class=\"form-label small text-muted mb-1\">Kategori:</label>\r\n                <select id=\"p-kategori\" class=\"form-select form-select-sm\">\r\n                  <option value=\"Urea\">Urea</option>\r\n                  <option value=\"NPK\">NPK</option>\r\n                  <option value=\"Organik\">Organik</option>\r\n                  <option value=\"Hayati\">Hayati</option>\r\n                  <option value=\"Fosfat\">Fosfat</option>\r\n                </select>\r\n              </div>\r\n              <div class=\"row g-2 mb-2\">\r\n                <div class=\"col-6\">\r\n                  <label class=\"form-label small text-muted mb-1\">Stok Awal:</label>\r\n                  <input id=\"p-stok\" type=\"number\" class=\"form-control form-control-sm\" value=\"10\" required>\r\n                </div>\r\n                <div class=\"col-6\">\r\n                  <label class=\"form-label small text-muted mb-1\">Batas Min:</label>\r\n                  <input id=\"p-min\" type=\"number\" class=\"form-control form-control-sm\" value=\"5\" required>\r\n                </div>\r\n              </div>\r\n              <div class=\"row g-2 mb-2\">\r\n                <div class=\"col-6\">\r\n                  <label class=\"form-label small text-muted mb-1\">Harga Beli (Rp):</label>\r\n                  <input id=\"p-beli\" type=\"number\" class=\"form-control form-control-sm\" value=\"50000\" required>\r\n                </div>\r\n                <div class=\"col-6\">\r\n                  <label class=\"form-label small text-muted mb-1\">Harga Jual (Rp):</label>\r\n                  <input id=\"p-jual\" type=\"number\" class=\"form-control form-control-sm\" value=\"65000\" required>\r\n                </div>\r\n              </div>\r\n              <div class=\"mb-3\">\r\n                <label class=\"form-label small text-muted mb-1\">Tgl Kadaluarsa:</label>\r\n                <input id=\"p-exp\" type=\"date\" class=\"form-control form-control-sm\" value=\"2027-01-01\" required>\r\n              </div>\r\n              <button type=\"submit\" class=\"btn btn-success w-100 btn-sm fw-bold\">Simpan Produk</button>\r\n            </form>\r\n          </div>\r\n        </div>\r\n\r\n        <div class=\"col-md-8\">\r\n          <div class=\"card p-3 shadow-sm border-0\">\r\n            <div class=\"d-flex justify-content-between align-items-center mb-3\">\r\n              <h6 class=\"fw-bold text-success m-0\">\ud83d\udccb Inventaris Pupuk</h6>\r\n              <div class=\"btn-group btn-group-sm\">\r\n                <button class=\"btn btn-outline-secondary btn-filter ") + (($thiz.Lstocktani_Main$__f_activeFilterKey === "SEMUA") ? "active" : "")) + "\" data-key=\"SEMUA\">Semua</button>\r\n                <button class=\"btn btn-outline-warning btn-filter ") + (($thiz.Lstocktani_Main$__f_activeFilterKey === "MENIPIS") ? "active" : "")) + "\" data-key=\"MENIPIS\">Menipis</button>\r\n                <button class=\"btn btn-outline-danger btn-filter ") + (($thiz.Lstocktani_Main$__f_activeFilterKey === "HABIS") ? "active" : "")) + "\" data-key=\"HABIS\">Habis</button>\r\n              </div>\r\n            </div>\r\n\r\n            <input id=\"input-cari\" type=\"text\" class=\"form-control form-control-sm mb-3\" placeholder=\"\ud83d\udd0d Cari nama pupuk atau kategori...\" value=\"") + $thiz.Lstocktani_Main$__f_searchKeyword) + "\">\r\n\r\n            <div class=\"table-responsive\">\r\n              <table class=\"table table-hover align-middle small\">\r\n                <thead class=\"table-light\">\r\n                  <tr>\r\n                    <th>ID</th>\r\n                    <th>Nama Pupuk</th>\r\n                    <th class=\"text-center\">Stok</th>\r\n                    <th>Harga Beli</th>\r\n                    <th>Harga Jual</th>\r\n                    <th class=\"text-center\">Status</th>\r\n                    <th class=\"text-center\">Aksi</th>\r\n                  </tr>\r\n                </thead>\r\n                <tbody id=\"tabel-body-produk\">\r\n                  ") + $p_Lstocktani_Main$__renderProductRows__T($thiz)) + "\r\n                </tbody>\r\n              </table>\r\n            </div>\r\n          </div>\r\n        </div>\r\n      </div>\r\n    ");
 }
 function $p_Lstocktani_Main$__renderTabMutasi__T($thiz) {
+  var today = $p_Lstocktani_Main$__getTodayDateString__T($thiz);
   var this$1 = $n($thiz.Lstocktani_Main$__f_products);
   var f = ((p) => {
     var p$1 = $as_Lstocktani_model_Product(p);
@@ -4751,8 +6242,8 @@ function $p_Lstocktani_Main$__renderTabMutasi__T($thiz) {
       var these = this$3;
       while ((!$n(these).isEmpty__Z())) {
         var arg1$2 = $n(these).head__O();
-        var _$4 = $as_Lstocktani_model_Product(arg1$2);
-        if (($n(_$4).Lstocktani_model_Product__f_id === $n(m$1).Lstocktani_model_StockMutation__f_productId)) {
+        var _$5 = $as_Lstocktani_model_Product(arg1$2);
+        if (($n(_$5).Lstocktani_model_Product__f_id === $n(m$1).Lstocktani_model_StockMutation__f_productId)) {
           var this$4 = new $c_s_Some($n(these).head__O());
           break _return;
         }
@@ -4764,8 +6255,8 @@ function $p_Lstocktani_Main$__renderTabMutasi__T($thiz) {
       var this$5 = $m_s_None$();
     } else {
       var arg1$3 = this$4.get__O();
-      var _$5 = $as_Lstocktani_model_Product(arg1$3);
-      var this$5 = new $c_s_Some($n(_$5).Lstocktani_model_Product__f_name);
+      var _$6 = $as_Lstocktani_model_Product(arg1$3);
+      var this$5 = new $c_s_Some($n(_$6).Lstocktani_model_Product__f_name);
     }
     var nama = $as_T((this$5.isEmpty__Z() ? $n(m$1).Lstocktani_model_StockMutation__f_productId : this$5.get__O()));
     var x = $n(m$1).Lstocktani_model_StockMutation__f_mutationType;
@@ -4801,36 +6292,32 @@ function $p_Lstocktani_Main$__renderTabMutasi__T($thiz) {
   }
   var this$8 = $n($x_2.reverse__sci_List());
   var rows = $f_sc_IterableOnceOps__mkString__T__T__T__T(this$8, "", "", "");
-  return (((("\r\n      <div class=\"row g-3\">\r\n        <div class=\"col-md-4\">\r\n          <div class=\"card p-3 shadow-sm border-0\">\r\n            <h6 class=\"fw-bold text-success mb-3\">\ud83d\udcdd Catat Arus Pupuk</h6>\r\n            <form id=\"form-mutasi\">\r\n              <div class=\"mb-2\"><select id=\"m-prod\" class=\"form-select form-select-sm\">" + options) + "</select></div>\r\n              <div class=\"mb-2\">\r\n                <select id=\"m-type\" class=\"form-select form-select-sm\">\r\n                  <option value=\"IN\">Barang Masuk (Kulakan)</option>\r\n                  <option value=\"OUT\">Barang Keluar (Penjualan)</option>\r\n                </select>\r\n              </div>\r\n              <div class=\"mb-2\"><input id=\"m-qty\" type=\"number\" class=\"form-control form-control-sm\" value=\"5\" min=\"1\" required></div>\r\n              <div class=\"mb-2\"><input id=\"m-date\" type=\"date\" class=\"form-control form-control-sm\" value=\"2026-11-30\" required></div>\r\n              <div class=\"mb-3\"><input id=\"m-note\" type=\"text\" class=\"form-control form-control-sm\" placeholder=\"Keterangan / Pembeli\" required></div>\r\n              <button type=\"submit\" class=\"btn btn-success w-100 btn-sm fw-bold\">Simpan Mutasi</button>\r\n            </form>\r\n          </div>\r\n        </div>\r\n        <div class=\"col-md-8\">\r\n          <div class=\"card p-3 shadow-sm border-0\">\r\n            <h6 class=\"fw-bold text-success mb-3\">\ud83d\udcdc Riwayat Mutasi Barang</h6>\r\n            <table class=\"table table-hover small\">\r\n              <thead class=\"table-light\"><tr><th>ID</th><th>Tanggal</th><th>Pupuk</th><th>Jenis</th><th>Jumlah</th><th>Keterangan</th></tr></thead>\r\n              <tbody>") + rows) + "</tbody>\r\n            </table>\r\n          </div>\r\n        </div>\r\n      </div>\r\n    ");
+  return (((((("\r\n      <div class=\"row g-3\">\r\n        <div class=\"col-md-4\">\r\n          <div class=\"card p-3 shadow-sm border-0\">\r\n            <h6 class=\"fw-bold text-success mb-3\">\ud83d\udcdd Catat Arus Pupuk</h6>\r\n            <form id=\"form-mutasi\">\r\n              <div class=\"mb-2\"><select id=\"m-prod\" class=\"form-select form-select-sm\">" + options) + "</select></div>\r\n              <div class=\"mb-2\">\r\n                <select id=\"m-type\" class=\"form-select form-select-sm\">\r\n                  <option value=\"IN\">Barang Masuk (Kulakan)</option>\r\n                  <option value=\"OUT\">Barang Keluar (Penjualan)</option>\r\n                </select>\r\n              </div>\r\n              <div class=\"mb-2\"><input id=\"m-qty\" type=\"number\" class=\"form-control form-control-sm\" value=\"5\" min=\"1\" required></div>\r\n              <div class=\"mb-2\"><input id=\"m-date\" type=\"date\" class=\"form-control form-control-sm\" value=\"") + today) + "\" required></div>\r\n              <div class=\"mb-3\"><input id=\"m-note\" type=\"text\" class=\"form-control form-control-sm\" placeholder=\"Keterangan / Pembeli\" required></div>\r\n              <button type=\"submit\" class=\"btn btn-success w-100 btn-sm fw-bold\">Simpan Mutasi</button>\r\n            </form>\r\n          </div>\r\n        </div>\r\n        <div class=\"col-md-8\">\r\n          <div class=\"card p-3 shadow-sm border-0\">\r\n            <h6 class=\"fw-bold text-success mb-3\">\ud83d\udcdc Riwayat Mutasi Barang</h6>\r\n            <table class=\"table table-hover small\">\r\n              <thead class=\"table-light\"><tr><th>ID</th><th>Tanggal</th><th>Pupuk</th><th>Jenis</th><th>Jumlah</th><th>Keterangan</th></tr></thead>\r\n              <tbody>") + rows) + "</tbody>\r\n            </table>\r\n          </div>\r\n        </div>\r\n      </div>\r\n    ");
 }
 function $p_Lstocktani_Main$__renderTabDiskon__T($thiz) {
-  var this$7 = $n($thiz.Lstocktani_Main$__f_products);
+  var today = $p_Lstocktani_Main$__getTodayDateString__T($thiz);
+  var this$9 = $n($thiz.Lstocktani_Main$__f_products);
   var f = ((p) => {
     var p$1 = $as_Lstocktani_model_Product(p);
-    var this$1 = $n($n(p$1).Lstocktani_model_Product__f_expiryDate);
-    if (($uI(this$1.indexOf("2026-12-05")) !== (-1))) {
-      var daysLeft = 5;
-    } else {
-      var this$2 = $n($n(p$1).Lstocktani_model_Product__f_expiryDate);
-      if (($uI(this$2.indexOf("2026-12-10")) !== (-1))) {
-        var daysLeft = 10;
-      } else {
-        var daysLeft = 100;
-      }
-    }
+    var daysLeft = $m_Lstocktani_core_BusinessLogic$().calculateDaysUntilExpiry__T__T__I(today, $n(p$1).Lstocktani_model_Product__f_expiryDate);
     var diskonExp = $m_Lstocktani_core_BusinessLogic$().calculateExpiryDiscount__I__D(daysLeft);
     var diskonBulk = $m_Lstocktani_core_BusinessLogic$().calculateBulkDiscount__I__sci_List__D__D($n(p$1).Lstocktani_model_Product__f_stock, new $c_sci_$colon$colon(new $c_T2(10, 0.05), new $c_sci_$colon$colon(new $c_T2(20, 0.1), $m_sci_Nil$())), ($m_Lstocktani_core_BusinessLogic$(), 0.0));
     var diskonFinal = $uD(Math.max(diskonExp, diskonBulk));
     var hargaDiskon = $m_Lstocktani_core_BusinessLogic$().applyDiscount__D__D__D($n(p$1).Lstocktani_model_Product__f_sellPrice, diskonFinal);
-    return (((((((((((("<tr>\r\n        <td><b>" + $n(p$1).Lstocktani_model_Product__f_name) + "</b></td>\r\n        <td>") + $n(p$1).Lstocktani_model_Product__f_stock) + "</td>\r\n        <td><span class=\"badge ") + ((daysLeft <= 14) ? "bg-danger" : "bg-info")) + "\">") + daysLeft) + " hari</span></td>\r\n        <td class=\"text-danger fw-bold\">") + $doubleToInt((100.0 * diskonFinal))) + "%</td>\r\n        <td>") + $p_Lstocktani_Main$__formatRp__D__T($m_Lstocktani_Main$(), hargaDiskon)) + "</td>\r\n      </tr>");
+    var calcProfit = $m_Lstocktani_core_BusinessLogic$().makeDiscountedProfitCalculator__D__D__F1(diskonFinal, $n(p$1).Lstocktani_model_Product__f_buyPrice);
+    var labaPerUnit = $uD($n(calcProfit).apply__O__O($n(p$1).Lstocktani_model_Product__f_sellPrice));
+    var labaClass = ((labaPerUnit < 0.0) ? "text-danger fw-bold" : "text-success fw-bold");
+    var labaText = ((labaPerUnit < 0.0) ? (("-" + $p_Lstocktani_Main$__formatRp__D__T($m_Lstocktani_Main$(), $uD(Math.abs(labaPerUnit)))) + " (Rugi)") : $p_Lstocktani_Main$__formatRp__D__T($m_Lstocktani_Main$(), labaPerUnit));
+    var badgeText = ((daysLeft < 0) ? (("Lewat " + ((daysLeft < 0) ? ((-daysLeft) | 0) : daysLeft)) + " hari") : ((daysLeft === 0) ? "Hari ini!" : (daysLeft + " hari")));
+    return (((((((((((((((("<tr>\r\n        <td><b>" + $n(p$1).Lstocktani_model_Product__f_name) + "</b></td>\r\n        <td>") + $n(p$1).Lstocktani_model_Product__f_stock) + "</td>\r\n        <td><span class=\"badge ") + ((daysLeft <= 14) ? "bg-danger" : "bg-info")) + "\">") + badgeText) + "</span></td>\r\n        <td class=\"text-danger fw-bold\">") + $doubleToInt((100.0 * diskonFinal))) + "%</td>\r\n        <td>") + $p_Lstocktani_Main$__formatRp__D__T($m_Lstocktani_Main$(), hargaDiskon)) + "</td>\r\n        <td class=\"") + labaClass) + "\">") + labaText) + "</td>\r\n      </tr>");
   });
-  if ((this$7 === $m_sci_Nil$())) {
-    var this$8 = $m_sci_Nil$();
+  if ((this$9 === $m_sci_Nil$())) {
+    var this$10 = $m_sci_Nil$();
   } else {
-    var arg1 = this$7.head__O();
+    var arg1 = this$9.head__O();
     var h = new $c_sci_$colon$colon(f(arg1), $m_sci_Nil$());
     var t = h;
-    var rest = $as_sci_List(this$7.tail__O());
+    var rest = $as_sci_List(this$9.tail__O());
     while ((rest !== $m_sci_Nil$())) {
       var arg1$1 = $n(rest).head__O();
       var nx = new $c_sci_$colon$colon(f(arg1$1), $m_sci_Nil$());
@@ -4838,10 +6325,10 @@ function $p_Lstocktani_Main$__renderTabDiskon__T($thiz) {
       t = nx;
       rest = $as_sci_List($n(rest).tail__O());
     }
-    var this$8 = h;
+    var this$10 = h;
   }
-  var rows = $f_sc_IterableOnceOps__mkString__T__T__T__T(this$8, "", "", "");
-  return (("\r\n      <div class=\"card p-3 shadow-sm border-0\">\r\n        <h6 class=\"fw-bold text-success mb-2\">\ud83c\udff7\ufe0f Evaluasi Diskon Otomatis</h6>\r\n        <p class=\"small text-muted\">Diskon dihitung otomatis berdasarkan tanggal kadaluarsa dan evaluasi kuantitas stok secara rekursif.</p>\r\n        <table class=\"table table-hover small\">\r\n          <thead class=\"table-light\"><tr><th>Pupuk</th><th>Sisa Stok</th><th>Kadaluarsa</th><th>Saran Diskon</th><th>Harga Diskon</th></tr></thead>\r\n          <tbody>" + rows) + "</tbody>\r\n        </table>\r\n      </div>\r\n    ");
+  var rows = $f_sc_IterableOnceOps__mkString__T__T__T__T(this$10, "", "", "");
+  return (((("\r\n      <div class=\"card p-3 shadow-sm border-0\">\r\n        <h6 class=\"fw-bold text-success mb-2\">\ud83c\udff7\ufe0f Evaluasi Diskon Otomatis</h6>\r\n        <p class=\"small text-muted\">Diskon dihitung otomatis berdasarkan tanggal kadaluarsa (per " + today) + ") dan evaluasi kuantitas stok secara rekursif.</p>\r\n        <table class=\"table table-hover small\">\r\n          <thead class=\"table-light\"><tr><th>Pupuk</th><th>Sisa Stok</th><th>Kadaluarsa</th><th>Saran Diskon</th><th>Harga Diskon</th><th>Est. Laba / Unit</th></tr></thead>\r\n          <tbody>") + rows) + "</tbody>\r\n        </table>\r\n        </table>\r\n      </div>\r\n    ");
 }
 function $p_Lstocktani_Main$__renderTabLaba__T($thiz) {
   var modal = $m_Lstocktani_core_BusinessLogic$().calculateWarehouseAsset__sci_List__D($thiz.Lstocktani_Main$__f_products);
@@ -4849,6 +6336,53 @@ function $p_Lstocktani_Main$__renderTabLaba__T($thiz) {
   var labaKotor = (omset - modal);
   var labaBersih = $m_Lstocktani_core_BusinessLogic$().calculateNetProfit__D__D__D(labaKotor, 500000.0);
   return (((((((("\r\n      <div class=\"row g-3 mb-3\">\r\n        <div class=\"col-md-3\"><div class=\"card p-3 bg-primary text-white border-0 shadow-sm\"><small>Modal Gudang</small><h5 class=\"fw-bold mt-1\">" + $p_Lstocktani_Main$__formatRp__D__T($thiz, modal)) + "</h5></div></div>\r\n        <div class=\"col-md-3\"><div class=\"card p-3 bg-info text-white border-0 shadow-sm\"><small>Proyeksi Omset</small><h5 class=\"fw-bold mt-1\">") + $p_Lstocktani_Main$__formatRp__D__T($thiz, omset)) + "</h5></div></div>\r\n        <div class=\"col-md-3\"><div class=\"card p-3 bg-warning text-dark border-0 shadow-sm\"><small>Potensi Laba Kotor</small><h5 class=\"fw-bold mt-1\">") + $p_Lstocktani_Main$__formatRp__D__T($thiz, labaKotor)) + "</h5></div></div>\r\n        <div class=\"col-md-3\"><div class=\"card p-3 bg-success text-white border-0 shadow-sm\"><small>Estimasi Laba Bersih</small><h5 class=\"fw-bold mt-1\">") + $p_Lstocktani_Main$__formatRp__D__T($thiz, labaBersih)) + "</h5></div></div>\r\n      </div>\r\n      <div class=\"card p-3 shadow-sm border-0\">\r\n        <small class=\"text-muted\">Estimasi Laba Bersih dihitung setelah dipotong beban operasional toko (Rp 500.000) dan pajak UMKM 0,5%.</small>\r\n      </div>\r\n    ");
+}
+function $p_Lstocktani_Main$__attachLoginEvents__V($thiz) {
+  var formLogin = document.getElementById("form-login");
+  if ((formLogin !== null)) {
+    formLogin.addEventListener("submit", ((e) => {
+      e.preventDefault();
+      var username = $as_T(document.getElementById("login-user").value);
+      var password = $as_T(document.getElementById("login-pass").value);
+      matchResult3: {
+        var x5 = $m_Lstocktani_core_BusinessLogic$().authenticate__T__T__sci_List__s_util_Either(username, password, $m_Lstocktani_Main$().Lstocktani_Main$__f_registeredUsers);
+        if ((x5 instanceof $c_s_util_Left)) {
+          var err = $as_T($n($as_s_util_Left(x5)).s_util_Left__f_value);
+          var alertDiv = document.getElementById("login-alert");
+          if ((alertDiv !== null)) {
+            alertDiv.innerHTML = (("<div class=\"alert alert-danger py-2 small\">" + err) + "</div>");
+            break matchResult3;
+          } else {
+            break matchResult3;
+          }
+        }
+        if ((x5 instanceof $c_s_util_Right)) {
+          var user = $as_Lstocktani_model_UserAccount($n($as_s_util_Right(x5)).s_util_Right__f_value);
+          $m_Lstocktani_Main$().Lstocktani_Main$__f_currentUser = new $c_s_Some(user);
+          window.localStorage.setItem("stocktani_user", $n(user).Lstocktani_model_UserAccount__f_username);
+          var $x_2 = $m_Lstocktani_Main$();
+          var this$2 = $n($m_Lstocktani_Main$().Lstocktani_Main$__f_products);
+          _return: {
+            var these = this$2;
+            while ((!$n(these).isEmpty__Z())) {
+              var arg1 = $n(these).head__O();
+              var p = $as_Lstocktani_model_Product(arg1);
+              if (($n(p).Lstocktani_model_Product__f_stock <= $n(p).Lstocktani_model_Product__f_minStock)) {
+                var $x_1 = true;
+                break _return;
+              }
+              these = $as_sci_List($n(these).tail__O());
+            }
+            var $x_1 = false;
+          }
+          $x_2.Lstocktani_Main$__f_showNotificationPopup = $x_1;
+          $p_Lstocktani_Main$__renderApp__V($m_Lstocktani_Main$());
+          break matchResult3;
+        }
+        throw new $c_s_MatchError(x5);
+      }
+    }));
+  }
 }
 function $p_Lstocktani_Main$__attachDelete__V($thiz) {
   var btns = document.querySelectorAll(".btn-hapus");
@@ -4860,13 +6394,13 @@ function $p_Lstocktani_Main$__attachDelete__V($thiz) {
     while (true) {
       var arg1 = i;
       var b = btns[arg1];
-      b.addEventListener("click", ((b) => ((_$6) => {
+      b.addEventListener("click", ((b) => ((_$7) => {
         var targetId = $as_T(b.getAttribute("data-id"));
         var $x_1 = $m_Lstocktani_Main$();
         var this$6 = $n($m_Lstocktani_Main$().Lstocktani_Main$__f_products);
-        var f = ((_$7) => {
-          var _$7$1 = $as_Lstocktani_model_Product(_$7);
-          return ($n(_$7$1).Lstocktani_model_Product__f_id === targetId);
+        var f = ((_$8) => {
+          var _$8$1 = $as_Lstocktani_model_Product(_$8);
+          return ($n(_$8$1).Lstocktani_model_Product__f_id === targetId);
         });
         var l = this$6;
         block: {
@@ -4948,19 +6482,19 @@ function $p_Lstocktani_Main$__attachEvents__V($thiz) {
   while ((!$n(these).isEmpty__Z())) {
     var arg1 = $n(these).head__O();
     var x$1 = $as_T2(arg1);
-    matchResult2: {
+    matchResult4: {
       if ((x$1 !== null)) {
         var btnId = $as_T($n(x$1).T2__f__1);
         var tab = $as_T($n(x$1).T2__f__2);
         var b = document.getElementById(btnId);
         if ((b !== null)) {
-          b.addEventListener("click", ((tab) => ((_$8) => {
+          b.addEventListener("click", ((tab) => ((_$9) => {
             $m_Lstocktani_Main$().Lstocktani_Main$__f_currentTab = tab;
             $p_Lstocktani_Main$__renderApp__V($m_Lstocktani_Main$());
           }))(tab));
-          break matchResult2;
+          break matchResult4;
         } else {
-          break matchResult2;
+          break matchResult4;
         }
       }
       throw new $c_s_MatchError(x$1);
@@ -4969,25 +6503,33 @@ function $p_Lstocktani_Main$__attachEvents__V($thiz) {
   }
   var btnReset = document.getElementById("btn-reset-data");
   if ((btnReset !== null)) {
-    btnReset.addEventListener("click", ((_$9) => ($uZ(window.confirm("Yakin ingin mengembalikan data ke contoh awal?")) ? ($p_Lstocktani_Main$__resetToDefault__V($m_Lstocktani_Main$()), (void 0)) : (void 0))));
+    btnReset.addEventListener("click", ((_$10) => ($uZ(window.confirm("Yakin ingin mengembalikan data ke contoh awal?")) ? ($p_Lstocktani_Main$__resetToDefault__V($m_Lstocktani_Main$()), (void 0)) : (void 0))));
+  }
+  var btnLogout = document.getElementById("btn-logout");
+  if ((btnLogout !== null)) {
+    btnLogout.addEventListener("click", ((_$11) => {
+      $m_Lstocktani_Main$().Lstocktani_Main$__f_currentUser = $m_s_None$();
+      window.localStorage.removeItem("stocktani_user");
+      $p_Lstocktani_Main$__renderApp__V($m_Lstocktani_Main$());
+    }));
   }
   var btnOpen = document.getElementById("btn-open-popup");
   if ((btnOpen !== null)) {
-    btnOpen.addEventListener("click", ((_$10) => {
+    btnOpen.addEventListener("click", ((_$12) => {
       $m_Lstocktani_Main$().Lstocktani_Main$__f_showNotificationPopup = true;
       $p_Lstocktani_Main$__renderApp__V($m_Lstocktani_Main$());
     }));
   }
   var btnClose = document.getElementById("btn-close-popup");
   if ((btnClose !== null)) {
-    btnClose.addEventListener("click", ((_$11) => {
+    btnClose.addEventListener("click", ((_$13) => {
       $m_Lstocktani_Main$().Lstocktani_Main$__f_showNotificationPopup = false;
       $p_Lstocktani_Main$__renderApp__V($m_Lstocktani_Main$());
     }));
   }
   var btnCloseX = document.getElementById("btn-close-popup-x");
   if ((btnCloseX !== null)) {
-    btnCloseX.addEventListener("click", ((_$12) => {
+    btnCloseX.addEventListener("click", ((_$14) => {
       $m_Lstocktani_Main$().Lstocktani_Main$__f_showNotificationPopup = false;
       $p_Lstocktani_Main$__renderApp__V($m_Lstocktani_Main$());
     }));
@@ -4995,7 +6537,7 @@ function $p_Lstocktani_Main$__attachEvents__V($thiz) {
   if (($thiz.Lstocktani_Main$__f_currentTab === "tab-produk")) {
     var search = document.getElementById("input-cari");
     if ((search !== null)) {
-      search.addEventListener("input", ((_$13) => {
+      search.addEventListener("input", ((_$15) => {
         $m_Lstocktani_Main$().Lstocktani_Main$__f_searchKeyword = $as_T(search.value);
         var tbody = document.getElementById("tabel-body-produk");
         if ((tbody !== null)) {
@@ -5016,7 +6558,7 @@ function $p_Lstocktani_Main$__attachEvents__V($thiz) {
       while (true) {
         var arg1$1 = i;
         var fb = filterBtns[arg1$1];
-        fb.addEventListener("click", ((fb) => ((_$14) => {
+        fb.addEventListener("click", ((fb) => ((_$16) => {
           $m_Lstocktani_Main$().Lstocktani_Main$__f_activeFilterKey = $as_T(fb.getAttribute("data-key"));
           $p_Lstocktani_Main$__renderApp__V($m_Lstocktani_Main$());
         }))(fb));
@@ -5049,28 +6591,28 @@ function $p_Lstocktani_Main$__attachEvents__V($thiz) {
         var minStock = $uI((this$28.isEmpty__Z() ? 0 : this$28.get__O()));
         var expiryDate = $as_T(document.getElementById("p-exp").value);
         var newP = new $c_Lstocktani_model_Product(id, name, category, stock, buyPrice, sellPrice, minStock, expiryDate);
-        matchResult3: {
-          var x5 = $m_Lstocktani_core_BusinessLogic$().validateProduct__Lstocktani_model_Product__s_util_Either(newP);
-          if ((x5 instanceof $c_s_util_Left)) {
-            var err = $as_T($n($as_s_util_Left(x5)).s_util_Left__f_value);
+        matchResult5: {
+          var x13 = $m_Lstocktani_core_BusinessLogic$().validateProduct__Lstocktani_model_Product__s_util_Either(newP);
+          if ((x13 instanceof $c_s_util_Left)) {
+            var err = $as_T($n($as_s_util_Left(x13)).s_util_Left__f_value);
             var al = document.getElementById("product-alert");
             if ((al !== null)) {
               al.innerHTML = (("<div class='alert alert-danger py-1 small'>" + err) + "</div>");
-              break matchResult3;
+              break matchResult5;
             } else {
-              break matchResult3;
+              break matchResult5;
             }
           }
-          if ((x5 instanceof $c_s_util_Right)) {
-            var validP = $as_Lstocktani_model_Product($n($as_s_util_Right(x5)).s_util_Right__f_value);
+          if ((x13 instanceof $c_s_util_Right)) {
+            var validP = $as_Lstocktani_model_Product($n($as_s_util_Right(x13)).s_util_Right__f_value);
             var $x_1 = $m_Lstocktani_Main$();
             var this$30 = $n($m_Lstocktani_Main$().Lstocktani_Main$__f_products);
             $x_1.Lstocktani_Main$__f_products = new $c_sci_$colon$colon(validP, this$30);
             $p_Lstocktani_Main$__saveToStorage__V($m_Lstocktani_Main$());
             $p_Lstocktani_Main$__renderApp__V($m_Lstocktani_Main$());
-            break matchResult3;
+            break matchResult5;
           }
-          throw new $c_s_MatchError(x5);
+          throw new $c_s_MatchError(x13);
         }
       }));
     }
@@ -5128,6 +6670,8 @@ function $c_Lstocktani_Main$() {
   this.Lstocktani_Main$__f_searchKeyword = null;
   this.Lstocktani_Main$__f_activeFilterKey = null;
   this.Lstocktani_Main$__f_showNotificationPopup = false;
+  this.Lstocktani_Main$__f_currentUser = null;
+  this.Lstocktani_Main$__f_registeredUsers = null;
   this.Lstocktani_Main$__f_defaultProducts = null;
   this.Lstocktani_Main$__f_defaultMutations = null;
   this.Lstocktani_Main$__f_products = null;
@@ -5137,6 +6681,8 @@ function $c_Lstocktani_Main$() {
   this.Lstocktani_Main$__f_searchKeyword = "";
   this.Lstocktani_Main$__f_activeFilterKey = "SEMUA";
   this.Lstocktani_Main$__f_showNotificationPopup = false;
+  this.Lstocktani_Main$__f_currentUser = $m_s_None$();
+  this.Lstocktani_Main$__f_registeredUsers = new $c_sci_$colon$colon(new $c_Lstocktani_model_UserAccount("owner", "stocktani123", "Pemilik Toko Pupuk", "Owner"), $m_sci_Nil$());
   this.Lstocktani_Main$__f_defaultProducts = new $c_sci_$colon$colon(new $c_Lstocktani_model_Product("P-01", "Urea Petrokimia 50kg", "Urea", 25, 110000.0, 130000.0, 10, "2027-01-15"), new $c_sci_$colon$colon(new $c_Lstocktani_model_Product("P-02", "NPK Phonska Plus 25kg", "NPK", 8, 165000.0, 190000.0, 10, "2026-12-10"), new $c_sci_$colon$colon(new $c_Lstocktani_model_Product("P-03", "Pupuk Hayati EM4 Pertanian 1L", "Hayati", 4, 25000.0, 32000.0, 5, "2026-12-05"), new $c_sci_$colon$colon(new $c_Lstocktani_model_Product("P-04", "SP-36 Petro 50kg", "Fosfat", 0, 140000.0, 160000.0, 5, "2027-05-20"), new $c_sci_$colon$colon(new $c_Lstocktani_model_Product("P-05", "POC Petroganik Cair 1L", "Organik", 30, 20000.0, 26000.0, 8, "2026-12-25"), $m_sci_Nil$())))));
   var mutationType = $s_Lstocktani_model_MutationType$__In__Lstocktani_model_MutationType();
   var $x_1 = new $c_Lstocktani_model_StockMutation("M-01", "P-01", mutationType, 25, "2026-11-20", "Barang dari Distributor");
@@ -5154,21 +6700,51 @@ $h_Lstocktani_Main$.prototype = $c_Lstocktani_Main$.prototype;
 $c_Lstocktani_Main$.prototype.main__AT__V = (function(args) {
   window.onload = ((_$1) => {
     $p_Lstocktani_Main$__loadFromStorage__V($m_Lstocktani_Main$());
-    var this$1 = $n($m_Lstocktani_Main$().Lstocktani_Main$__f_products);
-    _return: {
-      var these = this$1;
-      while ((!$n(these).isEmpty__Z())) {
-        var arg1 = $n(these).head__O();
-        var p = $as_Lstocktani_model_Product(arg1);
-        if (($n(p).Lstocktani_model_Product__f_stock <= $n(p).Lstocktani_model_Product__f_minStock)) {
-          var hasIssues = true;
-          break _return;
+    var savedUsername = $as_T(window.localStorage.getItem("stocktani_user"));
+    var $x_2 = $m_Lstocktani_Main$();
+    var this$1 = $n($m_s_Option$().apply__O__s_Option(savedUsername));
+    if (this$1.isEmpty__Z()) {
+      var $x_1 = $m_s_None$();
+    } else {
+      var arg1 = this$1.get__O();
+      var u = $as_T(arg1);
+      var this$2 = $n($m_Lstocktani_Main$().Lstocktani_Main$__f_registeredUsers);
+      _return: {
+        var these = this$2;
+        while ((!$n(these).isEmpty__Z())) {
+          var arg1$1 = $n(these).head__O();
+          var _$2 = $as_Lstocktani_model_UserAccount(arg1$1);
+          if (($n(_$2).Lstocktani_model_UserAccount__f_username === u)) {
+            var $x_1 = new $c_s_Some($n(these).head__O());
+            break _return;
+          }
+          these = $as_sci_List($n(these).tail__O());
         }
-        these = $as_sci_List($n(these).tail__O());
+        var $x_1 = $m_s_None$();
       }
-      var hasIssues = false;
     }
-    $m_Lstocktani_Main$().Lstocktani_Main$__f_showNotificationPopup = hasIssues;
+    $x_2.Lstocktani_Main$__f_currentUser = $x_1;
+    var $x_4 = $m_Lstocktani_Main$();
+    var this$3 = $n($m_Lstocktani_Main$().Lstocktani_Main$__f_currentUser);
+    if ((!this$3.isEmpty__Z())) {
+      var this$4 = $n($m_Lstocktani_Main$().Lstocktani_Main$__f_products);
+      _return$1: {
+        var these$1 = this$4;
+        while ((!$n(these$1).isEmpty__Z())) {
+          var arg1$2 = $n(these$1).head__O();
+          var p = $as_Lstocktani_model_Product(arg1$2);
+          if (($n(p).Lstocktani_model_Product__f_stock <= $n(p).Lstocktani_model_Product__f_minStock)) {
+            var $x_3 = true;
+            break _return$1;
+          }
+          these$1 = $as_sci_List($n(these$1).tail__O());
+        }
+        var $x_3 = false;
+      }
+    } else {
+      var $x_3 = false;
+    }
+    $x_4.Lstocktani_Main$__f_showNotificationPopup = $x_3;
     $p_Lstocktani_Main$__renderApp__V($m_Lstocktani_Main$());
   });
 });
@@ -5181,6 +6757,64 @@ function $m_Lstocktani_Main$() {
     $n_Lstocktani_Main$ = new $c_Lstocktani_Main$();
   }
   return $n_Lstocktani_Main$;
+}
+function $p_Lstocktani_core_BusinessLogic$__toEpochDays__T__s_Option($thiz, dateStr) {
+  var $x_1 = $m_s_Predef$();
+  var this$1 = $n(dateStr);
+  var this$2 = $n($x_1.wrapRefArray__AO__scm_ArraySeq$ofRef($f_T__split__T__I__AT(this$1, "-", 0)));
+  var x2 = $m_sci_Nil$().prependedAll__sc_IterableOnce__sci_List(this$2);
+  if ((x2 !== null)) {
+    if (($n(x2).lengthCompare__I__I(3) === 0)) {
+      var this$7 = $n(x2);
+      var x4 = $as_T($f_sc_LinearSeqOps__apply__I__O(this$7, 0));
+      var this$9 = $n(x2);
+      var x5 = $as_T($f_sc_LinearSeqOps__apply__I__O(this$9, 1));
+      var this$11 = $n(x2);
+      var x6 = $as_T($f_sc_LinearSeqOps__apply__I__O(this$11, 2));
+      var this$14 = $n($m_sc_StringParsers$().parseInt__T__s_Option(x4));
+      if (this$14.isEmpty__Z()) {
+        return $m_s_None$();
+      } else {
+        var arg1 = this$14.get__O();
+        var y = $uI(arg1);
+        var this$17 = $n($m_sc_StringParsers$().parseInt__T__s_Option(x5));
+        if (this$17.isEmpty__Z()) {
+          return $m_s_None$();
+        } else {
+          var arg1$1 = this$17.get__O();
+          var m = $uI(arg1$1);
+          var this$20 = $n($m_sc_StringParsers$().parseInt__T__s_Option(x6));
+          if (this$20.isEmpty__Z()) {
+            return $m_s_None$();
+          } else {
+            var arg1$2 = this$20.get__O();
+            var d = $uI(arg1$2);
+            var yr = ((m <= 2) ? (((-1) + y) | 0) : y);
+            var era = ((((yr >= 0) ? yr : (((-399) + yr) | 0)) / 400) | 0);
+            var yoe = ((yr - Math.imul(400, era)) | 0);
+            var doy = (((-1) + ((((((2 + Math.imul(153, ((m + ((m > 2) ? (-3) : 9)) | 0))) | 0) / 5) | 0) + d) | 0)) | 0);
+            var doe = ((((((Math.imul(365, yoe) + ((yoe / 4) | 0)) | 0) - ((yoe / 100) | 0)) | 0) + doy) | 0);
+            var hi = (era >> 31);
+            var b0 = (65535 & era);
+            var b1 = ((era >>> 16) | 0);
+            var a0b0 = Math.imul(15025, b0);
+            var a1b0 = (b0 << 1);
+            var a0b1 = Math.imul(15025, b1);
+            var lo = ((a0b0 + (((a1b0 + a0b1) | 0) << 16)) | 0);
+            var c1part = ((((a0b0 >>> 16) | 0) + a0b1) | 0);
+            var hi$1 = ((((((Math.imul(146097, hi) + (b1 << 1)) | 0) + ((c1part >>> 16) | 0)) | 0) + (((((65535 & c1part) + a1b0) | 0) >>> 16) | 0)) | 0);
+            var hi$2 = (doe >> 31);
+            var lo$1 = ((lo + doe) | 0);
+            var hi$3 = ((((-2147483648) ^ lo$1) < ((-2147483648) ^ lo)) ? ((1 + ((hi$1 + hi$2) | 0)) | 0) : ((hi$1 + hi$2) | 0));
+            var lo$2 = (((-719468) + lo$1) | 0);
+            var hi$4 = ((((-2147483648) ^ lo$2) < 2146764180) ? hi$3 : (((-1) + hi$3) | 0));
+            return new $c_s_Some(new $c_RTLong(lo$2, hi$4));
+          }
+        }
+      }
+    }
+  }
+  return $m_s_None$();
 }
 /** @constructor */
 function $c_Lstocktani_core_BusinessLogic$() {
@@ -5284,6 +6918,23 @@ $c_Lstocktani_core_BusinessLogic$.prototype.applyMutation__Lstocktani_model_Prod
 $c_Lstocktani_core_BusinessLogic$.prototype.calculateExpiryDiscount__I__D = (function(daysUntilExpiry) {
   return ((daysUntilExpiry <= 0) ? 0.5 : ((daysUntilExpiry <= 14) ? 0.3 : ((daysUntilExpiry <= 30) ? 0.15 : 0.0)));
 });
+$c_Lstocktani_core_BusinessLogic$.prototype.calculateDaysUntilExpiry__T__T__I = (function(todayDate, expiryDate) {
+  var _1 = $p_Lstocktani_core_BusinessLogic$__toEpochDays__T__s_Option(this, todayDate);
+  var _2 = $p_Lstocktani_core_BusinessLogic$__toEpochDays__T__s_Option(this, expiryDate);
+  if ((_1 instanceof $c_s_Some)) {
+    var t = $uJ($n($as_s_Some(_1)).s_Some__f_value);
+    var lo = t.RTLong__f_lo;
+    var hi = t.RTLong__f_hi;
+    if ((_2 instanceof $c_s_Some)) {
+      var t$1 = $uJ($n($as_s_Some(_2)).s_Some__f_value);
+      var lo$1 = t$1.RTLong__f_lo;
+      var hi$1 = t$1.RTLong__f_hi;
+      var lo$2 = ((lo$1 - lo) | 0);
+      return lo$2;
+    }
+  }
+  return 999;
+});
 $c_Lstocktani_core_BusinessLogic$.prototype.applyDiscount__D__D__D = (function(price, discountRate) {
   return (price * (1.0 - discountRate));
 });
@@ -5343,6 +6994,17 @@ $c_Lstocktani_core_BusinessLogic$.prototype.generateNextProductId__sci_List__T =
   var maxId = $uI(acc);
   var nextNumber = ((1 + maxId) | 0);
   return $m_sc_StringOps$().format$extension__T__sci_Seq__T("P-%02d", $m_sr_ScalaRunTime$().genericWrapArray__O__sci_ArraySeq(new $ac_O([nextNumber])));
+});
+$c_Lstocktani_core_BusinessLogic$.prototype.makeDiscountedProfitCalculator__D__D__F1 = (function(discountRate, buyPrice) {
+  var discountStep = new $c_sjsr_AnonFunction1(((originalSellPrice) => {
+    var originalSellPrice$1 = $uD(originalSellPrice);
+    return $m_Lstocktani_core_BusinessLogic$().applyDiscount__D__D__D(originalSellPrice$1, discountRate);
+  }));
+  var profitStep = new $c_sjsr_AnonFunction1(((discountedPrice) => {
+    var discountedPrice$1 = $uD(discountedPrice);
+    return (discountedPrice$1 - buyPrice);
+  }));
+  return $f_F1__andThen__F1__F1(discountStep, profitStep);
 });
 $c_Lstocktani_core_BusinessLogic$.prototype.calculateProjectedRevenueChaining__sci_List__I__D = (function(products, minDaysToExpiry) {
   var this$1 = $n(products);
@@ -5450,29 +7112,58 @@ $c_Lstocktani_core_BusinessLogic$.prototype.calculateBulkDiscount__I__sci_List__
   var currentMaxDiscount$tailLocal1 = currentMaxDiscount;
   var tierDiscounts$tailLocal1 = tierDiscounts;
   while (true) {
-    var x2 = tierDiscounts$tailLocal1;
+    var x14 = tierDiscounts$tailLocal1;
     var x = $m_sci_Nil$();
-    if (x.equals__O__Z(x2)) {
+    if (x.equals__O__Z(x14)) {
       return currentMaxDiscount$tailLocal1;
     }
-    if ((x2 instanceof $c_sci_$colon$colon)) {
-      var x3 = $as_sci_$colon$colon(x2);
-      var x4 = $as_T2($n(x3).sci_$colon$colon__f_head);
-      var x5 = $n(x3).sci_$colon$colon__f_next;
-      if ((x4 !== null)) {
-        var minQty = $uI($n(x4).T2__f__1);
-        var discount = $uD($n(x4).T2__f__2);
+    if ((x14 instanceof $c_sci_$colon$colon)) {
+      var x15 = $as_sci_$colon$colon(x14);
+      var x16 = $as_T2($n(x15).sci_$colon$colon__f_head);
+      var x17 = $n(x15).sci_$colon$colon__f_next;
+      if ((x16 !== null)) {
+        var minQty = $uI($n(x16).T2__f__1);
+        var discount = $uD($n(x16).T2__f__2);
         if (((remainingStock >= minQty) && (discount > currentMaxDiscount$tailLocal1))) {
-          tierDiscounts$tailLocal1 = x5;
+          tierDiscounts$tailLocal1 = x17;
           currentMaxDiscount$tailLocal1 = discount;
           continue;
         } else {
-          tierDiscounts$tailLocal1 = x5;
+          tierDiscounts$tailLocal1 = x17;
           continue;
         }
       }
     }
-    throw new $c_s_MatchError(x2);
+    throw new $c_s_MatchError(x14);
+  }
+});
+$c_Lstocktani_core_BusinessLogic$.prototype.authenticate__T__T__sci_List__s_util_Either = (function(username, password, users) {
+  var cleanUser = $f_T__trim__T($n(username));
+  var this$1 = $n(cleanUser);
+  if ((this$1 === "")) {
+    var $x_1 = true;
+  } else {
+    var this$2 = $n(password);
+    var $x_1 = (this$2 === "");
+  }
+  if ($x_1) {
+    return new $c_s_util_Left("Username dan password wajib diisi!");
+  } else {
+    var this$4 = $n(users);
+    _return: {
+      var these = this$4;
+      while ((!$n(these).isEmpty__Z())) {
+        var arg1 = $n(these).head__O();
+        var u = $as_Lstocktani_model_UserAccount(arg1);
+        if ((($n(u).Lstocktani_model_UserAccount__f_username === cleanUser) && ($n(u).Lstocktani_model_UserAccount__f_password === password))) {
+          var this$5 = new $c_s_Some($n(these).head__O());
+          break _return;
+        }
+        these = $as_sci_List($n(these).tail__O());
+      }
+      var this$5 = $m_s_None$();
+    }
+    return (this$5.isEmpty__Z() ? new $c_s_util_Left("Username atau password salah!") : new $c_s_util_Right(this$5.get__O()));
   }
 });
 var $d_Lstocktani_core_BusinessLogic$ = new $TypeData().initClass($c_Lstocktani_core_BusinessLogic$, "stocktani.core.BusinessLogic$", ({
@@ -5960,6 +7651,157 @@ function $m_ju_Formatter$RootLocaleInfo$() {
   }
   return $n_ju_Formatter$RootLocaleInfo$;
 }
+function $p_ju_regex_Matcher__ensureLastMatch__O($thiz) {
+  if (($thiz.ju_regex_Matcher__f_lastMatch === null)) {
+    throw $ct_jl_IllegalStateException__T__(new $c_jl_IllegalStateException(), "No match available");
+  }
+  return $thiz.ju_regex_Matcher__f_lastMatch;
+}
+/** @constructor */
+function $c_ju_regex_Matcher(pattern0, input0) {
+  this.ju_regex_Matcher__f_pattern0 = null;
+  this.ju_regex_Matcher__f_java$util$regex$Matcher$$input0 = null;
+  this.ju_regex_Matcher__f_regionStart0 = 0;
+  this.ju_regex_Matcher__f_inputstr = null;
+  this.ju_regex_Matcher__f_position = 0;
+  this.ju_regex_Matcher__f_lastMatch = null;
+  this.ju_regex_Matcher__f_pattern0 = pattern0;
+  this.ju_regex_Matcher__f_java$util$regex$Matcher$$input0 = input0;
+  this.ju_regex_Matcher__f_regionStart0 = 0;
+  $n(this.ju_regex_Matcher__f_java$util$regex$Matcher$$input0);
+  this.ju_regex_Matcher__f_inputstr = this.ju_regex_Matcher__f_java$util$regex$Matcher$$input0;
+  this.ju_regex_Matcher__f_position = 0;
+  this.ju_regex_Matcher__f_lastMatch = null;
+}
+$c_ju_regex_Matcher.prototype = new $h_O();
+$c_ju_regex_Matcher.prototype.constructor = $c_ju_regex_Matcher;
+/** @constructor */
+function $h_ju_regex_Matcher() {
+}
+$h_ju_regex_Matcher.prototype = $c_ju_regex_Matcher.prototype;
+$c_ju_regex_Matcher.prototype.find__Z = (function() {
+  var this$1 = $n(this.ju_regex_Matcher__f_pattern0);
+  var input = this.ju_regex_Matcher__f_inputstr;
+  var start = this.ju_regex_Matcher__f_position;
+  var mtch = this$1.java$util$regex$Pattern$$execFindInternal__T__I__O(input, start);
+  var end = $uI(this$1.ju_regex_Pattern__f_java$util$regex$Pattern$$jsRegExpForFind.lastIndex);
+  if ((mtch !== null)) {
+    var $x_1 = ((end === $uI(mtch.index)) ? ((1 + end) | 0) : end);
+  } else {
+    var this$2 = $n(this.ju_regex_Matcher__f_inputstr);
+    var $x_1 = ((1 + this$2.length) | 0);
+  }
+  this.ju_regex_Matcher__f_position = $x_1;
+  this.ju_regex_Matcher__f_lastMatch = mtch;
+  return (mtch !== null);
+});
+$c_ju_regex_Matcher.prototype.start__I = (function() {
+  return (($uI($p_ju_regex_Matcher__ensureLastMatch__O(this).index) + this.ju_regex_Matcher__f_regionStart0) | 0);
+});
+$c_ju_regex_Matcher.prototype.end__I = (function() {
+  var $x_1 = this.start__I();
+  var this$1 = $n(this.group__T());
+  return (($x_1 + this$1.length) | 0);
+});
+$c_ju_regex_Matcher.prototype.group__T = (function() {
+  var x = $p_ju_regex_Matcher__ensureLastMatch__O(this)[0];
+  return $as_T(x);
+});
+var $d_ju_regex_Matcher = new $TypeData().initClass($c_ju_regex_Matcher, "java.util.regex.Matcher", ({
+  ju_regex_Matcher: 1,
+  ju_regex_MatchResult: 1
+}));
+/** @constructor */
+function $c_ju_regex_Pattern(_pattern, _flags, jsPattern, jsFlags, sticky, groupCount, groupNumberMap, namedGroups) {
+  this.ju_regex_Pattern__f__pattern = null;
+  this.ju_regex_Pattern__f_java$util$regex$Pattern$$jsFlags = null;
+  this.ju_regex_Pattern__f_java$util$regex$Pattern$$sticky = false;
+  this.ju_regex_Pattern__f_java$util$regex$Pattern$$jsRegExpForFind = null;
+  this.ju_regex_Pattern__f__pattern = _pattern;
+  this.ju_regex_Pattern__f_java$util$regex$Pattern$$jsFlags = jsFlags;
+  this.ju_regex_Pattern__f_java$util$regex$Pattern$$sticky = sticky;
+  this.ju_regex_Pattern__f_java$util$regex$Pattern$$jsRegExpForFind = new RegExp(jsPattern, (this.ju_regex_Pattern__f_java$util$regex$Pattern$$jsFlags + (this.ju_regex_Pattern__f_java$util$regex$Pattern$$sticky ? "gy" : "g")));
+  new RegExp((("^(?:" + jsPattern) + ")$"), jsFlags);
+}
+$c_ju_regex_Pattern.prototype = new $h_O();
+$c_ju_regex_Pattern.prototype.constructor = $c_ju_regex_Pattern;
+/** @constructor */
+function $h_ju_regex_Pattern() {
+}
+$h_ju_regex_Pattern.prototype = $c_ju_regex_Pattern.prototype;
+$c_ju_regex_Pattern.prototype.java$util$regex$Pattern$$execFindInternal__T__I__O = (function(input, start) {
+  var regexp = this.ju_regex_Pattern__f_java$util$regex$Pattern$$jsRegExpForFind;
+  regexp.lastIndex = start;
+  return regexp.exec(input);
+});
+$c_ju_regex_Pattern.prototype.toString__T = (function() {
+  return this.ju_regex_Pattern__f__pattern;
+});
+$c_ju_regex_Pattern.prototype.java$util$regex$Pattern$$split__T__I__AT = (function(inputStr, limit) {
+  if ((inputStr === "")) {
+    return new ($d_T.getArrayOf().constr)([""]);
+  } else {
+    var lim = ((limit > 0) ? limit : 2147483647);
+    var this$1 = $n(inputStr);
+    var matcher = new $c_ju_regex_Matcher(this, this$1);
+    var result = [];
+    var prevEnd = 0;
+    while ((($uI(result.length) < (((-1) + lim) | 0)) && matcher.find__Z())) {
+      if ((matcher.end__I() !== 0)) {
+        var this$2 = $n(inputStr);
+        var beginIndex = prevEnd;
+        var endIndex = matcher.start__I();
+        if ((beginIndex < 0)) {
+          $charAt(this$2, beginIndex);
+        }
+        if ((endIndex > this$2.length)) {
+          $charAt(this$2, endIndex);
+        }
+        if ((endIndex < beginIndex)) {
+          $charAt(this$2, (-1));
+        }
+        var $x_1 = result.push($as_T(this$2.substring(beginIndex, endIndex)));
+        $uI($x_1);
+      }
+      prevEnd = matcher.end__I();
+    }
+    var this$3 = $n(inputStr);
+    var beginIndex$1 = prevEnd;
+    if (((beginIndex$1 < 0) || (beginIndex$1 > this$3.length))) {
+      $charAt(this$3, beginIndex$1);
+    }
+    result.push($as_T(this$3.substring(beginIndex$1)));
+    var actualLength = $uI(result.length);
+    if ((limit === 0)) {
+      while (true) {
+        if ((actualLength !== 0)) {
+          var x = result[(((-1) + actualLength) | 0)];
+          var $x_2 = ((x !== null) && $dp_equals__O__Z($n(x), ""));
+        } else {
+          var $x_2 = false;
+        }
+        if ($x_2) {
+          actualLength = (((-1) + actualLength) | 0);
+        } else {
+          break;
+        }
+      }
+    }
+    var r = new ($d_T.getArrayOf().constr)(actualLength);
+    var end = actualLength;
+    var i = 0;
+    while ((i < end)) {
+      var value = i;
+      r.set(value, $as_T(result[value]));
+      i = ((1 + i) | 0);
+    }
+    return r;
+  }
+});
+var $d_ju_regex_Pattern = new $TypeData().initClass($c_ju_regex_Pattern, "java.util.regex.Pattern", ({
+  ju_regex_Pattern: 1,
+  Ljava_io_Serializable: 1
+}));
 function $p_s_Array$__slowcopy__O__I__O__I__I__V($thiz, src, srcPos, dest, destPos, length) {
   var i = srcPos;
   var j = destPos;
@@ -6063,6 +7905,39 @@ $c_s_LowPriorityImplicits.prototype.constructor = $c_s_LowPriorityImplicits;
 function $h_s_LowPriorityImplicits() {
 }
 $h_s_LowPriorityImplicits.prototype = $c_s_LowPriorityImplicits.prototype;
+$c_s_LowPriorityImplicits.prototype.wrapRefArray__AO__scm_ArraySeq$ofRef = (function(xs) {
+  if ((xs === null)) {
+    return null;
+  } else if (($n(xs).u.length === 0)) {
+    var this$1 = $m_scm_ArraySeq$();
+    return this$1.scm_ArraySeq$__f_EmptyArraySeq;
+  } else {
+    return new $c_scm_ArraySeq$ofRef(xs);
+  }
+});
+/** @constructor */
+function $c_s_Option$() {
+}
+$c_s_Option$.prototype = new $h_O();
+$c_s_Option$.prototype.constructor = $c_s_Option$;
+/** @constructor */
+function $h_s_Option$() {
+}
+$h_s_Option$.prototype = $c_s_Option$.prototype;
+$c_s_Option$.prototype.apply__O__s_Option = (function(x) {
+  return ((x === null) ? $m_s_None$() : new $c_s_Some(x));
+});
+var $d_s_Option$ = new $TypeData().initClass($c_s_Option$, "scala.Option$", ({
+  s_Option$: 1,
+  Ljava_io_Serializable: 1
+}));
+var $n_s_Option$;
+function $m_s_Option$() {
+  if ((!$n_s_Option$)) {
+    $n_s_Option$ = new $c_s_Option$();
+  }
+  return $n_s_Option$;
+}
 /** @constructor */
 function $c_sci_MapNode() {
 }
@@ -8656,6 +10531,87 @@ function $asArrayOf_Lstocktani_model_StockMutation(obj, depth) {
 }
 var $d_Lstocktani_model_StockMutation = new $TypeData().initClass($c_Lstocktani_model_StockMutation, "stocktani.model.StockMutation", ({
   Lstocktani_model_StockMutation: 1,
+  s_Equals: 1,
+  s_Product: 1,
+  Ljava_io_Serializable: 1
+}));
+/** @constructor */
+function $c_Lstocktani_model_UserAccount(username, password, fullName, role) {
+  this.Lstocktani_model_UserAccount__f_username = null;
+  this.Lstocktani_model_UserAccount__f_password = null;
+  this.Lstocktani_model_UserAccount__f_fullName = null;
+  this.Lstocktani_model_UserAccount__f_role = null;
+  this.Lstocktani_model_UserAccount__f_username = username;
+  this.Lstocktani_model_UserAccount__f_password = password;
+  this.Lstocktani_model_UserAccount__f_fullName = fullName;
+  this.Lstocktani_model_UserAccount__f_role = role;
+}
+$c_Lstocktani_model_UserAccount.prototype = new $h_O();
+$c_Lstocktani_model_UserAccount.prototype.constructor = $c_Lstocktani_model_UserAccount;
+/** @constructor */
+function $h_Lstocktani_model_UserAccount() {
+}
+$h_Lstocktani_model_UserAccount.prototype = $c_Lstocktani_model_UserAccount.prototype;
+$c_Lstocktani_model_UserAccount.prototype.productIterator__sc_Iterator = (function() {
+  return new $c_s_Product$$anon$1(this);
+});
+$c_Lstocktani_model_UserAccount.prototype.hashCode__I = (function() {
+  var this$2 = $m_s_util_hashing_MurmurHash3$();
+  return this$2.productHash__s_Product__I__Z__I(this, (-889275714), false);
+});
+$c_Lstocktani_model_UserAccount.prototype.equals__O__Z = (function(x$0) {
+  if ((this === x$0)) {
+    return true;
+  } else if ((x$0 instanceof $c_Lstocktani_model_UserAccount)) {
+    var x$0$2 = $as_Lstocktani_model_UserAccount(x$0);
+    return (((((this.Lstocktani_model_UserAccount__f_username === $n(x$0$2).Lstocktani_model_UserAccount__f_username) && (this.Lstocktani_model_UserAccount__f_password === $n(x$0$2).Lstocktani_model_UserAccount__f_password)) && (this.Lstocktani_model_UserAccount__f_fullName === $n(x$0$2).Lstocktani_model_UserAccount__f_fullName)) && (this.Lstocktani_model_UserAccount__f_role === $n(x$0$2).Lstocktani_model_UserAccount__f_role)) && ($n(x$0$2), true));
+  } else {
+    return false;
+  }
+});
+$c_Lstocktani_model_UserAccount.prototype.toString__T = (function() {
+  return $m_sr_ScalaRunTime$()._toString__s_Product__T(this);
+});
+$c_Lstocktani_model_UserAccount.prototype.productArity__I = (function() {
+  return 4;
+});
+$c_Lstocktani_model_UserAccount.prototype.productPrefix__T = (function() {
+  return "UserAccount";
+});
+$c_Lstocktani_model_UserAccount.prototype.productElement__I__O = (function(n) {
+  switch (n) {
+    case 0: {
+      return this.Lstocktani_model_UserAccount__f_username;
+      break;
+    }
+    case 1: {
+      return this.Lstocktani_model_UserAccount__f_password;
+      break;
+    }
+    case 2: {
+      return this.Lstocktani_model_UserAccount__f_fullName;
+      break;
+    }
+    case 3: {
+      return this.Lstocktani_model_UserAccount__f_role;
+      break;
+    }
+    default: {
+      throw $ct_jl_IndexOutOfBoundsException__T__(new $c_jl_IndexOutOfBoundsException(), ("" + n));
+    }
+  }
+});
+function $as_Lstocktani_model_UserAccount(obj) {
+  return (((obj instanceof $c_Lstocktani_model_UserAccount) || (obj === null)) ? obj : $throwClassCastException(obj, "stocktani.model.UserAccount"));
+}
+function $isArrayOf_Lstocktani_model_UserAccount(obj, depth) {
+  return (!(!(((obj && obj.$classData) && (obj.$classData.arrayDepth === depth)) && obj.$classData.arrayBase.ancestors.Lstocktani_model_UserAccount)));
+}
+function $asArrayOf_Lstocktani_model_UserAccount(obj, depth) {
+  return (($isArrayOf_Lstocktani_model_UserAccount(obj, depth) || (obj === null)) ? obj : $throwArrayCastException(obj, "Lstocktani.model.UserAccount;", depth));
+}
+var $d_Lstocktani_model_UserAccount = new $TypeData().initClass($c_Lstocktani_model_UserAccount, "stocktani.model.UserAccount", ({
+  Lstocktani_model_UserAccount: 1,
   s_Equals: 1,
   s_Product: 1,
   Ljava_io_Serializable: 1
@@ -11708,6 +13664,10 @@ var $d_jl_NumberFormatException = new $TypeData().initClass($c_jl_NumberFormatEx
   jl_Throwable: 1,
   Ljava_io_Serializable: 1
 }));
+function $f_T__codePointAt__I__I($thiz, index) {
+  $charAt($thiz, index);
+  return $uI($thiz.codePointAt(index));
+}
 function $f_T__hashCode__I($thiz) {
   var res = 0;
   var mul = 1;
@@ -11741,6 +13701,17 @@ function $f_T__getChars__I__I__AC__I__V($thiz, srcBegin, srcEnd, dst, dstBegin) 
 function $f_T__indexOf__I__I($thiz, ch) {
   var str = $m_jl_Character$().toString__I__T(ch);
   return $uI($thiz.indexOf(str));
+}
+function $f_T__repeat__I__T($thiz, count) {
+  if ((count < 0)) {
+    throw $ct_jl_IllegalArgumentException__(new $c_jl_IllegalArgumentException());
+  } else {
+    return $as_T($thiz.repeat(count));
+  }
+}
+function $f_T__split__T__I__AT($thiz, regex, limit) {
+  var this$2 = $n($m_ju_regex_PatternCompiler$().compile__T__I__ju_regex_Pattern(regex, 0));
+  return this$2.java$util$regex$Pattern$$split__T__I__AT($thiz, limit);
 }
 function $f_T__trim__T($thiz) {
   var len = $thiz.length;
@@ -11847,6 +13818,43 @@ var $d_ju_FormatterClosedException = new $TypeData().initClass($c_ju_FormatterCl
 }));
 class $c_ju_IllegalFormatException extends $c_jl_IllegalArgumentException {
 }
+class $c_ju_regex_PatternSyntaxException extends $c_jl_IllegalArgumentException {
+  constructor(desc, regex, index) {
+    super();
+    this.ju_regex_PatternSyntaxException__f_desc = null;
+    this.ju_regex_PatternSyntaxException__f_regex = null;
+    this.ju_regex_PatternSyntaxException__f_index = 0;
+    this.ju_regex_PatternSyntaxException__f_desc = desc;
+    this.ju_regex_PatternSyntaxException__f_regex = regex;
+    this.ju_regex_PatternSyntaxException__f_index = index;
+    $ct_jl_Throwable__T__jl_Throwable__Z__Z__(this, null, null, true, true);
+  }
+  getMessage__T() {
+    var idx = this.ju_regex_PatternSyntaxException__f_index;
+    var re = this.ju_regex_PatternSyntaxException__f_regex;
+    var indexHint = ((idx < 0) ? "" : (" near index " + idx));
+    var base = (((this.ju_regex_PatternSyntaxException__f_desc + indexHint) + "\n") + re);
+    if (((idx >= 0) && (re !== null))) {
+      var this$1 = $n(re);
+      var $x_1 = (idx < this$1.length);
+    } else {
+      var $x_1 = false;
+    }
+    if ($x_1) {
+      return (((base + "\n") + $f_T__repeat__I__T(" ", idx)) + "^");
+    } else {
+      return base;
+    }
+  }
+}
+var $d_ju_regex_PatternSyntaxException = new $TypeData().initClass($c_ju_regex_PatternSyntaxException, "java.util.regex.PatternSyntaxException", ({
+  ju_regex_PatternSyntaxException: 1,
+  jl_IllegalArgumentException: 1,
+  jl_RuntimeException: 1,
+  jl_Exception: 1,
+  jl_Throwable: 1,
+  Ljava_io_Serializable: 1
+}));
 /** @constructor */
 function $c_s_None$() {
 }

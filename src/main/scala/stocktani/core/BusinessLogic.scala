@@ -5,7 +5,6 @@ import scala.annotation.tailrec
 
 object BusinessLogic:
 
-  // 1. Validasi input produk baru
   def validateProduct(p: Product): Either[String, Product] =
     if p.name.trim.isEmpty then Left("Nama produk tidak boleh kosong!")
     else if p.stock < 0 then Left("Stok tidak boleh negatif!")
@@ -13,34 +12,49 @@ object BusinessLogic:
     else if p.sellPrice < p.buyPrice then Left("Harga jual tidak boleh lebih kecil dari harga beli!")
     else Right(p)
 
-  // 2. Mutasi stok produk (Immutability)
   def applyMutation(product: Product, mutation: StockMutation): Product =
     mutation.mutationType match
       case MutationType.In  => product.copy(stock = product.stock + mutation.quantity)
       case MutationType.Out => product.copy(stock = math.max(0, product.stock - mutation.quantity))
 
-  // 3. Diskon kadaluarsa
   def calculateExpiryDiscount(daysUntilExpiry: Int): Double =
     if daysUntilExpiry <= 0 then 0.50
     else if daysUntilExpiry <= 14 then 0.30
     else if daysUntilExpiry <= 30 then 0.15
     else 0.0
 
-  // 4. Harga setelah diskon
+  private def toEpochDays(dateStr: String): Option[Long] =
+    dateStr.split("-").toList match
+      case List(yStr, mStr, dStr) =>
+        for
+          y <- yStr.toIntOption
+          m <- mStr.toIntOption
+          d <- dStr.toIntOption
+        yield
+          val yr  = if m <= 2 then y - 1 else y
+          val era = (if yr >= 0 then yr else yr - 399) / 400
+          val yoe = yr - era * 400
+          val doy = (153 * (m + (if m > 2 then -3 else 9)) + 2) / 5 + d - 1
+          val doe = yoe * 365 + yoe / 4 - yoe / 100 + doy
+          era * 146097L + doe - 719468L
+      case _ => None
+
+  def calculateDaysUntilExpiry(todayDate: String, expiryDate: String): Int =
+    (toEpochDays(todayDate), toEpochDays(expiryDate)) match
+      case (Some(today), Some(exp)) => (exp - today).toInt
+      case _                        => 999
+
   def applyDiscount(price: Double, discountRate: Double): Double =
     price * (1.0 - discountRate)
 
-  // 5. Total modal gudang
   def calculateWarehouseAsset(products: List[Product]): Double =
     products.foldLeft(0.0)((acc, p) => acc + (p.stock * p.buyPrice))
 
-  // 6. Estimasi laba bersih
   def calculateNetProfit(grossProfit: Double, operationalCost: Double): Double =
     val profitAfterOps = grossProfit - operationalCost
     val tax = if profitAfterOps > 0 then profitAfterOps * 0.005 else 0.0
     profitAfterOps - tax
 
-  // 7. Generate ID Otomatis (Menggunakan foldLeft yang aman)
   def generateNextProductId(existingProducts: List[Product]): String =
     val maxId = existingProducts
       .flatMap(p => p.id.stripPrefix("P-").toIntOption)
@@ -48,11 +62,9 @@ object BusinessLogic:
     val nextNumber = maxId + 1
     f"P-$nextNumber%02d"
 
-  // 8. Higher-Order Function (HOF)
   def filterWithStrategy(products: List[Product], predicate: Product => Boolean): List[Product] =
     products.filter(predicate)
 
-  // 9. First-Class Functions & Lambda
   val stockFilters: Map[String, Product => Boolean] = Map(
     "SEMUA"   -> ((_: Product) => true),
     "MENIPIS" -> ((p: Product) => p.stock > 0 && p.stock <= p.minStock),
@@ -60,20 +72,17 @@ object BusinessLogic:
     "AMAN"    -> ((p: Product) => p.stock > p.minStock)
   )
 
-  // 10. Function Composition (andThen)
   def makeDiscountedProfitCalculator(discountRate: Double, buyPrice: Double): Double => Double =
     val discountStep: Double => Double = originalSellPrice => applyDiscount(originalSellPrice, discountRate)
     val profitStep: Double => Double   = discountedPrice => discountedPrice - buyPrice
     discountStep.andThen(profitStep)
 
-  // 11. Function Chaining
   def calculateProjectedRevenueChaining(products: List[Product], minDaysToExpiry: Int): Double =
     products
       .filter(p => p.stock > 0)
       .map(p => p.stock * p.sellPrice)
       .foldLeft(0.0)((acc, revenue) => acc + revenue)
 
-  // 12. Rekursi Tail-Call (@tailrec)
   @tailrec
   def calculateBulkDiscount(remainingStock: Int, tierDiscounts: List[(Int, Double)], currentMaxDiscount: Double = 0.0): Double =
     tierDiscounts match
@@ -83,5 +92,19 @@ object BusinessLogic:
           calculateBulkDiscount(remainingStock, tail, discount)
         else
           calculateBulkDiscount(remainingStock, tail, currentMaxDiscount)
+
+  // Pure Function: Verifikasi login menggunakan Either & koleksi fungsional (.find)
+  def authenticate(
+    username: String,
+    password: String,
+    users: List[UserAccount]
+  ): Either[String, UserAccount] =
+    val cleanUser = username.trim
+    if cleanUser.isEmpty || password.isEmpty then
+      Left("Username dan password wajib diisi!")
+    else
+      users
+        .find(u => u.username == cleanUser && u.password == password)
+        .toRight("Username atau password salah!")
 
 end BusinessLogic
