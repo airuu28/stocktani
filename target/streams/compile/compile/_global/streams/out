@@ -1,13 +1,419 @@
-[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E103] Syntax Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:118:4 [0m[0m[0m
-[0m[[0m[31merror[0m] [0m[0m[31m118 |[0m    [33mprivate[0m [33mdef[0m renderLoginPage(): String =[0m
-[0m[[0m[31merror[0m] [0m[0m[31m[31m    |[0m    ^^^^^^^[0m[0m
-[0m[[0m[31merror[0m] [0m[0m[31m    |[0m    this kind of statement is not allowed here[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:39:1 ----[0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m39 |[0m [33mprivate[0m [33mdef[0m saveToStorage(): Unit =[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m   |[0m ^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m   |[0mThe start of this line does not match any of the previous indentation widths.[0m
+[0m[[0m[31merror[0m] [0m[0m[31m   |[0mIndentation width of current line : 1 space[0m
+[0m[[0m[31merror[0m] [0m[0m[31m   |[0mThis falls between previous widths: 0 spaces and 2 spaces[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:58:2 ----[0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m58 |[0m  [33mprivate[0m [33mdef[0m loadFromStorage(): Unit =[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m   |[0m  ^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m   |[0mThe start of this line does not match any of the previous indentation widths.[0m
+[0m[[0m[31merror[0m] [0m[0m[31m   |[0mIndentation width of current line : 2 spaces[0m
+[0m[[0m[31merror[0m] [0m[0m[31m   |[0mThis falls between previous widths: 0 spaces and 4 spaces[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:589:0 ---[0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m589 |[0mend Main[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m    |[0m^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0mmisaligned end marker[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:40:22 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m40 |[0m    [33mval[0m [36mpJson[0m = [31m"["[0m + products.map { [36mp[0m =>[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m   |[0m                      ^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m   |[0mNot found: products - did you mean Product1? or perhaps Product2 or Product3 or Product4?[0m
+[0m[[0m[31merror[0m] [0m[0m[31m   |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m   |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:45:22 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m45 |[0m    [33mval[0m [36mmJson[0m = [31m"["[0m + mutations.map { [36mm[0m =>[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m   |[0m                      ^^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m   |[0m                      Not found: mutations[0m
+[0m[[0m[31merror[0m] [0m[0m[31m   |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m   |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:90:10 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m90 |[0m          products = defaultProducts[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m   |[0m          ^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m   |[0mNot found: products - did you mean Product1? or perhaps Product2 or Product3 or Product4?[0m
+[0m[[0m[31merror[0m] [0m[0m[31m   |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m   |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:90:21 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m90 |[0m          products = defaultProducts[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m   |[0m                     ^^^^^^^^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m   |[0m                     Not found: defaultProducts[0m
+[0m[[0m[31merror[0m] [0m[0m[31m   |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m   |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:91:10 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m91 |[0m          mutations = defaultMutations[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m   |[0m          ^^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m   |[0m          Not found: mutations[0m
+[0m[[0m[31merror[0m] [0m[0m[31m   |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m   |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:91:22 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m91 |[0m          mutations = defaultMutations[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m   |[0m                      ^^^^^^^^^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m   |[0m                      Not found: defaultMutations[0m
+[0m[[0m[31merror[0m] [0m[0m[31m   |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m   |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:63:8 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m63 |[0m        products = arrProd.toList.map { [36mitem[0m =>[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m   |[0m        ^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m   |[0mNot found: products - did you mean Product1? or perhaps Product2 or Product3 or Product4?[0m
+[0m[[0m[31merror[0m] [0m[0m[31m   |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m   |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:77:8 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m77 |[0m        mutations = arrMut.toList.map { [36mitem[0m =>[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m   |[0m        ^^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m   |[0m        Not found: mutations[0m
+[0m[[0m[31merror[0m] [0m[0m[31m   |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m   |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:93:6 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m93 |[0m      showNotificationPopup = currentUser.isDefined && products.exists([36mp[0m => p.stock <= p.minStock)[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m   |[0m      ^^^^^^^^^^^^^^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m   |[0m      Not found: showNotificationPopup[0m
+[0m[[0m[31merror[0m] [0m[0m[31m   |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m   |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:93:30 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m93 |[0m      showNotificationPopup = currentUser.isDefined && products.exists([36mp[0m => p.stock <= p.minStock)[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m   |[0m                              ^^^^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m   |[0m                              Not found: currentUser[0m
+[0m[[0m[31merror[0m] [0m[0m[31m   |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m   |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:98:4 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m98 |[0m    products = defaultProducts[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m   |[0m    ^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m   |[0mNot found: products - did you mean Product1? or perhaps Product2 or Product3 or Product4?[0m
+[0m[[0m[31merror[0m] [0m[0m[31m   |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m   |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:98:15 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m98 |[0m    products = defaultProducts[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m   |[0m               ^^^^^^^^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m   |[0m               Not found: defaultProducts[0m
+[0m[[0m[31merror[0m] [0m[0m[31m   |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m   |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:99:4 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m99 |[0m    mutations = defaultMutations[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m   |[0m    ^^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m   |[0m    Not found: mutations[0m
+[0m[[0m[31merror[0m] [0m[0m[31m   |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m   |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:99:16 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m99 |[0m    mutations = defaultMutations[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m   |[0m                ^^^^^^^^^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m   |[0m                Not found: defaultMutations[0m
+[0m[[0m[31merror[0m] [0m[0m[31m   |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m   |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:107:6 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m107 |[0m      currentUser = Option(savedUsername).flatMap([36mu[0m => registeredUsers.find(_.username == u))[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m    |[0m      ^^^^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m      Not found: currentUser[0m
 [0m[[0m[31merror[0m] [0m[0m[31m    |[0m[0m
 [0m[[0m[31merror[0m] [0m[0m[31m    |[0m longer explanation available when compiling with `-explain`[0m
-[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:155:27 [0m[0m[0m
-[0m[[0m[31merror[0m] [0m[0m[31m155 |[0m        appDiv.innerHTML = renderLoginPage()[0m
-[0m[[0m[31merror[0m] [0m[0m[31m[31m    |[0m                           ^^^^^^^^^^^^^^^[0m[0m
-[0m[[0m[31merror[0m] [0m[0m[31m    |[0m                           Not found: renderLoginPage[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:107:55 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m107 |[0m      currentUser = Option(savedUsername).flatMap([36mu[0m => registeredUsers.find(_.username == u))[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m    |[0m                                                       ^^^^^^^^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m                                            Not found: registeredUsers[0m
 [0m[[0m[31merror[0m] [0m[0m[31m    |[0m[0m
 [0m[[0m[31merror[0m] [0m[0m[31m    |[0m longer explanation available when compiling with `-explain`[0m
-[0m[[0m[31merror[0m] [0m[0mtwo errors found[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:108:6 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m108 |[0m      showNotificationPopup = currentUser.isDefined && products.exists([36mp[0m => p.stock <= p.minStock)[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m    |[0m      ^^^^^^^^^^^^^^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m      Not found: showNotificationPopup[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:108:30 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m108 |[0m      showNotificationPopup = currentUser.isDefined && products.exists([36mp[0m => p.stock <= p.minStock)[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m    |[0m                              ^^^^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m                              Not found: currentUser[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:156:4 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m156 |[0m    currentUser [33mmatch[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m    |[0m    ^^^^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m    Not found: currentUser[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:162:23 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m162 |[0m        [33mval[0m [36mdepleted[0m = products.filter(_.stock == [31m0[0m)[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m    |[0m                       ^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0mNot found: products - did you mean Product1? or perhaps Product2 or Product3 or Product4?[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:163:23 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m163 |[0m        [33mval[0m [36mlowStock[0m = products.filter([36mp[0m => p.stock > [31m0[0m && p.stock <= p.minStock)[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m    |[0m                       ^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0mNot found: products - did you mean Product1? or perhaps Product2 or Product3 or Product4?[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:170:63 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m170 |[0m              <span [33mclass[0m=[31m"badge bg-light text-success ms-1"[0m>${user.fullName} (${user.role})</span>[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m    |[0m                                                               ^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m                                                       Not found: user[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:170:81 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m170 |[0m              <span [33mclass[0m=[31m"badge bg-light text-success ms-1"[0m>${user.fullName} (${user.role})</span>[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m    |[0m                                                                                 ^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m                                                       Not found: user[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:186:52 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m186 |[0m            <button id=[31m"nav-produk"[0m [33mclass[0m=[31m"btn ${if currentTab == "[0mtab-[31mproduk" then "[0mbtn-[31msuccess" else "[0mbtn-[31mlight"}"[0m>📦 [31m1[0m. Data Produk</button>[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m    |[0m                                                    ^^^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m                                                 Not found: currentTab[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:187:52 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m187 |[0m            <button id=[31m"nav-mutasi"[0m [33mclass[0m=[31m"btn ${if currentTab == "[0mtab-[31mmutasi" then "[0mbtn-[31msuccess" else "[0mbtn-[31mlight"}"[0m>🔄 [31m2[0m. Mutasi Stok</button>[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m    |[0m                                                    ^^^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m                                                 Not found: currentTab[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:188:52 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m188 |[0m            <button id=[31m"nav-diskon"[0m [33mclass[0m=[31m"btn ${if currentTab == "[0mtab-[31mdiskon" then "[0mbtn-[31msuccess" else "[0mbtn-[31mlight"}"[0m>🏷️ [31m3[0m. Rekomendasi Diskon</button>[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m    |[0m                                                    ^^^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m                                                 Not found: currentTab[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:189:52 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m189 |[0m            <button id=[31m"nav-laba"[0m   [33mclass[0m=[31m"btn ${if currentTab == "[0mtab-[31mlaba" then "[0mbtn-[31msuccess" else "[0mbtn-[31mlight"}"[0m>📊 [31m4[0m. Estimasi Laba</button>[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m    |[0m                                                    ^^^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m                                                 Not found: currentTab[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:196:15 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m196 |[0m          ${[33mif[0m showNotificationPopup [33mthen[0m renderNotificationPopup(depleted, lowStock) [33melse[0m [31m""[0m}[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m    |[0m               ^^^^^^^^^^^^^^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m               Not found: showNotificationPopup[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:229:4 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m229 |[0m    currentTab [33mmatch[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m    |[0m    ^^^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m    Not found: currentTab[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:237:64 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m237 |[0m    [33mval[0m [36mcurrentPredicate[0m = BusinessLogic.stockFilters.getOrElse(activeFilterKey, (_: [35mProduct[0m) => [31mtrue[0m)[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m    |[0m                                                                ^^^^^^^^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m                                            Not found: activeFilterKey[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:238:52 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m238 |[0m    [33mval[0m [36mfiltered[0m = BusinessLogic.filterWithStrategy(products, currentPredicate)[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m    |[0m                                                    ^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0mNot found: products - did you mean Product1? or perhaps Product2 or Product3 or Product4?[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:266:57 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m266 |[0m    [33mval[0m [36mautoNextId[0m = BusinessLogic.generateNextProductId(products)[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m    |[0m                                                         ^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0mNot found: products - did you mean Product1? or perhaps Product2 or Product3 or Product4?[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:327:73 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m327 |[0m                <button [33mclass[0m=[31m"btn btn-outline-secondary btn-filter ${if activeFilterKey == "SEMUA" then "active" else ""}"[0m data-key=[31m"SEMUA"[0m>Semua</button>[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m    |[0m                                                                         ^^^^^^^^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m                                            Not found: activeFilterKey[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:328:71 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m328 |[0m                <button [33mclass[0m=[31m"btn btn-outline-warning btn-filter ${if activeFilterKey == "MENIPIS" then "active" else ""}"[0m data-key=[31m"MENIPIS"[0m>Menipis</button>[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m    |[0m                                                                       ^^^^^^^^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m                                            Not found: activeFilterKey[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:329:70 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m329 |[0m                <button [33mclass[0m=[31m"btn btn-outline-danger btn-filter ${if activeFilterKey == "HABIS" then "active" else ""}"[0m data-key=[31m"HABIS"[0m>Habis</button>[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m    |[0m                                                                      ^^^^^^^^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m                                            Not found: activeFilterKey[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:333:148 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m333 |[0m            <input id=[31m"input-cari"[0m [33mtype[0m=[31m"text"[0m [33mclass[0m=[31m"form-control form-control-sm mb-3"[0m placeholder=[31m"🔍 Cari nama pupuk atau kategori..."[0m value=[31m"${searchKeyword}"[0m>[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m    |[0m                                                                                                                                                    ^^^^^^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m                                              Not found: searchKeyword[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:360:18 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m360 |[0m    [33mval[0m [36moptions[0m = products.map([36mp[0m => [31ms"""<option value="[0m${p.id}[31m">[0m${p.name}[31m (Sisa: [0m${p.stock}[31m)</option>"""[0m).mkString[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m    |[0m                  ^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0mNot found: products - did you mean Product1? or perhaps Product2 or Product3 or Product4?[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:361:15 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m361 |[0m    [33mval[0m [36mrows[0m = mutations.map { [36mm[0m =>[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m    |[0m               ^^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m               Not found: mutations[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:401:15 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m401 |[0m    [33mval[0m [36mrows[0m = products.map { [36mp[0m =>[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m    |[0m               ^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0mNot found: products - did you mean Product1? or perhaps Product2 or Product3 or Product4?[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:445:54 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m445 |[0m    [33mval[0m [36mmodal[0m = BusinessLogic.calculateWarehouseAsset(products)[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m    |[0m                                                      ^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0mNot found: products - did you mean Product1? or perhaps Product2 or Product3 or Product4?[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:446:64 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m446 |[0m    [33mval[0m [36momset[0m = BusinessLogic.calculateProjectedRevenueChaining(products, [31m0[0m)[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m    |[0m                                                                ^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0mNot found: products - did you mean Product1? or perhaps Product2 or Product3 or Product4?[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:470:55 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m470 |[0m        BusinessLogic.authenticate(username, password, registeredUsers) [33mmatch[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m    |[0m                                                       ^^^^^^^^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m                                            Not found: registeredUsers[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:474:83 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m474 |[0m              alertDiv.innerHTML = [31ms"""<div class="alert alert-danger py-2 small">[0m$err[31m</div>"""[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m    |[0m                                                                                   ^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m                                                        Not found: err[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:476:12 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m476 |[0m            currentUser = Some(user)[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m    |[0m            ^^^^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m            Not found: currentUser[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:476:31 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m476 |[0m            currentUser = Some(user)[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m    |[0m                               ^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m                               Not found: user[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:477:62 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m477 |[0m            dom.window.localStorage.setItem([31m"stocktani_user"[0m, user.username)[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m    |[0m                                                              ^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m                                                       Not found: user[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:478:12 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m478 |[0m            showNotificationPopup = products.exists([36mp[0m => p.stock <= p.minStock)[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m    |[0m            ^^^^^^^^^^^^^^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m            Not found: showNotificationPopup[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:478:36 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m478 |[0m            showNotificationPopup = products.exists([36mp[0m => p.stock <= p.minStock)[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m    |[0m                                    ^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0mNot found: products - did you mean Product1? or perhaps Product2 or Product3 or Product4?[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:488:8 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m488 |[0m        products = products.filterNot(_.id == targetId)[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m    |[0m        ^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0mNot found: products - did you mean Product1? or perhaps Product2 or Product3 or Product4?[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:488:19 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m488 |[0m        products = products.filterNot(_.id == targetId)[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m    |[0m                   ^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0mNot found: products - did you mean Product1? or perhaps Product2 or Product3 or Product4?[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:497:61 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m497 |[0m        [33mif[0m b != [31mnull[0m [33mthen[0m b.addEventListener([31m"click"[0m, _ => { currentTab = tab; renderApp() })[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m    |[0m                                                             ^^^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m                                                 Not found: currentTab[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:508:6 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m508 |[0m      currentUser = None[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m    |[0m      ^^^^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m      Not found: currentUser[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:514:69 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m514 |[0m    [33mif[0m btnOpen != [31mnull[0m [33mthen[0m btnOpen.addEventListener([31m"click"[0m, _ => { showNotificationPopup = [31mtrue[0m; renderApp() })[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m    |[0m                                                                     ^^^^^^^^^^^^^^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m                                      Not found: showNotificationPopup[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:517:71 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m517 |[0m    [33mif[0m btnClose != [31mnull[0m [33mthen[0m btnClose.addEventListener([31m"click"[0m, _ => { showNotificationPopup = [31mfalse[0m; renderApp() })[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m    |[0m                                                                       ^^^^^^^^^^^^^^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m                                      Not found: showNotificationPopup[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:519:73 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m519 |[0m    [33mif[0m btnCloseX != [31mnull[0m [33mthen[0m btnCloseX.addEventListener([31m"click"[0m, _ => { showNotificationPopup = [31mfalse[0m; renderApp() })[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m    |[0m                                                                         ^^^^^^^^^^^^^^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m                                      Not found: showNotificationPopup[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:521:7 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m521 |[0m    [33mif[0m currentTab == [31m"tab-produk"[0m [33mthen[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m    |[0m       ^^^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m       Not found: currentTab[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:525:10 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m525 |[0m          searchKeyword = search.value[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m    |[0m          ^^^^^^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m          Not found: searchKeyword[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:536:10 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m536 |[0m          activeFilterKey = fb.getAttribute([31m"data-key"[0m)[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m    |[0m          ^^^^^^^^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m          Not found: activeFilterKey[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:545:53 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m545 |[0m            id = BusinessLogic.generateNextProductId(products),[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m    |[0m                                                     ^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0mNot found: products - did you mean Product1? or perhaps Product2 or Product3 or Product4?[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:560:14 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m560 |[0m              products = validP :: products[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m    |[0m              ^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0mNot found: products - did you mean Product1? or perhaps Product2 or Product3 or Product4?[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:560:35 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m560 |[0m              products = validP :: products[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m    |[0m                                   ^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0mNot found: products - did you mean Product1? or perhaps Product2 or Product3 or Product4?[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:567:7 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m567 |[0m    [33mif[0m currentTab == [31m"tab-mutasi"[0m [33mthen[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m    |[0m       ^^^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m       Not found: currentTab[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:578:44 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m578 |[0m          [33mval[0m [36mmutasi[0m = StockMutation([31ms"M-0[0m${mutations.length + [31m1[0m}[31m"[0m, prodId, tipe, qty, tgl, ket)[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m    |[0m                                            ^^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m                                            Not found: mutations[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:580:10 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m580 |[0m          products = products.map { [36mp[0m =>[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m    |[0m          ^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0mNot found: products - did you mean Product1? or perhaps Product2 or Product3 or Product4?[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:580:21 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m580 |[0m          products = products.map { [36mp[0m =>[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m    |[0m                     ^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0mNot found: products - did you mean Product1? or perhaps Product2 or Product3 or Product4?[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:584:10 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m584 |[0m          mutations = mutasi :: mutations[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m    |[0m          ^^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m          Not found: mutations[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m-- [E006] Not Found Error: C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\Main.scala:584:32 [0m[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m584 |[0m          mutations = mutasi :: mutations[0m
+[0m[[0m[31merror[0m] [0m[0m[31m[31m    |[0m                                ^^^^^^^^^[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m                                Not found: mutations[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m[0m
+[0m[[0m[31merror[0m] [0m[0m[31m    |[0m longer explanation available when compiling with `-explain`[0m
+[0m[[0m[31merror[0m] [0m[0m70 errors found[0m

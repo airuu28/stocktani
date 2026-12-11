@@ -1,0 +1,10 @@
+# Python
+backend/venv/
+**/__pycache__/
+*.pyc
+backend/stocktani.db
+
+# Scala / sbt
+target/
+project/target/
+project/project/

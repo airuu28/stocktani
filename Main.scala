@@ -6,6 +6,7 @@ import org.scalajs.dom.html
 import scala.scalajs.js
 import stocktani.model.*
 import stocktani.core.BusinessLogic
+import scala.scalajs.concurrent.JSExecutionContext.Implicits.queue
 
 object Main:
 
@@ -47,12 +48,19 @@ object Main:
     }.mkString(",") + "]"
     dom.window.localStorage.setItem("stocktani_mutations", mJson)
 
+    val payload = s"""{"products":$pJson,"mutations":$mJson}"""
+    val init = new dom.RequestInit:
+      method = dom.HttpMethod.POST
+      headers = js.Dictionary("Content-Type" -> "application/json")
+      body = payload
+    dom.fetch("http://127.0.0.1:5000/api/data", init)
+
   private def loadFromStorage(): Unit =
-    val rawProducts = dom.window.localStorage.getItem("stocktani_products")
-    if rawProducts != null && rawProducts.trim.nonEmpty && rawProducts != "[]" then
+    dom.fetch("http://127.0.0.1:5000/api/data").toFuture.flatMap(_.text().toFuture).foreach { rawJson =>
       try
-        val arr = js.JSON.parse(rawProducts).asInstanceOf[js.Array[js.Dynamic]]
-        products = arr.toList.map { item =>
+        val parsed = js.JSON.parse(rawJson).asInstanceOf[js.Dynamic]
+        val arrProd = parsed.products.asInstanceOf[js.Array[js.Dynamic]]
+        products = arrProd.toList.map { item =>
           Product(
             id = item.id.toString,
             name = item.name.toString,
@@ -64,17 +72,9 @@ object Main:
             expiryDate = item.expiryDate.toString
           )
         }
-      catch
-        case _: Throwable => products = defaultProducts
-    else
-      products = defaultProducts
-      saveToStorage()
 
-    val rawMutations = dom.window.localStorage.getItem("stocktani_mutations")
-    if rawMutations != null && rawMutations.trim.nonEmpty && rawMutations != "[]" then
-      try
-        val arr = js.JSON.parse(rawMutations).asInstanceOf[js.Array[js.Dynamic]]
-        mutations = arr.toList.map { item =>
+        val arrMut = parsed.mutations.asInstanceOf[js.Array[js.Dynamic]]
+        mutations = arrMut.toList.map { item =>
           val mType = if item.`type`.toString == "IN" then MutationType.In else MutationType.Out
           StockMutation(
             id = item.id.toString,
@@ -86,10 +86,13 @@ object Main:
           )
         }
       catch
-        case _: Throwable => mutations = defaultMutations
-    else
-      mutations = defaultMutations
-      saveToStorage()
+        case _: Throwable =>
+          products = defaultProducts
+          mutations = defaultMutations
+
+      showNotificationPopup = currentUser.isDefined && products.exists(p => p.stock <= p.minStock)
+      renderApp()
+    }
 
   private def resetToDefault(): Unit =
     products = defaultProducts

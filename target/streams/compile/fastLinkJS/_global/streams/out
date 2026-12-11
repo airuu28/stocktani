@@ -1,25 +1,25 @@
 [0m[[0m[0minfo[0m] [0m[0mFast optimizing C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\target\scala-3.3.4\stocktani-fastopt[0m
-[0m[[0m[0mdebug[0m] [0m[0mLinker: Compute reachability: 1663503 us[0m
-[0m[[0m[0mdebug[0m] [0m[0mLinker: Assemble LinkedClasses: 97225 us[0m
-[0m[[0m[0mdebug[0m] [0m[0mLinker: 1793017 us[0m
+[0m[[0m[0mdebug[0m] [0m[0mLinker: Compute reachability: 1331274 us[0m
+[0m[[0m[0mdebug[0m] [0m[0mLinker: Assemble LinkedClasses: 71812 us[0m
+[0m[[0m[0mdebug[0m] [0m[0mLinker: 1439283 us[0m
 [0m[[0m[0mdebug[0m] [0m[0mOptimizer: Batch mode: true[0m
-[0m[[0m[0mdebug[0m] [0m[0mOptimizer: Incremental part: 241567 us[0m
-[0m[[0m[0mdebug[0m] [0m[0mOptimizer: Elidable constructors: 9798 us[0m
-[0m[[0m[0mdebug[0m] [0m[0mOptimizer: Optimizing 3788 methods.[0m
-[0m[[0m[0mdebug[0m] [0m[0mOptimizer: Optimizer part: 3290139 us[0m
-[0m[[0m[0mdebug[0m] [0m[0mOptimizer: 3558721 us[0m
-[0m[[0m[0mdebug[0m] [0m[0mRefiner: Compute reachability: 186412 us[0m
-[0m[[0m[0mdebug[0m] [0m[0mRefiner: Assemble LinkedClasses: 13013 us[0m
-[0m[[0m[0mdebug[0m] [0m[0mRefiner: 204025 us[0m
-[0m[[0m[0mdebug[0m] [0m[0mModule Splitter: Calculate Dependency Info: 4157 us[0m
-[0m[[0m[0mdebug[0m] [0m[0mModule Splitter: Analyze Modules: 800 us[0m
-[0m[[0m[0mdebug[0m] [0m[0mModule Splitter: Assemble Modules: 7329 us[0m
-[0m[[0m[0mdebug[0m] [0m[0mModule Splitter: 14243 us[0m
-[0m[[0m[0mdebug[0m] [0m[0mEmitter: Generate Classes: 1487049 us[0m
-[0m[[0m[0mdebug[0m] [0m[0mEmitter: Write trees: 95631 us[0m
-[0m[[0m[0mdebug[0m] [0m[0mEmitter: Class tree cache stats: reused: 0 -- invalidated: 394[0m
-[0m[[0m[0mdebug[0m] [0m[0mEmitter: Method tree cache stats: reused: 0 -- invalidated: 1521[0m
-[0m[[0m[0mdebug[0m] [0m[0mEmitter: Pre prints: 2287[0m
-[0m[[0m[0mdebug[0m] [0m[0mEmitter: 1671550 us[0m
-[0m[[0m[0mdebug[0m] [0m[0mBasicBackend: Write result: 110824 us[0m
+[0m[[0m[0mdebug[0m] [0m[0mOptimizer: Incremental part: 285506 us[0m
+[0m[[0m[0mdebug[0m] [0m[0mOptimizer: Elidable constructors: 6091 us[0m
+[0m[[0m[0mdebug[0m] [0m[0mOptimizer: Optimizing 4138 methods.[0m
+[0m[[0m[0mdebug[0m] [0m[0mOptimizer: Optimizer part: 7511041 us[0m
+[0m[[0m[0mdebug[0m] [0m[0mOptimizer: 8161685 us[0m
+[0m[[0m[0mdebug[0m] [0m[0mRefiner: Compute reachability: 2583656 us[0m
+[0m[[0m[0mdebug[0m] [0m[0mRefiner: Assemble LinkedClasses: 199498 us[0m
+[0m[[0m[0mdebug[0m] [0m[0mRefiner: 2855889 us[0m
+[0m[[0m[0mdebug[0m] [0m[0mModule Splitter: Calculate Dependency Info: 14674 us[0m
+[0m[[0m[0mdebug[0m] [0m[0mModule Splitter: Analyze Modules: 1317 us[0m
+[0m[[0m[0mdebug[0m] [0m[0mModule Splitter: Assemble Modules: 35783 us[0m
+[0m[[0m[0mdebug[0m] [0m[0mModule Splitter: 56842 us[0m
+[0m[[0m[0mdebug[0m] [0m[0mEmitter: Generate Classes: 8080729 us[0m
+[0m[[0m[0mdebug[0m] [0m[0mEmitter: Write trees: 1351222 us[0m
+[0m[[0m[0mdebug[0m] [0m[0mEmitter: Class tree cache stats: reused: 0 -- invalidated: 466[0m
+[0m[[0m[0mdebug[0m] [0m[0mEmitter: Method tree cache stats: reused: 0 -- invalidated: 1719[0m
+[0m[[0m[0mdebug[0m] [0m[0mEmitter: Pre prints: 2638[0m
+[0m[[0m[0mdebug[0m] [0m[0mEmitter: 10832925 us[0m
+[0m[[0m[0mdebug[0m] [0m[0mBasicBackend: Write result: 254870 us[0m
 [0m[[0m[0mdebug[0m] [0m[0mBasicBackend: total modules: 1; re-written: 1[0m
