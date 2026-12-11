@@ -1,25 +1,25 @@
-[0m[[0m[0minfo[0m] [0m[0mFast optimizing C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\target\scala-3.3.4\stocktani-fastopt[0m
-[0m[[0m[0mdebug[0m] [0m[0mLinker: Compute reachability: 1331274 us[0m
-[0m[[0m[0mdebug[0m] [0m[0mLinker: Assemble LinkedClasses: 71812 us[0m
-[0m[[0m[0mdebug[0m] [0m[0mLinker: 1439283 us[0m
-[0m[[0m[0mdebug[0m] [0m[0mOptimizer: Batch mode: true[0m
-[0m[[0m[0mdebug[0m] [0m[0mOptimizer: Incremental part: 285506 us[0m
-[0m[[0m[0mdebug[0m] [0m[0mOptimizer: Elidable constructors: 6091 us[0m
-[0m[[0m[0mdebug[0m] [0m[0mOptimizer: Optimizing 4138 methods.[0m
-[0m[[0m[0mdebug[0m] [0m[0mOptimizer: Optimizer part: 7511041 us[0m
-[0m[[0m[0mdebug[0m] [0m[0mOptimizer: 8161685 us[0m
-[0m[[0m[0mdebug[0m] [0m[0mRefiner: Compute reachability: 2583656 us[0m
-[0m[[0m[0mdebug[0m] [0m[0mRefiner: Assemble LinkedClasses: 199498 us[0m
-[0m[[0m[0mdebug[0m] [0m[0mRefiner: 2855889 us[0m
-[0m[[0m[0mdebug[0m] [0m[0mModule Splitter: Calculate Dependency Info: 14674 us[0m
-[0m[[0m[0mdebug[0m] [0m[0mModule Splitter: Analyze Modules: 1317 us[0m
-[0m[[0m[0mdebug[0m] [0m[0mModule Splitter: Assemble Modules: 35783 us[0m
-[0m[[0m[0mdebug[0m] [0m[0mModule Splitter: 56842 us[0m
-[0m[[0m[0mdebug[0m] [0m[0mEmitter: Generate Classes: 8080729 us[0m
-[0m[[0m[0mdebug[0m] [0m[0mEmitter: Write trees: 1351222 us[0m
-[0m[[0m[0mdebug[0m] [0m[0mEmitter: Class tree cache stats: reused: 0 -- invalidated: 466[0m
-[0m[[0m[0mdebug[0m] [0m[0mEmitter: Method tree cache stats: reused: 0 -- invalidated: 1719[0m
-[0m[[0m[0mdebug[0m] [0m[0mEmitter: Pre prints: 2638[0m
-[0m[[0m[0mdebug[0m] [0m[0mEmitter: 10832925 us[0m
-[0m[[0m[0mdebug[0m] [0m[0mBasicBackend: Write result: 254870 us[0m
-[0m[[0m[0mdebug[0m] [0m[0mBasicBackend: total modules: 1; re-written: 1[0m
+[info] Fast optimizing C:\Users\arara\.vscode\PF\FOLDER PROJEK\stocktani\target\scala-3.3.4\stocktani-fastopt
+[debug] Linker: Compute reachability: 3601937 us
+[debug] Linker: Assemble LinkedClasses: 267424 us
+[debug] Linker: 3977052 us
+[debug] Optimizer: Batch mode: true
+[debug] Optimizer: Incremental part: 284328 us
+[debug] Optimizer: Elidable constructors: 16393 us
+[debug] Optimizer: Optimizing 4157 methods.
+[debug] Optimizer: Optimizer part: 3029443 us
+[debug] Optimizer: 3371455 us
+[debug] Refiner: Compute reachability: 368507 us
+[debug] Refiner: Assemble LinkedClasses: 35077 us
+[debug] Refiner: 406703 us
+[debug] Module Splitter: Calculate Dependency Info: 46666 us
+[debug] Module Splitter: Analyze Modules: 1185 us
+[debug] Module Splitter: Assemble Modules: 37554 us
+[debug] Module Splitter: 94231 us
+[debug] Emitter: Generate Classes: 2623421 us
+[debug] Emitter: Write trees: 144538 us
+[debug] Emitter: Class tree cache stats: reused: 0 -- invalidated: 466
+[debug] Emitter: Method tree cache stats: reused: 0 -- invalidated: 1722
+[debug] Emitter: Pre prints: 2641
+[debug] Emitter: 2895561 us
+[debug] BasicBackend: Write result: 207359 us
+[debug] BasicBackend: total modules: 1; re-written: 1

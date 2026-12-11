@@ -15,10 +15,9 @@ object Main:
   private var activeFilterKey: String = "SEMUA"
   private var showNotificationPopup: Boolean = false
   private var currentUser: Option[UserAccount] = None
+  private var usersList: List[UserAccount] = List.empty
 
-    private val registeredUsers: List[UserAccount] = List(
-    UserAccount("owner", "stocktani123", "Pemilik Toko Pupuk", "Owner")
-  )
+  private def isOwner: Boolean = currentUser.exists(_.role == "Owner")
 
   private val defaultProducts: List[Product] = List(
     Product("P-01", "Urea Petrokimia 50kg", "Urea", 25, 110000, 130000, 10, "2027-01-15"),
@@ -100,11 +99,21 @@ object Main:
     saveToStorage()
     renderApp()
 
+  private def restoreUserFromStorage(): Option[UserAccount] =
+    val raw = dom.window.localStorage.getItem("stocktani_user_info")
+    if raw != null && raw.trim.nonEmpty then
+      try
+        val obj = js.JSON.parse(raw).asInstanceOf[js.Dynamic]
+        Some(UserAccount(obj.username.toString, "", obj.fullName.toString, obj.role.toString))
+      catch
+        case _: Throwable => None
+    else None
+
   def main(args: Array[String]): Unit =
     dom.window.onload = _ =>
+      currentUser = restoreUserFromStorage()
       loadFromStorage()
-      val savedUsername = dom.window.localStorage.getItem("stocktani_user")
-      currentUser = Option(savedUsername).flatMap(u => registeredUsers.find(_.username == u))
+      if isOwner then loadUsersFromApi()
       showNotificationPopup = currentUser.isDefined && products.exists(p => p.stock <= p.minStock)
       renderApp()
 
@@ -141,7 +150,8 @@ object Main:
                 <button type="submit" class="btn btn-success w-100 fw-bold">Masuk</button>
               </form>
               <div class="alert alert-light border small mt-3 mb-0">
-                <b>Akun Owner:</b> <code>owner</code> / <code>stocktani123</code>
+                <div><b>Owner:</b> <code>owner</code> / <code>stocktani123</code></div>
+                <div><b>Kasir:</b> <code>kasir1</code> / <code>kasir123</code></div>
               </div>
             </div>
           </div>
@@ -163,16 +173,16 @@ object Main:
         val lowStock = products.filter(p => p.stock > 0 && p.stock <= p.minStock)
         val totalAlerts = depleted.length + lowStock.length
 
+        val roleBadgeClass = if isOwner then "bg-light text-success" else "bg-warning text-dark"
+
         appDiv.innerHTML = s"""
           <nav class="navbar navbar-dark bg-success shadow-sm rounded-bottom mb-4 px-3 py-2">
             <div>
               <span class="navbar-brand fw-bold">🌾 StockTani</span>
-              <span class="badge bg-light text-success ms-1">${user.fullName} (${user.role})</span>
+              <span class="badge $roleBadgeClass ms-1">${user.fullName} (${user.role})</span>
             </div>
             <div class="d-flex gap-2">
-              <button id="btn-reset-data" class="btn btn-outline-light btn-sm" title="Kembalikan data ke contoh awal">
-                🔄 Reset Demo
-              </button>
+              ${if isOwner then """<button id="btn-reset-data" class="btn btn-outline-light btn-sm" title="Kembalikan data ke contoh awal">🔄 Reset Demo</button>""" else ""}
               <button id="btn-open-popup" class="btn btn-warning btn-sm fw-bold">
                 🔔 Notifikasi Stok <span class="badge bg-danger">$totalAlerts</span>
               </button>
@@ -186,7 +196,8 @@ object Main:
             <button id="nav-produk" class="btn ${if currentTab == "tab-produk" then "btn-success" else "btn-light"}">📦 1. Data Produk</button>
             <button id="nav-mutasi" class="btn ${if currentTab == "tab-mutasi" then "btn-success" else "btn-light"}">🔄 2. Mutasi Stok</button>
             <button id="nav-diskon" class="btn ${if currentTab == "tab-diskon" then "btn-success" else "btn-light"}">🏷️ 3. Rekomendasi Diskon</button>
-            <button id="nav-laba"   class="btn ${if currentTab == "tab-laba" then "btn-success" else "btn-light"}">📊 4. Estimasi Laba</button>
+            ${if isOwner then s"""<button id="nav-laba" class="btn ${if currentTab == "tab-laba" then "btn-success" else "btn-light"}">📊 4. Estimasi Laba</button>""" else ""}
+            ${if isOwner then s"""<button id="nav-akun" class="btn ${if currentTab == "tab-akun" then "btn-success" else "btn-light"}">👥 5. Kelola Akun</button>""" else ""}
           </div>
 
           <div id="tab-content">
@@ -230,8 +241,9 @@ object Main:
       case "tab-produk" => renderTabProduk()
       case "tab-mutasi" => renderTabMutasi()
       case "tab-diskon" => renderTabDiskon()
-      case "tab-laba"   => renderTabLaba()
-      case _            => ""
+      case "tab-laba" if isOwner => renderTabLaba()
+      case "tab-akun" if isOwner => renderTabAkun()
+      case _            => renderTabProduk()
 
   private def renderProductRows(): String =
     val currentPredicate = BusinessLogic.stockFilters.getOrElse(activeFilterKey, (_: Product) => true)
@@ -247,6 +259,10 @@ object Main:
           else if p.stock <= p.minStock then "<span class='badge bg-warning text-dark'>Menipis</span>"
           else "<span class='badge bg-success'>Aman</span>"
 
+        val actionCol =
+          if isOwner then s"""<td class="text-center"><button class="btn btn-sm btn-outline-danger btn-hapus" data-id="${p.id}">Hapus</button></td>"""
+          else """<td class="text-center text-muted small">-</td>"""
+
         s"""
           <tr>
             <td class="fw-bold">${p.id}</td>
@@ -255,18 +271,16 @@ object Main:
             <td>${formatRp(p.buyPrice)}</td>
             <td>${formatRp(p.sellPrice)}</td>
             <td class="text-center">${badge}</td>
-            <td class="text-center">
-              <button class="btn btn-sm btn-outline-danger btn-hapus" data-id="${p.id}">Hapus</button>
-            </td>
+            $actionCol
           </tr>
         """
       }.mkString
 
   private def renderTabProduk(): String =
     val autoNextId = BusinessLogic.generateNextProductId(products)
-
-    s"""
-      <div class="row g-3">
+    val formCol =
+      if isOwner then
+        s"""
         <div class="col-md-4">
           <div class="card p-3 shadow-sm border-0">
             <h6 class="fw-bold text-success mb-3">➕ Tambah Pupuk Baru</h6>
@@ -318,9 +332,17 @@ object Main:
             </form>
           </div>
         </div>
+        """
+      else ""
+    val tableColClass = if isOwner then "col-md-8" else "col-md-12"
+    val kasirBanner = if isOwner then "" else """<div class="alert alert-info py-2 small mb-3">Mode <b>Kasir</b>: Anda dapat memantau stok pupuk dan mencatat mutasi keluar/masuk di tab <b>Mutasi Stok</b>.</div>"""
 
-        <div class="col-md-8">
+    s"""
+      <div class="row g-3">
+        $formCol
+        <div class="$tableColClass">
           <div class="card p-3 shadow-sm border-0">
+            $kasirBanner
             <div class="d-flex justify-content-between align-items-center mb-3">
               <h6 class="fw-bold text-success m-0">📋 Inventaris Pupuk</h6>
               <div class="btn-group btn-group-sm">
@@ -459,24 +481,124 @@ object Main:
       </div>
     """
 
+  private def renderTabAkun(): String =
+    val rows =
+      if usersList.isEmpty then
+        "<tr><td colspan='4' class='text-center text-muted py-3'>Memuat daftar akun...</td></tr>"
+      else
+        usersList.map { u =>
+          val roleBadge = if u.role == "Owner" then "<span class='badge bg-success'>Owner</span>" else "<span class='badge bg-secondary'>Kasir</span>"
+          val delBtn =
+            if u.username == "owner" then "<span class='text-muted small'>Utama</span>"
+            else s"""<button class="btn btn-sm btn-outline-danger btn-hapus-user" data-username="${u.username}">Hapus</button>"""
+          s"""
+            <tr>
+              <td class="fw-bold"><code>${u.username}</code></td>
+              <td>${u.fullName}</td>
+              <td>$roleBadge</td>
+              <td class="text-center">$delBtn</td>
+            </tr>
+          """
+        }.mkString
+
+    s"""
+      <div class="row g-3">
+        <div class="col-md-4">
+          <div class="card p-3 shadow-sm border-0">
+            <h6 class="fw-bold text-success mb-3">👤 Tambah Akun Baru</h6>
+            <div id="user-alert"></div>
+            <form id="form-tambah-user">
+              <div class="mb-2">
+                <label class="form-label small text-muted mb-1">Username:</label>
+                <input id="u-username" type="text" class="form-control form-control-sm" placeholder="Contoh: kasir2" required>
+              </div>
+              <div class="mb-2">
+                <label class="form-label small text-muted mb-1">Nama Lengkap:</label>
+                <input id="u-fullname" type="text" class="form-control form-control-sm" placeholder="Contoh: Budi Santoso" required>
+              </div>
+              <div class="mb-2">
+                <label class="form-label small text-muted mb-1">Password:</label>
+                <input id="u-password" type="password" class="form-control form-control-sm" placeholder="Minimal 4 karakter" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label small text-muted mb-1">Role:</label>
+                <select id="u-role" class="form-select form-select-sm">
+                  <option value="Kasir">Kasir</option>
+                  <option value="Owner">Owner</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-success w-100 btn-sm fw-bold">Buat Akun</button>
+            </form>
+          </div>
+        </div>
+        <div class="col-md-8">
+          <div class="card p-3 shadow-sm border-0">
+            <h6 class="fw-bold text-success mb-3">👥 Daftar Pengguna (SQLite)</h6>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle small">
+                <thead class="table-light">
+                  <tr>
+                    <th>Username</th>
+                    <th>Nama Lengkap</th>
+                    <th>Role</th>
+                    <th class="text-center">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody>$rows</tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    """
+
+  private def loadUsersFromApi(): Unit =
+    dom.fetch("http://127.0.0.1:5000/api/users").toFuture.flatMap(_.text().toFuture).foreach { raw =>
+      try
+        val arr = js.JSON.parse(raw).asInstanceOf[js.Array[js.Dynamic]]
+        usersList = arr.toList.map { u =>
+          UserAccount(u.username.toString, "", u.fullName.toString, u.role.toString)
+        }
+        if currentTab == "tab-akun" then renderApp()
+      catch
+        case _: Throwable => ()
+    }
+
   private def attachLoginEvents(): Unit =
     val formLogin = document.getElementById("form-login")
     if formLogin != null then
       formLogin.addEventListener("submit", e => {
         e.preventDefault()
-        val username = document.getElementById("login-user").asInstanceOf[html.Input].value
+        val username = document.getElementById("login-user").asInstanceOf[html.Input].value.trim
         val password = document.getElementById("login-pass").asInstanceOf[html.Input].value
+        val payload = js.JSON.stringify(js.Dictionary("username" -> username, "password" -> password))
+        val init = new dom.RequestInit:
+          method = dom.HttpMethod.POST
+          headers = js.Dictionary("Content-Type" -> "application/json")
+          body = payload
 
-        BusinessLogic.authenticate(username, password, registeredUsers) match
-          case Left(err) =>
-            val alertDiv = document.getElementById("login-alert")
-            if alertDiv != null then
-              alertDiv.innerHTML = s"""<div class="alert alert-danger py-2 small">$err</div>"""
-          case Right(user) =>
-            currentUser = Some(user)
-            dom.window.localStorage.setItem("stocktani_user", user.username)
-            showNotificationPopup = products.exists(p => p.stock <= p.minStock)
-            renderApp()
+        dom.fetch("http://127.0.0.1:5000/api/login", init).toFuture.flatMap(_.text().toFuture).foreach { raw =>
+          try
+            val res = js.JSON.parse(raw).asInstanceOf[js.Dynamic]
+            if res.ok.asInstanceOf[Boolean] then
+              val u = res.user
+              val account = UserAccount(u.username.toString, "", u.fullName.toString, u.role.toString)
+              currentUser = Some(account)
+              currentTab = "tab-produk"
+              dom.window.localStorage.setItem("stocktani_user_info", js.JSON.stringify(u))
+              if isOwner then loadUsersFromApi()
+              showNotificationPopup = products.exists(p => p.stock <= p.minStock)
+              renderApp()
+            else
+              val alertDiv = document.getElementById("login-alert")
+              if alertDiv != null then
+                alertDiv.innerHTML = s"""<div class="alert alert-danger py-2 small">${res.message.toString}</div>"""
+          catch
+            case _: Throwable =>
+              val alertDiv = document.getElementById("login-alert")
+              if alertDiv != null then
+                alertDiv.innerHTML = """<div class="alert alert-danger py-2 small">Gagal terhubung ke server backend.</div>"""
+        }
       })
 
   private def attachDelete(): Unit =
@@ -491,10 +613,14 @@ object Main:
       })
 
   private def attachEvents(): Unit =
-    List("nav-produk" -> "tab-produk", "nav-mutasi" -> "tab-mutasi", "nav-diskon" -> "tab-diskon", "nav-laba" -> "tab-laba").foreach {
+    List("nav-produk" -> "tab-produk", "nav-mutasi" -> "tab-mutasi", "nav-diskon" -> "tab-diskon", "nav-laba" -> "tab-laba", "nav-akun" -> "tab-akun").foreach {
       case (btnId, tab) =>
         val b = document.getElementById(btnId)
-        if b != null then b.addEventListener("click", _ => { currentTab = tab; renderApp() })
+        if b != null then b.addEventListener("click", _ => {
+          currentTab = tab
+          if tab == "tab-akun" && isOwner then loadUsersFromApi()
+          renderApp()
+        })
     }
 
     val btnReset = document.getElementById("btn-reset-data")
@@ -506,7 +632,9 @@ object Main:
     val btnLogout = document.getElementById("btn-logout")
     if btnLogout != null then btnLogout.addEventListener("click", _ => {
       currentUser = None
-      dom.window.localStorage.removeItem("stocktani_user")
+      currentTab = "tab-produk"
+      usersList = List.empty
+      dom.window.localStorage.removeItem("stocktani_user_info")
       renderApp()
     })
 
@@ -584,6 +712,53 @@ object Main:
           mutations = mutasi :: mutations
           saveToStorage()
           renderApp()
+        })
+
+    if currentTab == "tab-akun" && isOwner then
+      val formUser = document.getElementById("form-tambah-user")
+      if formUser != null then
+        formUser.addEventListener("submit", e => {
+          e.preventDefault()
+          val uname = document.getElementById("u-username").asInstanceOf[html.Input].value.trim
+          val fname = document.getElementById("u-fullname").asInstanceOf[html.Input].value.trim
+          val pass = document.getElementById("u-password").asInstanceOf[html.Input].value
+          val role = document.getElementById("u-role").asInstanceOf[html.Select].value
+
+          val payload = js.JSON.stringify(js.Dictionary(
+            "username" -> uname,
+            "fullName" -> fname,
+            "password" -> pass,
+            "role" -> role
+          ))
+          val init = new dom.RequestInit:
+            method = dom.HttpMethod.POST
+            headers = js.Dictionary("Content-Type" -> "application/json")
+            body = payload
+
+          dom.fetch("http://127.0.0.1:5000/api/users", init).toFuture.flatMap(_.text().toFuture).foreach { raw =>
+            try
+              val res = js.JSON.parse(raw).asInstanceOf[js.Dynamic]
+              if res.ok.asInstanceOf[Boolean] then
+                loadUsersFromApi()
+              else
+                val al = document.getElementById("user-alert")
+                if al != null then al.innerHTML = s"""<div class="alert alert-danger py-1 small">${res.message.toString}</div>"""
+            catch
+              case _: Throwable => ()
+          }
+        })
+
+      val delUserBtns = document.querySelectorAll(".btn-hapus-user")
+      for i <- 0 until delUserBtns.length do
+        val b = delUserBtns(i).asInstanceOf[html.Button]
+        b.addEventListener("click", _ => {
+          val targetUser = b.getAttribute("data-username")
+          if dom.window.confirm(s"Hapus akun '$targetUser'?") then
+            val init = new dom.RequestInit:
+              method = dom.HttpMethod.DELETE
+            dom.fetch(s"http://127.0.0.1:5000/api/users/$targetUser", init).toFuture.foreach { _ =>
+              loadUsersFromApi()
+            }
         })
 
 end Main

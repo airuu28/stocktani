@@ -6531,6 +6531,16 @@ $c_s_util_hashing_MurmurHash3.prototype.arrayHash$mVc$sp__Ajl_Void__I__I = (func
 function $s_Lstocktani_Main__main__AT__V(args) {
   $m_Lstocktani_Main$().main__AT__V(args);
 }
+function $p_Lstocktani_Main$__isOwner__Z($thiz) {
+  var this$1 = $n($thiz.Lstocktani_Main$__f_currentUser);
+  if ((!this$1.isEmpty__Z())) {
+    var arg1 = this$1.get__O();
+    var _$1 = $as_Lstocktani_model_UserAccount(arg1);
+    return ($n(_$1).Lstocktani_model_UserAccount__f_role === "Owner");
+  } else {
+    return false;
+  }
+}
 function $p_Lstocktani_Main$__saveToStorage__V($thiz) {
   var this$1 = $n($thiz.Lstocktani_Main$__f_products);
   var f = ((p) => {
@@ -6606,8 +6616,8 @@ function $p_Lstocktani_Main$__saveToStorage__V($thiz) {
 }
 function $p_Lstocktani_Main$__loadFromStorage__V($thiz) {
   var p = fetch("http://127.0.0.1:5000/api/data");
-  $n($n($m_sjs_js_Thenable$ThenableOps$().toFuture$extension__sjs_js_Thenable__s_concurrent_Future(p)).flatMap__F1__s_concurrent_ExecutionContext__s_concurrent_Future(new $c_sjsr_AnonFunction1(((_$1) => {
-    var p$1 = _$1.text();
+  $n($n($m_sjs_js_Thenable$ThenableOps$().toFuture$extension__sjs_js_Thenable__s_concurrent_Future(p)).flatMap__F1__s_concurrent_ExecutionContext__s_concurrent_Future(new $c_sjsr_AnonFunction1(((_$2) => {
+    var p$1 = _$2.text();
     return $m_sjs_js_Thenable$ThenableOps$().toFuture$extension__sjs_js_Thenable__s_concurrent_Future(p$1);
   })), $m_sjs_concurrent_JSExecutionContext$Implicits$().sjs_concurrent_JSExecutionContext$Implicits$__f_queue)).foreach__F1__s_concurrent_ExecutionContext__V(new $c_sjsr_AnonFunction1(((rawJson) => {
     var rawJson$1 = $as_T(rawJson);
@@ -6721,6 +6731,30 @@ function $p_Lstocktani_Main$__resetToDefault__V($thiz) {
   $p_Lstocktani_Main$__saveToStorage__V($thiz);
   $p_Lstocktani_Main$__renderApp__V($thiz);
 }
+function $p_Lstocktani_Main$__restoreUserFromStorage__s_Option($thiz) {
+  var raw = $as_T(window.localStorage.getItem("stocktani_user_info"));
+  if ((raw !== null)) {
+    var x = $f_T__trim__T($n(raw));
+    var this$3 = $n(x);
+    var $x_1 = (!(this$3 === ""));
+  } else {
+    var $x_1 = false;
+  }
+  if ($x_1) {
+    try {
+      var obj = JSON.parse(raw);
+      var username = $dp_toString__T($n(obj.username));
+      var fullName = $dp_toString__T($n(obj.fullName));
+      var role = $dp_toString__T($n(obj.role));
+      var value = new $c_Lstocktani_model_UserAccount(username, "", fullName, role);
+      return new $c_s_Some(value);
+    } catch (e) {
+      return $m_s_None$();
+    }
+  } else {
+    return $m_s_None$();
+  }
+}
 function $p_Lstocktani_Main$__formatRp__D__T($thiz, amount) {
   var this$1 = $n($m_sc_StringOps$().format$extension__T__sci_Seq__T("%,.0f", $m_sr_ScalaRunTime$().genericWrapArray__O__sci_ArraySeq(new $ac_O([amount]))));
   return ("Rp " + $as_T(this$1.split(",").join(".")));
@@ -6741,7 +6775,7 @@ function $p_Lstocktani_Main$__renderApp__V($thiz) {
     var x1 = $thiz.Lstocktani_Main$__f_currentUser;
     var x = $m_s_None$();
     if ((x === x1)) {
-      appDiv.innerHTML = "\r\n      <div class=\"row justify-content-center align-items-center\" style=\"min-height: 85vh;\">\r\n        <div class=\"col-md-5 col-lg-4\">\r\n          <div class=\"card shadow border-0 overflow-hidden\">\r\n            <div class=\"card-header bg-success text-white text-center py-4\">\r\n              <h3 class=\"fw-bold mb-1\">\ud83c\udf3e StockTani</h3>\r\n              <small class=\"text-white-50\">Masuk ke Sistem Manajemen Stok Pupuk</small>\r\n            </div>\r\n            <div class=\"card-body p-4\">\r\n              <div id=\"login-alert\"></div>\r\n              <form id=\"form-login\">\r\n                <div class=\"mb-3\">\r\n                  <label class=\"form-label small fw-bold\">Username</label>\r\n                  <input id=\"login-user\" type=\"text\" class=\"form-control\" placeholder=\"Masukkan username\" required>\r\n                </div>\r\n                <div class=\"mb-3\">\r\n                  <label class=\"form-label small fw-bold\">Password</label>\r\n                  <input id=\"login-pass\" type=\"password\" class=\"form-control\" placeholder=\"Masukkan password\" required>\r\n                </div>\r\n                <button type=\"submit\" class=\"btn btn-success w-100 fw-bold\">Masuk</button>\r\n              </form>\r\n              <div class=\"alert alert-light border small mt-3 mb-0\">\r\n                <b>Akun Owner:</b> <code>owner</code> / <code>stocktani123</code>\r\n              </div>\r\n            </div>\r\n          </div>\r\n        </div>\r\n      </div>\r\n    ";
+      appDiv.innerHTML = "\r\n      <div class=\"row justify-content-center align-items-center\" style=\"min-height: 85vh;\">\r\n        <div class=\"col-md-5 col-lg-4\">\r\n          <div class=\"card shadow border-0 overflow-hidden\">\r\n            <div class=\"card-header bg-success text-white text-center py-4\">\r\n              <h3 class=\"fw-bold mb-1\">\ud83c\udf3e StockTani</h3>\r\n              <small class=\"text-white-50\">Masuk ke Sistem Manajemen Stok Pupuk</small>\r\n            </div>\r\n            <div class=\"card-body p-4\">\r\n              <div id=\"login-alert\"></div>\r\n              <form id=\"form-login\">\r\n                <div class=\"mb-3\">\r\n                  <label class=\"form-label small fw-bold\">Username</label>\r\n                  <input id=\"login-user\" type=\"text\" class=\"form-control\" placeholder=\"Masukkan username\" required>\r\n                </div>\r\n                <div class=\"mb-3\">\r\n                  <label class=\"form-label small fw-bold\">Password</label>\r\n                  <input id=\"login-pass\" type=\"password\" class=\"form-control\" placeholder=\"Masukkan password\" required>\r\n                </div>\r\n                <button type=\"submit\" class=\"btn btn-success w-100 fw-bold\">Masuk</button>\r\n              </form>\r\n              <div class=\"alert alert-light border small mt-3 mb-0\">\r\n                <div><b>Owner:</b> <code>owner</code> / <code>stocktani123</code></div>\r\n                <div><b>Kasir:</b> <code>kasir1</code> / <code>kasir123</code></div>\r\n              </div>\r\n            </div>\r\n          </div>\r\n        </div>\r\n      </div>\r\n    ";
       $p_Lstocktani_Main$__attachLoginEvents__V($thiz);
       break matchResult1;
     }
@@ -6884,7 +6918,8 @@ function $p_Lstocktani_Main$__renderApp__V($thiz) {
         }
       }
       var totalAlerts = (($n(result).length__I() + $n(result$1).length__I()) | 0);
-      appDiv.innerHTML = (((((((((((((((((("\r\n          <nav class=\"navbar navbar-dark bg-success shadow-sm rounded-bottom mb-4 px-3 py-2\">\r\n            <div>\r\n              <span class=\"navbar-brand fw-bold\">\ud83c\udf3e StockTani</span>\r\n              <span class=\"badge bg-light text-success ms-1\">" + $n(user).Lstocktani_model_UserAccount__f_fullName) + " (") + $n(user).Lstocktani_model_UserAccount__f_role) + ")</span>\r\n            </div>\r\n            <div class=\"d-flex gap-2\">\r\n              <button id=\"btn-reset-data\" class=\"btn btn-outline-light btn-sm\" title=\"Kembalikan data ke contoh awal\">\r\n                \ud83d\udd04 Reset Demo\r\n              </button>\r\n              <button id=\"btn-open-popup\" class=\"btn btn-warning btn-sm fw-bold\">\r\n                \ud83d\udd14 Notifikasi Stok <span class=\"badge bg-danger\">") + totalAlerts) + "</span>\r\n              </button>\r\n              <button id=\"btn-logout\" class=\"btn btn-danger btn-sm fw-bold\">\r\n                \ud83d\udeaa Keluar\r\n              </button>\r\n            </div>\r\n          </nav>\r\n\r\n          <div class=\"btn-group w-100 mb-4 shadow-sm bg-white p-1 rounded\">\r\n            <button id=\"nav-produk\" class=\"btn ") + (($thiz.Lstocktani_Main$__f_currentTab === "tab-produk") ? "btn-success" : "btn-light")) + "\">\ud83d\udce6 1. Data Produk</button>\r\n            <button id=\"nav-mutasi\" class=\"btn ") + (($thiz.Lstocktani_Main$__f_currentTab === "tab-mutasi") ? "btn-success" : "btn-light")) + "\">\ud83d\udd04 2. Mutasi Stok</button>\r\n            <button id=\"nav-diskon\" class=\"btn ") + (($thiz.Lstocktani_Main$__f_currentTab === "tab-diskon") ? "btn-success" : "btn-light")) + "\">\ud83c\udff7\ufe0f 3. Rekomendasi Diskon</button>\r\n            <button id=\"nav-laba\"   class=\"btn ") + (($thiz.Lstocktani_Main$__f_currentTab === "tab-laba") ? "btn-success" : "btn-light")) + "\">\ud83d\udcca 4. Estimasi Laba</button>\r\n          </div>\r\n\r\n          <div id=\"tab-content\">\r\n            ") + $p_Lstocktani_Main$__renderActiveTab__T($thiz)) + "\r\n          </div>\r\n\r\n          ") + ($thiz.Lstocktani_Main$__f_showNotificationPopup ? $p_Lstocktani_Main$__renderNotificationPopup__sci_List__sci_List__T($thiz, result, result$1) : "")) + "\r\n        ");
+      var roleBadgeClass = ($p_Lstocktani_Main$__isOwner__Z($thiz) ? "bg-light text-success" : "bg-warning text-dark");
+      appDiv.innerHTML = (((((((((((((((((((((((("\r\n          <nav class=\"navbar navbar-dark bg-success shadow-sm rounded-bottom mb-4 px-3 py-2\">\r\n            <div>\r\n              <span class=\"navbar-brand fw-bold\">\ud83c\udf3e StockTani</span>\r\n              <span class=\"badge " + roleBadgeClass) + " ms-1\">") + $n(user).Lstocktani_model_UserAccount__f_fullName) + " (") + $n(user).Lstocktani_model_UserAccount__f_role) + ")</span>\r\n            </div>\r\n            <div class=\"d-flex gap-2\">\r\n              ") + ($p_Lstocktani_Main$__isOwner__Z($thiz) ? "<button id=\"btn-reset-data\" class=\"btn btn-outline-light btn-sm\" title=\"Kembalikan data ke contoh awal\">\ud83d\udd04 Reset Demo</button>" : "")) + "\r\n              <button id=\"btn-open-popup\" class=\"btn btn-warning btn-sm fw-bold\">\r\n                \ud83d\udd14 Notifikasi Stok <span class=\"badge bg-danger\">") + totalAlerts) + "</span>\r\n              </button>\r\n              <button id=\"btn-logout\" class=\"btn btn-danger btn-sm fw-bold\">\r\n                \ud83d\udeaa Keluar\r\n              </button>\r\n            </div>\r\n          </nav>\r\n\r\n          <div class=\"btn-group w-100 mb-4 shadow-sm bg-white p-1 rounded\">\r\n            <button id=\"nav-produk\" class=\"btn ") + (($thiz.Lstocktani_Main$__f_currentTab === "tab-produk") ? "btn-success" : "btn-light")) + "\">\ud83d\udce6 1. Data Produk</button>\r\n            <button id=\"nav-mutasi\" class=\"btn ") + (($thiz.Lstocktani_Main$__f_currentTab === "tab-mutasi") ? "btn-success" : "btn-light")) + "\">\ud83d\udd04 2. Mutasi Stok</button>\r\n            <button id=\"nav-diskon\" class=\"btn ") + (($thiz.Lstocktani_Main$__f_currentTab === "tab-diskon") ? "btn-success" : "btn-light")) + "\">\ud83c\udff7\ufe0f 3. Rekomendasi Diskon</button>\r\n            ") + ($p_Lstocktani_Main$__isOwner__Z($thiz) ? (("<button id=\"nav-laba\" class=\"btn " + (($thiz.Lstocktani_Main$__f_currentTab === "tab-laba") ? "btn-success" : "btn-light")) + "\">\ud83d\udcca 4. Estimasi Laba</button>") : "")) + "\r\n            ") + ($p_Lstocktani_Main$__isOwner__Z($thiz) ? (("<button id=\"nav-akun\" class=\"btn " + (($thiz.Lstocktani_Main$__f_currentTab === "tab-akun") ? "btn-success" : "btn-light")) + "\">\ud83d\udc65 5. Kelola Akun</button>") : "")) + "\r\n          </div>\r\n\r\n          <div id=\"tab-content\">\r\n            ") + $p_Lstocktani_Main$__renderActiveTab__T($thiz)) + "\r\n          </div>\r\n\r\n          ") + ($thiz.Lstocktani_Main$__f_showNotificationPopup ? $p_Lstocktani_Main$__renderNotificationPopup__sci_List__sci_List__T($thiz, result, result$1) : "")) + "\r\n        ");
       $p_Lstocktani_Main$__attachEvents__V($thiz);
       break matchResult1;
     }
@@ -6953,12 +6988,14 @@ function $p_Lstocktani_Main$__renderActiveTab__T($thiz) {
       return $p_Lstocktani_Main$__renderTabDiskon__T($thiz);
       break;
     }
-    case "tab-laba": {
-      return $p_Lstocktani_Main$__renderTabLaba__T($thiz);
-      break;
-    }
     default: {
-      return "";
+      if (((x4 === "tab-laba") && $p_Lstocktani_Main$__isOwner__Z($thiz))) {
+        return $p_Lstocktani_Main$__renderTabLaba__T($thiz);
+      }
+      if (((x4 === "tab-akun") && $p_Lstocktani_Main$__isOwner__Z($thiz))) {
+        return $p_Lstocktani_Main$__renderTabAkun__T($thiz);
+      }
+      return $p_Lstocktani_Main$__renderTabProduk__T($thiz);
     }
   }
 }
@@ -7059,7 +7096,8 @@ function $p_Lstocktani_Main$__renderProductRows__T($thiz) {
     var f$1 = ((p$2) => {
       var p$3 = $as_Lstocktani_model_Product(p$2);
       var badge = (($n(p$3).Lstocktani_model_Product__f_stock === 0) ? "<span class='badge bg-danger'>Habis</span>" : (($n(p$3).Lstocktani_model_Product__f_stock <= $n(p$3).Lstocktani_model_Product__f_minStock) ? "<span class='badge bg-warning text-dark'>Menipis</span>" : "<span class='badge bg-success'>Aman</span>"));
-      return (((((((((((((((((("\r\n          <tr>\r\n            <td class=\"fw-bold\">" + $n(p$3).Lstocktani_model_Product__f_id) + "</td>\r\n            <td>") + $n(p$3).Lstocktani_model_Product__f_name) + " <br><small class=\"text-muted\">") + $n(p$3).Lstocktani_model_Product__f_category) + " | Kadaluarsa: ") + $n(p$3).Lstocktani_model_Product__f_expiryDate) + "</small></td>\r\n            <td class=\"text-center fw-bold fs-6\">") + $n(p$3).Lstocktani_model_Product__f_stock) + "</td>\r\n            <td>") + $p_Lstocktani_Main$__formatRp__D__T($m_Lstocktani_Main$(), $n(p$3).Lstocktani_model_Product__f_buyPrice)) + "</td>\r\n            <td>") + $p_Lstocktani_Main$__formatRp__D__T($m_Lstocktani_Main$(), $n(p$3).Lstocktani_model_Product__f_sellPrice)) + "</td>\r\n            <td class=\"text-center\">") + badge) + "</td>\r\n            <td class=\"text-center\">\r\n              <button class=\"btn btn-sm btn-outline-danger btn-hapus\" data-id=\"") + $n(p$3).Lstocktani_model_Product__f_id) + "\">Hapus</button>\r\n            </td>\r\n          </tr>\r\n        ");
+      var actionCol = ($p_Lstocktani_Main$__isOwner__Z($m_Lstocktani_Main$()) ? (("<td class=\"text-center\"><button class=\"btn btn-sm btn-outline-danger btn-hapus\" data-id=\"" + $n(p$3).Lstocktani_model_Product__f_id) + "\">Hapus</button></td>") : "<td class=\"text-center text-muted small\">-</td>");
+      return (((((((((((((((((("\r\n          <tr>\r\n            <td class=\"fw-bold\">" + $n(p$3).Lstocktani_model_Product__f_id) + "</td>\r\n            <td>") + $n(p$3).Lstocktani_model_Product__f_name) + " <br><small class=\"text-muted\">") + $n(p$3).Lstocktani_model_Product__f_category) + " | Kadaluarsa: ") + $n(p$3).Lstocktani_model_Product__f_expiryDate) + "</small></td>\r\n            <td class=\"text-center fw-bold fs-6\">") + $n(p$3).Lstocktani_model_Product__f_stock) + "</td>\r\n            <td>") + $p_Lstocktani_Main$__formatRp__D__T($m_Lstocktani_Main$(), $n(p$3).Lstocktani_model_Product__f_buyPrice)) + "</td>\r\n            <td>") + $p_Lstocktani_Main$__formatRp__D__T($m_Lstocktani_Main$(), $n(p$3).Lstocktani_model_Product__f_sellPrice)) + "</td>\r\n            <td class=\"text-center\">") + badge) + "</td>\r\n            ") + actionCol) + "\r\n          </tr>\r\n        ");
     });
     if ((this$12 === $m_sci_Nil$())) {
       var this$13 = $m_sci_Nil$();
@@ -7082,7 +7120,10 @@ function $p_Lstocktani_Main$__renderProductRows__T($thiz) {
 }
 function $p_Lstocktani_Main$__renderTabProduk__T($thiz) {
   var autoNextId = $m_Lstocktani_core_BusinessLogic$().generateNextProductId__sci_List__T($thiz.Lstocktani_Main$__f_products);
-  return (((((((((((("\r\n      <div class=\"row g-3\">\r\n        <div class=\"col-md-4\">\r\n          <div class=\"card p-3 shadow-sm border-0\">\r\n            <h6 class=\"fw-bold text-success mb-3\">\u2795 Tambah Pupuk Baru</h6>\r\n            <div id=\"product-alert\"></div>\r\n            <form id=\"form-tambah-produk\">\r\n              <div class=\"mb-2\">\r\n                <label class=\"form-label small text-muted mb-1\">ID Produk (Auto):</label>\r\n                <input type=\"text\" class=\"form-control form-control-sm bg-light fw-bold text-success\" value=\"" + autoNextId) + "\" readonly disabled>\r\n              </div>\r\n              <div class=\"mb-2\">\r\n                <label class=\"form-label small text-muted mb-1\">Nama Pupuk & Bobot:</label>\r\n                <input id=\"p-nama\" type=\"text\" class=\"form-control form-control-sm\" placeholder=\"Contoh: Pupuk Za Petro 50kg\" required>\r\n              </div>\r\n              <div class=\"mb-2\">\r\n                <label class=\"form-label small text-muted mb-1\">Kategori:</label>\r\n                <select id=\"p-kategori\" class=\"form-select form-select-sm\">\r\n                  <option value=\"Urea\">Urea</option>\r\n                  <option value=\"NPK\">NPK</option>\r\n                  <option value=\"Organik\">Organik</option>\r\n                  <option value=\"Hayati\">Hayati</option>\r\n                  <option value=\"Fosfat\">Fosfat</option>\r\n                </select>\r\n              </div>\r\n              <div class=\"row g-2 mb-2\">\r\n                <div class=\"col-6\">\r\n                  <label class=\"form-label small text-muted mb-1\">Stok Awal:</label>\r\n                  <input id=\"p-stok\" type=\"number\" class=\"form-control form-control-sm\" value=\"10\" required>\r\n                </div>\r\n                <div class=\"col-6\">\r\n                  <label class=\"form-label small text-muted mb-1\">Batas Min:</label>\r\n                  <input id=\"p-min\" type=\"number\" class=\"form-control form-control-sm\" value=\"5\" required>\r\n                </div>\r\n              </div>\r\n              <div class=\"row g-2 mb-2\">\r\n                <div class=\"col-6\">\r\n                  <label class=\"form-label small text-muted mb-1\">Harga Beli (Rp):</label>\r\n                  <input id=\"p-beli\" type=\"number\" class=\"form-control form-control-sm\" value=\"50000\" required>\r\n                </div>\r\n                <div class=\"col-6\">\r\n                  <label class=\"form-label small text-muted mb-1\">Harga Jual (Rp):</label>\r\n                  <input id=\"p-jual\" type=\"number\" class=\"form-control form-control-sm\" value=\"65000\" required>\r\n                </div>\r\n              </div>\r\n              <div class=\"mb-3\">\r\n                <label class=\"form-label small text-muted mb-1\">Tgl Kadaluarsa:</label>\r\n                <input id=\"p-exp\" type=\"date\" class=\"form-control form-control-sm\" value=\"2027-01-01\" required>\r\n              </div>\r\n              <button type=\"submit\" class=\"btn btn-success w-100 btn-sm fw-bold\">Simpan Produk</button>\r\n            </form>\r\n          </div>\r\n        </div>\r\n\r\n        <div class=\"col-md-8\">\r\n          <div class=\"card p-3 shadow-sm border-0\">\r\n            <div class=\"d-flex justify-content-between align-items-center mb-3\">\r\n              <h6 class=\"fw-bold text-success m-0\">\ud83d\udccb Inventaris Pupuk</h6>\r\n              <div class=\"btn-group btn-group-sm\">\r\n                <button class=\"btn btn-outline-secondary btn-filter ") + (($thiz.Lstocktani_Main$__f_activeFilterKey === "SEMUA") ? "active" : "")) + "\" data-key=\"SEMUA\">Semua</button>\r\n                <button class=\"btn btn-outline-warning btn-filter ") + (($thiz.Lstocktani_Main$__f_activeFilterKey === "MENIPIS") ? "active" : "")) + "\" data-key=\"MENIPIS\">Menipis</button>\r\n                <button class=\"btn btn-outline-danger btn-filter ") + (($thiz.Lstocktani_Main$__f_activeFilterKey === "HABIS") ? "active" : "")) + "\" data-key=\"HABIS\">Habis</button>\r\n              </div>\r\n            </div>\r\n\r\n            <input id=\"input-cari\" type=\"text\" class=\"form-control form-control-sm mb-3\" placeholder=\"\ud83d\udd0d Cari nama pupuk atau kategori...\" value=\"") + $thiz.Lstocktani_Main$__f_searchKeyword) + "\">\r\n\r\n            <div class=\"table-responsive\">\r\n              <table class=\"table table-hover align-middle small\">\r\n                <thead class=\"table-light\">\r\n                  <tr>\r\n                    <th>ID</th>\r\n                    <th>Nama Pupuk</th>\r\n                    <th class=\"text-center\">Stok</th>\r\n                    <th>Harga Beli</th>\r\n                    <th>Harga Jual</th>\r\n                    <th class=\"text-center\">Status</th>\r\n                    <th class=\"text-center\">Aksi</th>\r\n                  </tr>\r\n                </thead>\r\n                <tbody id=\"tabel-body-produk\">\r\n                  ") + $p_Lstocktani_Main$__renderProductRows__T($thiz)) + "\r\n                </tbody>\r\n              </table>\r\n            </div>\r\n          </div>\r\n        </div>\r\n      </div>\r\n    ");
+  var formCol = ($p_Lstocktani_Main$__isOwner__Z($thiz) ? (("\r\n        <div class=\"col-md-4\">\r\n          <div class=\"card p-3 shadow-sm border-0\">\r\n            <h6 class=\"fw-bold text-success mb-3\">\u2795 Tambah Pupuk Baru</h6>\r\n            <div id=\"product-alert\"></div>\r\n            <form id=\"form-tambah-produk\">\r\n              <div class=\"mb-2\">\r\n                <label class=\"form-label small text-muted mb-1\">ID Produk (Auto):</label>\r\n                <input type=\"text\" class=\"form-control form-control-sm bg-light fw-bold text-success\" value=\"" + autoNextId) + "\" readonly disabled>\r\n              </div>\r\n              <div class=\"mb-2\">\r\n                <label class=\"form-label small text-muted mb-1\">Nama Pupuk & Bobot:</label>\r\n                <input id=\"p-nama\" type=\"text\" class=\"form-control form-control-sm\" placeholder=\"Contoh: Pupuk Za Petro 50kg\" required>\r\n              </div>\r\n              <div class=\"mb-2\">\r\n                <label class=\"form-label small text-muted mb-1\">Kategori:</label>\r\n                <select id=\"p-kategori\" class=\"form-select form-select-sm\">\r\n                  <option value=\"Urea\">Urea</option>\r\n                  <option value=\"NPK\">NPK</option>\r\n                  <option value=\"Organik\">Organik</option>\r\n                  <option value=\"Hayati\">Hayati</option>\r\n                  <option value=\"Fosfat\">Fosfat</option>\r\n                </select>\r\n              </div>\r\n              <div class=\"row g-2 mb-2\">\r\n                <div class=\"col-6\">\r\n                  <label class=\"form-label small text-muted mb-1\">Stok Awal:</label>\r\n                  <input id=\"p-stok\" type=\"number\" class=\"form-control form-control-sm\" value=\"10\" required>\r\n                </div>\r\n                <div class=\"col-6\">\r\n                  <label class=\"form-label small text-muted mb-1\">Batas Min:</label>\r\n                  <input id=\"p-min\" type=\"number\" class=\"form-control form-control-sm\" value=\"5\" required>\r\n                </div>\r\n              </div>\r\n              <div class=\"row g-2 mb-2\">\r\n                <div class=\"col-6\">\r\n                  <label class=\"form-label small text-muted mb-1\">Harga Beli (Rp):</label>\r\n                  <input id=\"p-beli\" type=\"number\" class=\"form-control form-control-sm\" value=\"50000\" required>\r\n                </div>\r\n                <div class=\"col-6\">\r\n                  <label class=\"form-label small text-muted mb-1\">Harga Jual (Rp):</label>\r\n                  <input id=\"p-jual\" type=\"number\" class=\"form-control form-control-sm\" value=\"65000\" required>\r\n                </div>\r\n              </div>\r\n              <div class=\"mb-3\">\r\n                <label class=\"form-label small text-muted mb-1\">Tgl Kadaluarsa:</label>\r\n                <input id=\"p-exp\" type=\"date\" class=\"form-control form-control-sm\" value=\"2027-01-01\" required>\r\n              </div>\r\n              <button type=\"submit\" class=\"btn btn-success w-100 btn-sm fw-bold\">Simpan Produk</button>\r\n            </form>\r\n          </div>\r\n        </div>\r\n        ") : "");
+  var tableColClass = ($p_Lstocktani_Main$__isOwner__Z($thiz) ? "col-md-8" : "col-md-12");
+  var kasirBanner = ($p_Lstocktani_Main$__isOwner__Z($thiz) ? "" : "<div class=\"alert alert-info py-2 small mb-3\">Mode <b>Kasir</b>: Anda dapat memantau stok pupuk dan mencatat mutasi keluar/masuk di tab <b>Mutasi Stok</b>.</div>");
+  return (((((((((((((((("\r\n      <div class=\"row g-3\">\r\n        " + formCol) + "\r\n        <div class=\"") + tableColClass) + "\">\r\n          <div class=\"card p-3 shadow-sm border-0\">\r\n            ") + kasirBanner) + "\r\n            <div class=\"d-flex justify-content-between align-items-center mb-3\">\r\n              <h6 class=\"fw-bold text-success m-0\">\ud83d\udccb Inventaris Pupuk</h6>\r\n              <div class=\"btn-group btn-group-sm\">\r\n                <button class=\"btn btn-outline-secondary btn-filter ") + (($thiz.Lstocktani_Main$__f_activeFilterKey === "SEMUA") ? "active" : "")) + "\" data-key=\"SEMUA\">Semua</button>\r\n                <button class=\"btn btn-outline-warning btn-filter ") + (($thiz.Lstocktani_Main$__f_activeFilterKey === "MENIPIS") ? "active" : "")) + "\" data-key=\"MENIPIS\">Menipis</button>\r\n                <button class=\"btn btn-outline-danger btn-filter ") + (($thiz.Lstocktani_Main$__f_activeFilterKey === "HABIS") ? "active" : "")) + "\" data-key=\"HABIS\">Habis</button>\r\n              </div>\r\n            </div>\r\n\r\n            <input id=\"input-cari\" type=\"text\" class=\"form-control form-control-sm mb-3\" placeholder=\"\ud83d\udd0d Cari nama pupuk atau kategori...\" value=\"") + $thiz.Lstocktani_Main$__f_searchKeyword) + "\">\r\n\r\n            <div class=\"table-responsive\">\r\n              <table class=\"table table-hover align-middle small\">\r\n                <thead class=\"table-light\">\r\n                  <tr>\r\n                    <th>ID</th>\r\n                    <th>Nama Pupuk</th>\r\n                    <th class=\"text-center\">Stok</th>\r\n                    <th>Harga Beli</th>\r\n                    <th>Harga Jual</th>\r\n                    <th class=\"text-center\">Status</th>\r\n                    <th class=\"text-center\">Aksi</th>\r\n                  </tr>\r\n                </thead>\r\n                <tbody id=\"tabel-body-produk\">\r\n                  ") + $p_Lstocktani_Main$__renderProductRows__T($thiz)) + "\r\n                </tbody>\r\n              </table>\r\n            </div>\r\n          </div>\r\n        </div>\r\n      </div>\r\n    ");
 }
 function $p_Lstocktani_Main$__renderTabMutasi__T($thiz) {
   var today = $p_Lstocktani_Main$__getTodayDateString__T($thiz);
@@ -7211,50 +7252,150 @@ function $p_Lstocktani_Main$__renderTabLaba__T($thiz) {
   var labaBersih = $m_Lstocktani_core_BusinessLogic$().calculateNetProfit__D__D__D(labaKotor, 500000.0);
   return (((((((("\r\n      <div class=\"row g-3 mb-3\">\r\n        <div class=\"col-md-3\"><div class=\"card p-3 bg-primary text-white border-0 shadow-sm\"><small>Modal Gudang</small><h5 class=\"fw-bold mt-1\">" + $p_Lstocktani_Main$__formatRp__D__T($thiz, modal)) + "</h5></div></div>\r\n        <div class=\"col-md-3\"><div class=\"card p-3 bg-info text-white border-0 shadow-sm\"><small>Proyeksi Omset</small><h5 class=\"fw-bold mt-1\">") + $p_Lstocktani_Main$__formatRp__D__T($thiz, omset)) + "</h5></div></div>\r\n        <div class=\"col-md-3\"><div class=\"card p-3 bg-warning text-dark border-0 shadow-sm\"><small>Potensi Laba Kotor</small><h5 class=\"fw-bold mt-1\">") + $p_Lstocktani_Main$__formatRp__D__T($thiz, labaKotor)) + "</h5></div></div>\r\n        <div class=\"col-md-3\"><div class=\"card p-3 bg-success text-white border-0 shadow-sm\"><small>Estimasi Laba Bersih</small><h5 class=\"fw-bold mt-1\">") + $p_Lstocktani_Main$__formatRp__D__T($thiz, labaBersih)) + "</h5></div></div>\r\n      </div>\r\n      <div class=\"card p-3 shadow-sm border-0\">\r\n        <small class=\"text-muted\">Estimasi Laba Bersih dihitung setelah dipotong beban operasional toko (Rp 500.000) dan pajak UMKM 0,5%.</small>\r\n      </div>\r\n    ");
 }
+function $p_Lstocktani_Main$__renderTabAkun__T($thiz) {
+  if ($n($thiz.Lstocktani_Main$__f_usersList).isEmpty__Z()) {
+    var rows = "<tr><td colspan='4' class='text-center text-muted py-3'>Memuat daftar akun...</td></tr>";
+  } else {
+    var this$1 = $n($thiz.Lstocktani_Main$__f_usersList);
+    var f = ((u) => {
+      var u$1 = $as_Lstocktani_model_UserAccount(u);
+      var roleBadge = (($n(u$1).Lstocktani_model_UserAccount__f_role === "Owner") ? "<span class='badge bg-success'>Owner</span>" : "<span class='badge bg-secondary'>Kasir</span>");
+      var delBtn = (($n(u$1).Lstocktani_model_UserAccount__f_username === "owner") ? "<span class='text-muted small'>Utama</span>" : (("<button class=\"btn btn-sm btn-outline-danger btn-hapus-user\" data-username=\"" + $n(u$1).Lstocktani_model_UserAccount__f_username) + "\">Hapus</button>"));
+      return (((((((("\r\n            <tr>\r\n              <td class=\"fw-bold\"><code>" + $n(u$1).Lstocktani_model_UserAccount__f_username) + "</code></td>\r\n              <td>") + $n(u$1).Lstocktani_model_UserAccount__f_fullName) + "</td>\r\n              <td>") + roleBadge) + "</td>\r\n              <td class=\"text-center\">") + delBtn) + "</td>\r\n            </tr>\r\n          ");
+    });
+    if ((this$1 === $m_sci_Nil$())) {
+      var this$2 = $m_sci_Nil$();
+    } else {
+      var arg1 = this$1.head__O();
+      var h = new $c_sci_$colon$colon(f(arg1), $m_sci_Nil$());
+      var t = h;
+      var rest = $as_sci_List(this$1.tail__O());
+      while ((rest !== $m_sci_Nil$())) {
+        var arg1$1 = $n(rest).head__O();
+        var nx = new $c_sci_$colon$colon(f(arg1$1), $m_sci_Nil$());
+        $n(t).sci_$colon$colon__f_next = nx;
+        t = nx;
+        rest = $as_sci_List($n(rest).tail__O());
+      }
+      var this$2 = h;
+    }
+    var rows = $f_sc_IterableOnceOps__mkString__T__T__T__T(this$2, "", "", "");
+  }
+  return (("\r\n      <div class=\"row g-3\">\r\n        <div class=\"col-md-4\">\r\n          <div class=\"card p-3 shadow-sm border-0\">\r\n            <h6 class=\"fw-bold text-success mb-3\">\ud83d\udc64 Tambah Akun Baru</h6>\r\n            <div id=\"user-alert\"></div>\r\n            <form id=\"form-tambah-user\">\r\n              <div class=\"mb-2\">\r\n                <label class=\"form-label small text-muted mb-1\">Username:</label>\r\n                <input id=\"u-username\" type=\"text\" class=\"form-control form-control-sm\" placeholder=\"Contoh: kasir2\" required>\r\n              </div>\r\n              <div class=\"mb-2\">\r\n                <label class=\"form-label small text-muted mb-1\">Nama Lengkap:</label>\r\n                <input id=\"u-fullname\" type=\"text\" class=\"form-control form-control-sm\" placeholder=\"Contoh: Budi Santoso\" required>\r\n              </div>\r\n              <div class=\"mb-2\">\r\n                <label class=\"form-label small text-muted mb-1\">Password:</label>\r\n                <input id=\"u-password\" type=\"password\" class=\"form-control form-control-sm\" placeholder=\"Minimal 4 karakter\" required>\r\n              </div>\r\n              <div class=\"mb-3\">\r\n                <label class=\"form-label small text-muted mb-1\">Role:</label>\r\n                <select id=\"u-role\" class=\"form-select form-select-sm\">\r\n                  <option value=\"Kasir\">Kasir</option>\r\n                  <option value=\"Owner\">Owner</option>\r\n                </select>\r\n              </div>\r\n              <button type=\"submit\" class=\"btn btn-success w-100 btn-sm fw-bold\">Buat Akun</button>\r\n            </form>\r\n          </div>\r\n        </div>\r\n        <div class=\"col-md-8\">\r\n          <div class=\"card p-3 shadow-sm border-0\">\r\n            <h6 class=\"fw-bold text-success mb-3\">\ud83d\udc65 Daftar Pengguna (SQLite)</h6>\r\n            <div class=\"table-responsive\">\r\n              <table class=\"table table-hover align-middle small\">\r\n                <thead class=\"table-light\">\r\n                  <tr>\r\n                    <th>Username</th>\r\n                    <th>Nama Lengkap</th>\r\n                    <th>Role</th>\r\n                    <th class=\"text-center\">Aksi</th>\r\n                  </tr>\r\n                </thead>\r\n                <tbody>" + rows) + "</tbody>\r\n              </table>\r\n            </div>\r\n          </div>\r\n        </div>\r\n      </div>\r\n    ");
+}
+function $p_Lstocktani_Main$__loadUsersFromApi__V($thiz) {
+  var p = fetch("http://127.0.0.1:5000/api/users");
+  $n($n($m_sjs_js_Thenable$ThenableOps$().toFuture$extension__sjs_js_Thenable__s_concurrent_Future(p)).flatMap__F1__s_concurrent_ExecutionContext__s_concurrent_Future(new $c_sjsr_AnonFunction1(((_$8) => {
+    var p$1 = _$8.text();
+    return $m_sjs_js_Thenable$ThenableOps$().toFuture$extension__sjs_js_Thenable__s_concurrent_Future(p$1);
+  })), $m_sjs_concurrent_JSExecutionContext$Implicits$().sjs_concurrent_JSExecutionContext$Implicits$__f_queue)).foreach__F1__s_concurrent_ExecutionContext__V(new $c_sjsr_AnonFunction1(((raw) => {
+    var raw$1 = $as_T(raw);
+    try {
+      var arr = JSON.parse(raw$1);
+      var $x_2 = $m_Lstocktani_Main$();
+      var this$4 = $ct_sjs_js_WrappedArray__sjs_js_Array__(new $c_sjs_js_WrappedArray(), arr);
+      var this$7 = $n($m_sci_Nil$().prependedAll__sc_IterableOnce__sci_List(this$4));
+      var f = ((u) => {
+        var username = $dp_toString__T($n(u.username));
+        var fullName = $dp_toString__T($n(u.fullName));
+        var role = $dp_toString__T($n(u.role));
+        return new $c_Lstocktani_model_UserAccount(username, "", fullName, role);
+      });
+      if ((this$7 === $m_sci_Nil$())) {
+        var $x_1 = $m_sci_Nil$();
+      } else {
+        var arg1 = this$7.head__O();
+        var h = new $c_sci_$colon$colon(f(arg1), $m_sci_Nil$());
+        var t = h;
+        var rest = $as_sci_List(this$7.tail__O());
+        while ((rest !== $m_sci_Nil$())) {
+          var arg1$1 = $n(rest).head__O();
+          var nx = new $c_sci_$colon$colon(f(arg1$1), $m_sci_Nil$());
+          $n(t).sci_$colon$colon__f_next = nx;
+          t = nx;
+          rest = $as_sci_List($n(rest).tail__O());
+        }
+        var $x_1 = h;
+      }
+      $x_2.Lstocktani_Main$__f_usersList = $x_1;
+      if (($m_Lstocktani_Main$().Lstocktani_Main$__f_currentTab === "tab-akun")) {
+        $p_Lstocktani_Main$__renderApp__V($m_Lstocktani_Main$());
+      }
+    } catch (e) {
+    }
+  })), $m_sjs_concurrent_JSExecutionContext$Implicits$().sjs_concurrent_JSExecutionContext$Implicits$__f_queue);
+}
 function $p_Lstocktani_Main$__attachLoginEvents__V($thiz) {
   var formLogin = document.getElementById("form-login");
   if ((formLogin !== null)) {
     formLogin.addEventListener("submit", ((e) => {
       e.preventDefault();
-      var username = $as_T(document.getElementById("login-user").value);
+      var username = $f_T__trim__T($n($as_T(document.getElementById("login-user").value)));
       var password = $as_T(document.getElementById("login-pass").value);
-      matchResult3: {
-        var x5 = $m_Lstocktani_core_BusinessLogic$().authenticate__T__T__sci_List__s_util_Either(username, password, $m_Lstocktani_Main$().Lstocktani_Main$__f_registeredUsers);
-        if ((x5 instanceof $c_s_util_Left)) {
-          var err = $as_T($n($as_s_util_Left(x5)).s_util_Left__f_value);
-          var alertDiv = document.getElementById("login-alert");
-          if ((alertDiv !== null)) {
-            alertDiv.innerHTML = (("<div class=\"alert alert-danger py-2 small\">" + err) + "</div>");
-            break matchResult3;
-          } else {
-            break matchResult3;
-          }
-        }
-        if ((x5 instanceof $c_s_util_Right)) {
-          var user = $as_Lstocktani_model_UserAccount($n($as_s_util_Right(x5)).s_util_Right__f_value);
-          $m_Lstocktani_Main$().Lstocktani_Main$__f_currentUser = new $c_s_Some(user);
-          window.localStorage.setItem("stocktani_user", $n(user).Lstocktani_model_UserAccount__f_username);
-          var $x_2 = $m_Lstocktani_Main$();
-          var this$2 = $n($m_Lstocktani_Main$().Lstocktani_Main$__f_products);
-          _return: {
-            var these = this$2;
-            while ((!$n(these).isEmpty__Z())) {
-              var arg1 = $n(these).head__O();
-              var p = $as_Lstocktani_model_Product(arg1);
-              if (($n(p).Lstocktani_model_Product__f_stock <= $n(p).Lstocktani_model_Product__f_minStock)) {
-                var $x_1 = true;
-                break _return;
-              }
-              these = $as_sci_List($n(these).tail__O());
+      var $x_2 = JSON;
+      var properties = $m_sr_ScalaRunTime$().wrapRefArray__AO__sci_ArraySeq(new ($d_T2.getArrayOf().constr)([new $c_T2("username", username), new $c_T2("password", password)]));
+      var $x_1 = $x_2.stringify($m_sjs_js_special_package$().objectLiteral__sci_Seq__sjs_js_Object(properties));
+      var payload = $as_T($x_1);
+      var init = (() => {
+        var payload$2 = null;
+        payload$2 = payload;
+        var this$7 = ({});
+        this$7.method = "POST";
+        var properties$1 = $m_sr_ScalaRunTime$().wrapRefArray__AO__sci_ArraySeq(new ($d_T2.getArrayOf().constr)([new $c_T2("Content-Type", "application/json")]));
+        this$7.headers = $m_sjs_js_special_package$().objectLiteral__sci_Seq__sjs_js_Object(properties$1);
+        this$7.body = payload$2;
+        return this$7;
+      })();
+      var p = fetch("http://127.0.0.1:5000/api/login", init);
+      $n($n($m_sjs_js_Thenable$ThenableOps$().toFuture$extension__sjs_js_Thenable__s_concurrent_Future(p)).flatMap__F1__s_concurrent_ExecutionContext__s_concurrent_Future(new $c_sjsr_AnonFunction1(((_$9) => {
+        var p$1 = _$9.text();
+        return $m_sjs_js_Thenable$ThenableOps$().toFuture$extension__sjs_js_Thenable__s_concurrent_Future(p$1);
+      })), $m_sjs_concurrent_JSExecutionContext$Implicits$().sjs_concurrent_JSExecutionContext$Implicits$__f_queue)).foreach__F1__s_concurrent_ExecutionContext__V(new $c_sjsr_AnonFunction1(((raw) => {
+        var raw$1 = $as_T(raw);
+        try {
+          var res = JSON.parse(raw$1);
+          if ($uZ(res.ok)) {
+            var u = res.user;
+            var username$1 = $dp_toString__T($n(u.username));
+            var fullName = $dp_toString__T($n(u.fullName));
+            var role = $dp_toString__T($n(u.role));
+            var account = new $c_Lstocktani_model_UserAccount(username$1, "", fullName, role);
+            $m_Lstocktani_Main$().Lstocktani_Main$__f_currentUser = new $c_s_Some(account);
+            $m_Lstocktani_Main$().Lstocktani_Main$__f_currentTab = "tab-produk";
+            window.localStorage.setItem("stocktani_user_info", $as_T(JSON.stringify(u)));
+            if ($p_Lstocktani_Main$__isOwner__Z($m_Lstocktani_Main$())) {
+              $p_Lstocktani_Main$__loadUsersFromApi__V($m_Lstocktani_Main$());
             }
-            var $x_1 = false;
+            var $x_4 = $m_Lstocktani_Main$();
+            var this$15 = $n($m_Lstocktani_Main$().Lstocktani_Main$__f_products);
+            _return: {
+              var these = this$15;
+              while ((!$n(these).isEmpty__Z())) {
+                var arg1 = $n(these).head__O();
+                var p$2 = $as_Lstocktani_model_Product(arg1);
+                if (($n(p$2).Lstocktani_model_Product__f_stock <= $n(p$2).Lstocktani_model_Product__f_minStock)) {
+                  var $x_3 = true;
+                  break _return;
+                }
+                these = $as_sci_List($n(these).tail__O());
+              }
+              var $x_3 = false;
+            }
+            $x_4.Lstocktani_Main$__f_showNotificationPopup = $x_3;
+            $p_Lstocktani_Main$__renderApp__V($m_Lstocktani_Main$());
+          } else {
+            var alertDiv = document.getElementById("login-alert");
+            if ((alertDiv !== null)) {
+              alertDiv.innerHTML = (("<div class=\"alert alert-danger py-2 small\">" + $dp_toString__T($n(res.message))) + "</div>");
+            }
           }
-          $x_2.Lstocktani_Main$__f_showNotificationPopup = $x_1;
-          $p_Lstocktani_Main$__renderApp__V($m_Lstocktani_Main$());
-          break matchResult3;
+        } catch (e$1) {
+          var alertDiv$2 = document.getElementById("login-alert");
+          if ((alertDiv$2 !== null)) {
+            alertDiv$2.innerHTML = "<div class=\"alert alert-danger py-2 small\">Gagal terhubung ke server backend.</div>";
+          }
         }
-        throw new $c_s_MatchError(x5);
-      }
+      })), $m_sjs_concurrent_JSExecutionContext$Implicits$().sjs_concurrent_JSExecutionContext$Implicits$__f_queue);
     }));
   }
 }
@@ -7268,13 +7409,13 @@ function $p_Lstocktani_Main$__attachDelete__V($thiz) {
     while (true) {
       var arg1 = i;
       var b = btns[arg1];
-      b.addEventListener("click", ((b) => ((_$8) => {
+      b.addEventListener("click", ((b) => ((_$10) => {
         var targetId = $as_T(b.getAttribute("data-id"));
         var $x_1 = $m_Lstocktani_Main$();
         var this$6 = $n($m_Lstocktani_Main$().Lstocktani_Main$__f_products);
-        var f = ((_$9) => {
-          var _$9$1 = $as_Lstocktani_model_Product(_$9);
-          return ($n(_$9$1).Lstocktani_model_Product__f_id === targetId);
+        var f = ((_$11) => {
+          var _$11$1 = $as_Lstocktani_model_Product(_$11);
+          return ($n(_$11$1).Lstocktani_model_Product__f_id === targetId);
         });
         var l = this$6;
         block: {
@@ -7351,24 +7492,27 @@ function $p_Lstocktani_Main$__attachDelete__V($thiz) {
   }
 }
 function $p_Lstocktani_Main$__attachEvents__V($thiz) {
-  var this$9 = new $c_sci_$colon$colon(new $c_T2("nav-produk", "tab-produk"), new $c_sci_$colon$colon(new $c_T2("nav-mutasi", "tab-mutasi"), new $c_sci_$colon$colon(new $c_T2("nav-diskon", "tab-diskon"), new $c_sci_$colon$colon(new $c_T2("nav-laba", "tab-laba"), $m_sci_Nil$()))));
-  var these = this$9;
+  var this$11 = new $c_sci_$colon$colon(new $c_T2("nav-produk", "tab-produk"), new $c_sci_$colon$colon(new $c_T2("nav-mutasi", "tab-mutasi"), new $c_sci_$colon$colon(new $c_T2("nav-diskon", "tab-diskon"), new $c_sci_$colon$colon(new $c_T2("nav-laba", "tab-laba"), new $c_sci_$colon$colon(new $c_T2("nav-akun", "tab-akun"), $m_sci_Nil$())))));
+  var these = this$11;
   while ((!$n(these).isEmpty__Z())) {
     var arg1 = $n(these).head__O();
     var x$1 = $as_T2(arg1);
-    matchResult4: {
+    matchResult3: {
       if ((x$1 !== null)) {
         var btnId = $as_T($n(x$1).T2__f__1);
         var tab = $as_T($n(x$1).T2__f__2);
         var b = document.getElementById(btnId);
         if ((b !== null)) {
-          b.addEventListener("click", ((tab) => ((_$10) => {
+          b.addEventListener("click", ((tab) => ((_$12) => {
             $m_Lstocktani_Main$().Lstocktani_Main$__f_currentTab = tab;
+            if (((tab === "tab-akun") && $p_Lstocktani_Main$__isOwner__Z($m_Lstocktani_Main$()))) {
+              $p_Lstocktani_Main$__loadUsersFromApi__V($m_Lstocktani_Main$());
+            }
             $p_Lstocktani_Main$__renderApp__V($m_Lstocktani_Main$());
           }))(tab));
-          break matchResult4;
+          break matchResult3;
         } else {
-          break matchResult4;
+          break matchResult3;
         }
       }
       throw new $c_s_MatchError(x$1);
@@ -7377,33 +7521,35 @@ function $p_Lstocktani_Main$__attachEvents__V($thiz) {
   }
   var btnReset = document.getElementById("btn-reset-data");
   if ((btnReset !== null)) {
-    btnReset.addEventListener("click", ((_$11) => ($uZ(window.confirm("Yakin ingin mengembalikan data ke contoh awal?")) ? ($p_Lstocktani_Main$__resetToDefault__V($m_Lstocktani_Main$()), (void 0)) : (void 0))));
+    btnReset.addEventListener("click", ((_$13) => ($uZ(window.confirm("Yakin ingin mengembalikan data ke contoh awal?")) ? ($p_Lstocktani_Main$__resetToDefault__V($m_Lstocktani_Main$()), (void 0)) : (void 0))));
   }
   var btnLogout = document.getElementById("btn-logout");
   if ((btnLogout !== null)) {
-    btnLogout.addEventListener("click", ((_$12) => {
+    btnLogout.addEventListener("click", ((_$14) => {
       $m_Lstocktani_Main$().Lstocktani_Main$__f_currentUser = $m_s_None$();
-      window.localStorage.removeItem("stocktani_user");
+      $m_Lstocktani_Main$().Lstocktani_Main$__f_currentTab = "tab-produk";
+      $m_Lstocktani_Main$().Lstocktani_Main$__f_usersList = $m_sci_Nil$();
+      window.localStorage.removeItem("stocktani_user_info");
       $p_Lstocktani_Main$__renderApp__V($m_Lstocktani_Main$());
     }));
   }
   var btnOpen = document.getElementById("btn-open-popup");
   if ((btnOpen !== null)) {
-    btnOpen.addEventListener("click", ((_$13) => {
+    btnOpen.addEventListener("click", ((_$15) => {
       $m_Lstocktani_Main$().Lstocktani_Main$__f_showNotificationPopup = true;
       $p_Lstocktani_Main$__renderApp__V($m_Lstocktani_Main$());
     }));
   }
   var btnClose = document.getElementById("btn-close-popup");
   if ((btnClose !== null)) {
-    btnClose.addEventListener("click", ((_$14) => {
+    btnClose.addEventListener("click", ((_$16) => {
       $m_Lstocktani_Main$().Lstocktani_Main$__f_showNotificationPopup = false;
       $p_Lstocktani_Main$__renderApp__V($m_Lstocktani_Main$());
     }));
   }
   var btnCloseX = document.getElementById("btn-close-popup-x");
   if ((btnCloseX !== null)) {
-    btnCloseX.addEventListener("click", ((_$15) => {
+    btnCloseX.addEventListener("click", ((_$17) => {
       $m_Lstocktani_Main$().Lstocktani_Main$__f_showNotificationPopup = false;
       $p_Lstocktani_Main$__renderApp__V($m_Lstocktani_Main$());
     }));
@@ -7411,7 +7557,7 @@ function $p_Lstocktani_Main$__attachEvents__V($thiz) {
   if (($thiz.Lstocktani_Main$__f_currentTab === "tab-produk")) {
     var search = document.getElementById("input-cari");
     if ((search !== null)) {
-      search.addEventListener("input", ((_$16) => {
+      search.addEventListener("input", ((_$18) => {
         $m_Lstocktani_Main$().Lstocktani_Main$__f_searchKeyword = $as_T(search.value);
         var tbody = document.getElementById("tabel-body-produk");
         if ((tbody !== null)) {
@@ -7432,7 +7578,7 @@ function $p_Lstocktani_Main$__attachEvents__V($thiz) {
       while (true) {
         var arg1$1 = i;
         var fb = filterBtns[arg1$1];
-        fb.addEventListener("click", ((fb) => ((_$17) => {
+        fb.addEventListener("click", ((fb) => ((_$19) => {
           $m_Lstocktani_Main$().Lstocktani_Main$__f_activeFilterKey = $as_T(fb.getAttribute("data-key"));
           $p_Lstocktani_Main$__renderApp__V($m_Lstocktani_Main$());
         }))(fb));
@@ -7450,43 +7596,43 @@ function $p_Lstocktani_Main$__attachEvents__V($thiz) {
         var name = $f_T__trim__T($n($as_T(document.getElementById("p-nama").value)));
         var category = $as_T(document.getElementById("p-kategori").value);
         var x = $as_T(document.getElementById("p-stok").value);
-        var this$17 = $n($m_sc_StringParsers$().parseInt__T__s_Option(x));
-        var stock = $uI((this$17.isEmpty__Z() ? 0 : this$17.get__O()));
+        var this$20 = $n($m_sc_StringParsers$().parseInt__T__s_Option(x));
+        var stock = $uI((this$20.isEmpty__Z() ? 0 : this$20.get__O()));
         var x$2 = $as_T(document.getElementById("p-beli").value);
-        var this$20 = $m_sc_StringParsers$();
-        var this$21 = (this$20.checkFloatFormat__T__Z(x$2) ? new $c_s_Some($m_jl_Double$().parseDouble__T__D(x$2)) : $m_s_None$());
-        var buyPrice = $uD((this$21.isEmpty__Z() ? 0.0 : this$21.get__O()));
+        var this$23 = $m_sc_StringParsers$();
+        var this$24 = (this$23.checkFloatFormat__T__Z(x$2) ? new $c_s_Some($m_jl_Double$().parseDouble__T__D(x$2)) : $m_s_None$());
+        var buyPrice = $uD((this$24.isEmpty__Z() ? 0.0 : this$24.get__O()));
         var x$3 = $as_T(document.getElementById("p-jual").value);
-        var this$24 = $m_sc_StringParsers$();
-        var this$25 = (this$24.checkFloatFormat__T__Z(x$3) ? new $c_s_Some($m_jl_Double$().parseDouble__T__D(x$3)) : $m_s_None$());
-        var sellPrice = $uD((this$25.isEmpty__Z() ? 0.0 : this$25.get__O()));
+        var this$27 = $m_sc_StringParsers$();
+        var this$28 = (this$27.checkFloatFormat__T__Z(x$3) ? new $c_s_Some($m_jl_Double$().parseDouble__T__D(x$3)) : $m_s_None$());
+        var sellPrice = $uD((this$28.isEmpty__Z() ? 0.0 : this$28.get__O()));
         var x$4 = $as_T(document.getElementById("p-min").value);
-        var this$28 = $n($m_sc_StringParsers$().parseInt__T__s_Option(x$4));
-        var minStock = $uI((this$28.isEmpty__Z() ? 0 : this$28.get__O()));
+        var this$31 = $n($m_sc_StringParsers$().parseInt__T__s_Option(x$4));
+        var minStock = $uI((this$31.isEmpty__Z() ? 0 : this$31.get__O()));
         var expiryDate = $as_T(document.getElementById("p-exp").value);
         var newP = new $c_Lstocktani_model_Product(id, name, category, stock, buyPrice, sellPrice, minStock, expiryDate);
-        matchResult5: {
-          var x13 = $m_Lstocktani_core_BusinessLogic$().validateProduct__Lstocktani_model_Product__s_util_Either(newP);
-          if ((x13 instanceof $c_s_util_Left)) {
-            var err = $as_T($n($as_s_util_Left(x13)).s_util_Left__f_value);
+        matchResult4: {
+          var x8 = $m_Lstocktani_core_BusinessLogic$().validateProduct__Lstocktani_model_Product__s_util_Either(newP);
+          if ((x8 instanceof $c_s_util_Left)) {
+            var err = $as_T($n($as_s_util_Left(x8)).s_util_Left__f_value);
             var al = document.getElementById("product-alert");
             if ((al !== null)) {
               al.innerHTML = (("<div class='alert alert-danger py-1 small'>" + err) + "</div>");
-              break matchResult5;
+              break matchResult4;
             } else {
-              break matchResult5;
+              break matchResult4;
             }
           }
-          if ((x13 instanceof $c_s_util_Right)) {
-            var validP = $as_Lstocktani_model_Product($n($as_s_util_Right(x13)).s_util_Right__f_value);
+          if ((x8 instanceof $c_s_util_Right)) {
+            var validP = $as_Lstocktani_model_Product($n($as_s_util_Right(x8)).s_util_Right__f_value);
             var $x_1 = $m_Lstocktani_Main$();
-            var this$30 = $n($m_Lstocktani_Main$().Lstocktani_Main$__f_products);
-            $x_1.Lstocktani_Main$__f_products = new $c_sci_$colon$colon(validP, this$30);
+            var this$33 = $n($m_Lstocktani_Main$().Lstocktani_Main$__f_products);
+            $x_1.Lstocktani_Main$__f_products = new $c_sci_$colon$colon(validP, this$33);
             $p_Lstocktani_Main$__saveToStorage__V($m_Lstocktani_Main$());
             $p_Lstocktani_Main$__renderApp__V($m_Lstocktani_Main$());
-            break matchResult5;
+            break matchResult4;
           }
-          throw new $c_s_MatchError(x13);
+          throw new $c_s_MatchError(x8);
         }
       }));
     }
@@ -7500,25 +7646,25 @@ function $p_Lstocktani_Main$__attachEvents__V($thiz) {
         var prodId = $as_T(document.getElementById("m-prod").value);
         var tipe = (($as_T(document.getElementById("m-type").value) === "IN") ? $s_Lstocktani_model_MutationType$__In__Lstocktani_model_MutationType() : $s_Lstocktani_model_MutationType$__Out__Lstocktani_model_MutationType());
         var x$5 = $as_T(document.getElementById("m-qty").value);
-        var this$33 = $n($m_sc_StringParsers$().parseInt__T__s_Option(x$5));
-        var qty = $uI((this$33.isEmpty__Z() ? 1 : this$33.get__O()));
+        var this$36 = $n($m_sc_StringParsers$().parseInt__T__s_Option(x$5));
+        var qty = $uI((this$36.isEmpty__Z() ? 1 : this$36.get__O()));
         var tgl = $as_T(document.getElementById("m-date").value);
         var ket = $as_T(document.getElementById("m-note").value);
         var id$1 = ("M-0" + ((1 + $n($m_Lstocktani_Main$().Lstocktani_Main$__f_mutations).length__I()) | 0));
         var mutasi = new $c_Lstocktani_model_StockMutation(id$1, prodId, tipe, qty, tgl, ket);
         var $x_3 = $m_Lstocktani_Main$();
-        var this$35 = $n($m_Lstocktani_Main$().Lstocktani_Main$__f_products);
+        var this$38 = $n($m_Lstocktani_Main$().Lstocktani_Main$__f_products);
         var f = ((p) => {
           var p$1 = $as_Lstocktani_model_Product(p);
           return (($n(p$1).Lstocktani_model_Product__f_id === prodId) ? $m_Lstocktani_core_BusinessLogic$().applyMutation__Lstocktani_model_Product__Lstocktani_model_StockMutation__Lstocktani_model_Product(p$1, mutasi) : p$1);
         });
-        if ((this$35 === $m_sci_Nil$())) {
+        if ((this$38 === $m_sci_Nil$())) {
           var $x_2 = $m_sci_Nil$();
         } else {
-          var arg1$2 = this$35.head__O();
+          var arg1$2 = this$38.head__O();
           var h = new $c_sci_$colon$colon(f(arg1$2), $m_sci_Nil$());
           var t = h;
-          var rest = $as_sci_List(this$35.tail__O());
+          var rest = $as_sci_List(this$38.tail__O());
           while ((rest !== $m_sci_Nil$())) {
             var arg1$3 = $n(rest).head__O();
             var nx = new $c_sci_$colon$colon(f(arg1$3), $m_sci_Nil$());
@@ -7530,11 +7676,88 @@ function $p_Lstocktani_Main$__attachEvents__V($thiz) {
         }
         $x_3.Lstocktani_Main$__f_products = $x_2;
         var $x_4 = $m_Lstocktani_Main$();
-        var this$36 = $n($m_Lstocktani_Main$().Lstocktani_Main$__f_mutations);
-        $x_4.Lstocktani_Main$__f_mutations = new $c_sci_$colon$colon(mutasi, this$36);
+        var this$39 = $n($m_Lstocktani_Main$().Lstocktani_Main$__f_mutations);
+        $x_4.Lstocktani_Main$__f_mutations = new $c_sci_$colon$colon(mutasi, this$39);
         $p_Lstocktani_Main$__saveToStorage__V($m_Lstocktani_Main$());
         $p_Lstocktani_Main$__renderApp__V($m_Lstocktani_Main$());
       }));
+    }
+  }
+  if ((($thiz.Lstocktani_Main$__f_currentTab === "tab-akun") && $p_Lstocktani_Main$__isOwner__Z($thiz))) {
+    var formUser = document.getElementById("form-tambah-user");
+    if ((formUser !== null)) {
+      formUser.addEventListener("submit", ((e$3) => {
+        e$3.preventDefault();
+        var uname = $f_T__trim__T($n($as_T(document.getElementById("u-username").value)));
+        var fname = $f_T__trim__T($n($as_T(document.getElementById("u-fullname").value)));
+        var pass = $as_T(document.getElementById("u-password").value);
+        var role = $as_T(document.getElementById("u-role").value);
+        var $x_6 = JSON;
+        var properties = $m_sr_ScalaRunTime$().wrapRefArray__AO__sci_ArraySeq(new ($d_T2.getArrayOf().constr)([new $c_T2("username", uname), new $c_T2("fullName", fname), new $c_T2("password", pass), new $c_T2("role", role)]));
+        var $x_5 = $x_6.stringify($m_sjs_js_special_package$().objectLiteral__sci_Seq__sjs_js_Object(properties));
+        var payload = $as_T($x_5);
+        var init = (() => {
+          var payload$3 = null;
+          payload$3 = payload;
+          var this$50 = ({});
+          this$50.method = "POST";
+          var properties$1 = $m_sr_ScalaRunTime$().wrapRefArray__AO__sci_ArraySeq(new ($d_T2.getArrayOf().constr)([new $c_T2("Content-Type", "application/json")]));
+          this$50.headers = $m_sjs_js_special_package$().objectLiteral__sci_Seq__sjs_js_Object(properties$1);
+          this$50.body = payload$3;
+          return this$50;
+        })();
+        var p$2 = fetch("http://127.0.0.1:5000/api/users", init);
+        $n($n($m_sjs_js_Thenable$ThenableOps$().toFuture$extension__sjs_js_Thenable__s_concurrent_Future(p$2)).flatMap__F1__s_concurrent_ExecutionContext__s_concurrent_Future(new $c_sjsr_AnonFunction1(((_$20) => {
+          var p$3 = _$20.text();
+          return $m_sjs_js_Thenable$ThenableOps$().toFuture$extension__sjs_js_Thenable__s_concurrent_Future(p$3);
+        })), $m_sjs_concurrent_JSExecutionContext$Implicits$().sjs_concurrent_JSExecutionContext$Implicits$__f_queue)).foreach__F1__s_concurrent_ExecutionContext__V(new $c_sjsr_AnonFunction1(((raw) => {
+          var raw$1 = $as_T(raw);
+          try {
+            var res = JSON.parse(raw$1);
+            if ($uZ(res.ok)) {
+              $p_Lstocktani_Main$__loadUsersFromApi__V($m_Lstocktani_Main$());
+            } else {
+              var al$1 = document.getElementById("user-alert");
+              if ((al$1 !== null)) {
+                al$1.innerHTML = (("<div class=\"alert alert-danger py-1 small\">" + $dp_toString__T($n(res.message))) + "</div>");
+              }
+            }
+          } catch (e$1) {
+          }
+        })), $m_sjs_concurrent_JSExecutionContext$Implicits$().sjs_concurrent_JSExecutionContext$Implicits$__f_queue);
+      }));
+    }
+    var delUserBtns = document.querySelectorAll(".btn-hapus-user");
+    var end$1 = $uI(delUserBtns.length);
+    var isEmpty$1 = (end$1 <= 0);
+    var scala$collection$immutable$Range$$lastElement$1 = (((-1) + end$1) | 0);
+    if ((!isEmpty$1)) {
+      var i$1 = 0;
+      while (true) {
+        var arg1$4 = i$1;
+        var b$1 = delUserBtns[arg1$4];
+        b$1.addEventListener("click", ((b$1) => ((_$21) => {
+          var targetUser = $as_T(b$1.getAttribute("data-username"));
+          if ($uZ(window.confirm((("Hapus akun '" + targetUser) + "'?")))) {
+            var init$1 = (() => {
+              var this$62 = ({});
+              this$62.method = "DELETE";
+              return this$62;
+            })();
+            var p$4 = fetch(("http://127.0.0.1:5000/api/users/" + targetUser), init$1);
+            $n($m_sjs_js_Thenable$ThenableOps$().toFuture$extension__sjs_js_Thenable__s_concurrent_Future(p$4)).foreach__F1__s_concurrent_ExecutionContext__V(new $c_sjsr_AnonFunction1(((_$22) => {
+              $p_Lstocktani_Main$__loadUsersFromApi__V($m_Lstocktani_Main$());
+            })), $m_sjs_concurrent_JSExecutionContext$Implicits$().sjs_concurrent_JSExecutionContext$Implicits$__f_queue);
+            return (void 0);
+          } else {
+            return (void 0);
+          }
+        }))(b$1));
+        if ((i$1 === scala$collection$immutable$Range$$lastElement$1)) {
+          break;
+        }
+        i$1 = ((1 + i$1) | 0);
+      }
     }
   }
 }
@@ -7545,7 +7768,7 @@ function $c_Lstocktani_Main$() {
   this.Lstocktani_Main$__f_activeFilterKey = null;
   this.Lstocktani_Main$__f_showNotificationPopup = false;
   this.Lstocktani_Main$__f_currentUser = null;
-  this.Lstocktani_Main$__f_registeredUsers = null;
+  this.Lstocktani_Main$__f_usersList = null;
   this.Lstocktani_Main$__f_defaultProducts = null;
   this.Lstocktani_Main$__f_defaultMutations = null;
   this.Lstocktani_Main$__f_products = null;
@@ -7556,7 +7779,7 @@ function $c_Lstocktani_Main$() {
   this.Lstocktani_Main$__f_activeFilterKey = "SEMUA";
   this.Lstocktani_Main$__f_showNotificationPopup = false;
   this.Lstocktani_Main$__f_currentUser = $m_s_None$();
-  this.Lstocktani_Main$__f_registeredUsers = new $c_sci_$colon$colon(new $c_Lstocktani_model_UserAccount("owner", "stocktani123", "Pemilik Toko Pupuk", "Owner"), $m_sci_Nil$());
+  this.Lstocktani_Main$__f_usersList = $m_sci_Nil$();
   this.Lstocktani_Main$__f_defaultProducts = new $c_sci_$colon$colon(new $c_Lstocktani_model_Product("P-01", "Urea Petrokimia 50kg", "Urea", 25, 110000.0, 130000.0, 10, "2027-01-15"), new $c_sci_$colon$colon(new $c_Lstocktani_model_Product("P-02", "NPK Phonska Plus 25kg", "NPK", 8, 165000.0, 190000.0, 10, "2026-12-10"), new $c_sci_$colon$colon(new $c_Lstocktani_model_Product("P-03", "Pupuk Hayati EM4 Pertanian 1L", "Hayati", 4, 25000.0, 32000.0, 5, "2026-12-05"), new $c_sci_$colon$colon(new $c_Lstocktani_model_Product("P-04", "SP-36 Petro 50kg", "Fosfat", 0, 140000.0, 160000.0, 5, "2027-05-20"), new $c_sci_$colon$colon(new $c_Lstocktani_model_Product("P-05", "POC Petroganik Cair 1L", "Organik", 30, 20000.0, 26000.0, 8, "2026-12-25"), $m_sci_Nil$())))));
   var mutationType = $s_Lstocktani_model_MutationType$__In__Lstocktani_model_MutationType();
   var $x_1 = new $c_Lstocktani_model_StockMutation("M-01", "P-01", mutationType, 25, "2026-11-20", "Barang dari Distributor");
@@ -7572,53 +7795,33 @@ function $h_Lstocktani_Main$() {
 }
 $h_Lstocktani_Main$.prototype = $c_Lstocktani_Main$.prototype;
 $c_Lstocktani_Main$.prototype.main__AT__V = (function(args) {
-  window.onload = ((_$2) => {
+  window.onload = ((_$3) => {
+    $m_Lstocktani_Main$().Lstocktani_Main$__f_currentUser = $p_Lstocktani_Main$__restoreUserFromStorage__s_Option($m_Lstocktani_Main$());
     $p_Lstocktani_Main$__loadFromStorage__V($m_Lstocktani_Main$());
-    var savedUsername = $as_T(window.localStorage.getItem("stocktani_user"));
+    if ($p_Lstocktani_Main$__isOwner__Z($m_Lstocktani_Main$())) {
+      $p_Lstocktani_Main$__loadUsersFromApi__V($m_Lstocktani_Main$());
+    }
     var $x_2 = $m_Lstocktani_Main$();
-    var this$1 = $n($m_s_Option$().apply__O__s_Option(savedUsername));
-    if (this$1.isEmpty__Z()) {
-      var $x_1 = $m_s_None$();
-    } else {
-      var arg1 = this$1.get__O();
-      var u = $as_T(arg1);
-      var this$2 = $n($m_Lstocktani_Main$().Lstocktani_Main$__f_registeredUsers);
+    var this$1 = $n($m_Lstocktani_Main$().Lstocktani_Main$__f_currentUser);
+    if ((!this$1.isEmpty__Z())) {
+      var this$2 = $n($m_Lstocktani_Main$().Lstocktani_Main$__f_products);
       _return: {
         var these = this$2;
         while ((!$n(these).isEmpty__Z())) {
-          var arg1$1 = $n(these).head__O();
-          var _$3 = $as_Lstocktani_model_UserAccount(arg1$1);
-          if (($n(_$3).Lstocktani_model_UserAccount__f_username === u)) {
-            var $x_1 = new $c_s_Some($n(these).head__O());
+          var arg1 = $n(these).head__O();
+          var p = $as_Lstocktani_model_Product(arg1);
+          if (($n(p).Lstocktani_model_Product__f_stock <= $n(p).Lstocktani_model_Product__f_minStock)) {
+            var $x_1 = true;
             break _return;
           }
           these = $as_sci_List($n(these).tail__O());
         }
-        var $x_1 = $m_s_None$();
-      }
-    }
-    $x_2.Lstocktani_Main$__f_currentUser = $x_1;
-    var $x_4 = $m_Lstocktani_Main$();
-    var this$3 = $n($m_Lstocktani_Main$().Lstocktani_Main$__f_currentUser);
-    if ((!this$3.isEmpty__Z())) {
-      var this$4 = $n($m_Lstocktani_Main$().Lstocktani_Main$__f_products);
-      _return$1: {
-        var these$1 = this$4;
-        while ((!$n(these$1).isEmpty__Z())) {
-          var arg1$2 = $n(these$1).head__O();
-          var p = $as_Lstocktani_model_Product(arg1$2);
-          if (($n(p).Lstocktani_model_Product__f_stock <= $n(p).Lstocktani_model_Product__f_minStock)) {
-            var $x_3 = true;
-            break _return$1;
-          }
-          these$1 = $as_sci_List($n(these$1).tail__O());
-        }
-        var $x_3 = false;
+        var $x_1 = false;
       }
     } else {
-      var $x_3 = false;
+      var $x_1 = false;
     }
-    $x_4.Lstocktani_Main$__f_showNotificationPopup = $x_3;
+    $x_2.Lstocktani_Main$__f_showNotificationPopup = $x_1;
     $p_Lstocktani_Main$__renderApp__V($m_Lstocktani_Main$());
   });
 });
@@ -8009,35 +8212,6 @@ $c_Lstocktani_core_BusinessLogic$.prototype.calculateBulkDiscount__I__sci_List__
       }
     }
     throw new $c_s_MatchError(x14);
-  }
-});
-$c_Lstocktani_core_BusinessLogic$.prototype.authenticate__T__T__sci_List__s_util_Either = (function(username, password, users) {
-  var cleanUser = $f_T__trim__T($n(username));
-  var this$1 = $n(cleanUser);
-  if ((this$1 === "")) {
-    var $x_1 = true;
-  } else {
-    var this$2 = $n(password);
-    var $x_1 = (this$2 === "");
-  }
-  if ($x_1) {
-    return new $c_s_util_Left("Username dan password wajib diisi!");
-  } else {
-    var this$4 = $n(users);
-    _return: {
-      var these = this$4;
-      while ((!$n(these).isEmpty__Z())) {
-        var arg1 = $n(these).head__O();
-        var u = $as_Lstocktani_model_UserAccount(arg1);
-        if ((($n(u).Lstocktani_model_UserAccount__f_username === cleanUser) && ($n(u).Lstocktani_model_UserAccount__f_password === password))) {
-          var this$5 = new $c_s_Some($n(these).head__O());
-          break _return;
-        }
-        these = $as_sci_List($n(these).tail__O());
-      }
-      var this$5 = $m_s_None$();
-    }
-    return (this$5.isEmpty__Z() ? new $c_s_util_Left("Username atau password salah!") : new $c_s_util_Right(this$5.get__O()));
   }
 });
 var $d_Lstocktani_core_BusinessLogic$ = new $TypeData().initClass($c_Lstocktani_core_BusinessLogic$, "stocktani.core.BusinessLogic$", ({
