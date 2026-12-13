@@ -1,47 +1,130 @@
-# StockTani - Sistem Manajemen Stok Pupuk
+# StockTani — Manajemen Stok Pupuk
 
-Aplikasi manajemen stok pupuk dengan frontend **Scala.js** dan backend **Python (Flask + SQLite)**.
+Aplikasi web manajemen stok pupuk berbasis Scala.js (Laminar) + Flask/SQLite.
 
 ---
 
 ## Prasyarat
-- **Python 3.10+**
-- **Java (JDK) & sbt** *(opsional, hanya dibutuhkan jika kamu mengedit kode `.scala`)*
+
+Pastikan sudah terinstall:
+
+- **Java** (JDK 11+) — untuk menjalankan sbt
+- **sbt** — build tool Scala
+- **Python 3** — untuk backend Flask
+- **VS Code** + ekstensi **Live Server** (ritwickdey.LiveServer)
 
 ---
 
-## Cara Menjalankan (Pertama Kali Clone / Pull)
+## Cara Menjalankan
 
-### 1. Jalankan Backend (Python + SQLite)
-Buka terminal di folder utama `stocktani`, lalu jalankan perintah berikut:
+### 1. Install dependency Python (sekali saja)
 
-```powershell
+Buka terminal di folder `stocktani/backend/`:
+
+```bash
 cd backend
-python -m venv venv
-.\venv\Scripts\python.exe -m pip install -r requirements.txt
-.\venv\Scripts\python.exe app.py
+pip install -r requirement.txt
 ```
 
-Jika berhasil, akan muncul pesan:
-`Running on http://127.0.0.1:5000`
+---
 
-Database `backend/stocktani.db` akan otomatis dibuat saat server pertama kali dijalankan. **Biarkan terminal ini tetap menyala** selama menggunakan aplikasi.
+### 2. Jalankan Backend (Flask)
+
+Buka terminal baru, jalankan dari folder `stocktani/`:
+
+```bash
+cd backend
+python app.py
+```
+
+Backend berjalan di `http://127.0.0.1:5000`. Biarkan terminal ini tetap terbuka.
 
 ---
 
-### 2. Buka Frontend (Web)
-1. Buka file `Index.html` di browser (bisa klik dua kali `Index.html` atau buka lewat ekstensi *Live Server* di VS Code).
-2. Login menggunakan akun default:
-   - **Username:** `owner`
-   - **Password:** `stocktani123`
-3. Jika saat pertama kali dibuka daftar produk masih kosong, klik tombol **Reset Data** di pojok kanan atas untuk mengisi data contoh awal ke database SQLite.
+### 3. Build Frontend (Scala.js)
 
----
+Buka terminal baru di folder `stocktani/`, jalankan:
 
-## Jika Mengubah Kode Scala (`Main.scala` / `src/`)
-Setiap kali selesai mengedit file `.scala`, compile ulang agar `main.js` ter-update:
-
-```powershell
+```bash
 sbt fastLinkJS
 ```
-Lalu refresh `Index.html` di browser.
+
+Tunggu hingga muncul `[success]`. Proses ini otomatis meng-copy hasil build ke `js/main.js`.
+
+> Setiap kali ada perubahan kode Scala, ulangi langkah ini.
+
+---
+
+### 4. Jalankan Frontend (Live Server)
+
+Di VS Code:
+
+1. Klik kanan file `Index.html` di Explorer
+2. Pilih **"Open with Live Server"**
+3. Browser otomatis membuka `http://127.0.0.1:5500/Index.html`
+
+---
+
+## Login
+
+| Role  | Username | Password     |
+|-------|----------|--------------|
+| Owner | `owner`  | `stocktani123` |
+| Kasir | `kasir1` | `kasir123`   |
+
+---
+
+## Fitur
+
+| Halaman | Deskripsi | Akses |
+|---------|-----------|-------|
+| Produk  | Inventaris pupuk, tambah/hapus produk, filter & cari | Semua |
+| Mutasi  | Catat stok masuk & keluar | Semua |
+| Diskon  | Rekomendasi diskon berdasarkan kadaluarsa & kuantitas | Semua |
+| Laba    | Estimasi laba & nilai aset gudang | Owner |
+| Akun    | Kelola akun pengguna | Owner |
+
+---
+
+## Struktur Project
+
+```
+stocktani/
+├── Index.html                        ← entry point frontend
+├── js/main.js                        ← hasil build Scala.js (auto-generated)
+├── Main.scala                        ← entry point Scala
+├── build.sbt                         ← konfigurasi build
+├── backend/
+│   ├── app.py                        ← Flask API server
+│   └── requirement.txt
+└── src/main/scala/stocktani/
+    ├── model/Models.scala
+    ├── state/AppState.scala
+    ├── api/ApiClient.scala
+    ├── router/Router.scala
+    ├── core/BusinessLogic.scala
+    ├── components/
+    │   ├── NavBar.scala
+    │   └── NotifModal.scala
+    └── pages/
+        ├── LoginPage.scala
+        ├── ProdukPage.scala
+        ├── MutasiPage.scala
+        ├── DiskonPage.scala
+        ├── LabaPage.scala
+        └── AkunPage.scala
+```
+
+---
+
+## Troubleshooting
+
+**Halaman hanya menampilkan "Memuat StockTani..."**
+→ Pastikan sudah menjalankan `sbt fastLinkJS` dan file `js/main.js` ada.
+→ Ketik ulang URL di address bar (jangan hanya refresh) untuk hindari cache browser.
+
+**Login gagal / tombol tidak bereaksi**
+→ Pastikan backend (`python app.py`) sudah berjalan di port 5000.
+
+**`sbt fastLinkJS` error**
+→ Pastikan Java dan sbt sudah terinstall. Cek dengan `java -version` dan `sbt --version`.
