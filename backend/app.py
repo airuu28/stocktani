@@ -4,7 +4,18 @@ from werkzeug.security import generate_password_hash, check_password_hash
 import sqlite3
 
 app = Flask(__name__)
-CORS(app)
+CORS(app, resources={r"/api/*": {"origins": "*"}}, supports_credentials=False)
+
+@app.after_request
+def add_cors_headers(response):
+    response.headers["Access-Control-Allow-Origin"]  = "*"
+    response.headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization"
+    response.headers["Access-Control-Allow-Methods"] = "GET, POST, PUT, DELETE, OPTIONS"
+    return response
+
+@app.route("/api/<path:path>", methods=["OPTIONS"])
+def handle_options(path):
+    return "", 204
 
 DB_FILE = "stocktani.db"
 
@@ -176,7 +187,7 @@ def get_mutations():
 @app.route("/api/mutations", methods=["POST"])
 def add_mutation():
     m = request.get_json() or {}
-    required = ["id", "productId", "type", "quantity", "date"]
+    required = ["productId", "type", "quantity", "date"]
     missing  = [k for k in required if k not in m]
     if missing:
         return jsonify({"ok": False, "message": f"Field wajib: {', '.join(missing)}"}), 400
@@ -198,9 +209,12 @@ def add_mutation():
     else:
         new_stock = prod["stock"] + qty
 
+    # Auto-generate id kalau tidak ada
+    mut_id = m.get("id") or f"M-{int(conn.execute('SELECT COUNT(*) FROM mutations').fetchone()[0]) + 1}"
+
     conn.execute(
         "INSERT INTO mutations (id, productId, type, quantity, date, note) VALUES (?,?,?,?,?,?)",
-        (m["id"], m["productId"], m["type"], qty, m["date"], m.get("note", ""))
+        (mut_id, m["productId"], m["type"], qty, m["date"], m.get("note", ""))
     )
     conn.execute("UPDATE products SET stock = ? WHERE id = ?", (new_stock, m["productId"]))
     conn.commit()
