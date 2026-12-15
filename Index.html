@@ -443,6 +443,31 @@ input, select, textarea { font-family: inherit; }
 
 .card-body { padding: 1.25rem; }
 
+/* ── Page stack (1 kolom penuh) ────────────────────────────────────────────── */
+
+.page-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* ── Horizontal form row ───────────────────────────────────────────────────── */
+
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  align-items: flex-end;
+}
+
+.form-row .field-group { margin-bottom: 0; }
+
+.field-sm  { flex: 0 0 100px; min-width: 90px; }
+.field-md  { flex: 1 1 150px; min-width: 130px; }
+.field-lg  { flex: 2 1 220px; min-width: 180px; }
+
+.form-action label { visibility: hidden; }
+
 /* ── Layout helpers ────────────────────────────────────────────────────────── */
 
 .page-grid-2 {

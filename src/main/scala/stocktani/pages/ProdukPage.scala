@@ -14,14 +14,13 @@ object ProdukPage:
 
   def apply(): Element =
     div(
-      cls := "page-grid-2",
+      cls := "page-stack",
 
       // ── Add form (Owner only) ─────────────────────────────────────────────
       child <-- AppState.isOwner.map { owner =>
         if !owner then
           div(
             cls := "info-banner",
-            span(cls := "info-icon", "ℹ️"),
             div(
               b("Mode Kasir"), " — Anda dapat memantau stok dan mencatat mutasi. ",
               "Hubungi Owner untuk perubahan data produk."
@@ -32,7 +31,7 @@ object ProdukPage:
 
       // ── Inventory table ───────────────────────────────────────────────────
       div(
-        cls := "card full-span",
+        cls := "card",
         div(
           cls := "card-header",
           h3(cls := "card-title", "Inventaris Pupuk"),
@@ -42,7 +41,7 @@ object ProdukPage:
             cls := "table-controls",
             div(
               cls := "filter-tabs",
-              List("SEMUA" -> "Semua", "MENIPIS" -> "Menipis ⚠", "HABIS" -> "Habis 🚫", "AMAN" -> "Aman ✅").map { case (key, label) =>
+              List("SEMUA" -> "Semua", "MENIPIS" -> "Menipis", "HABIS" -> "Habis", "AMAN" -> "Aman").map { case (key, label) =>
                 button(
                   cls := "filter-tab",
                   cls <-- AppState.productFilter.signal.map(f => if f == key then "active" else ""),
@@ -160,45 +159,58 @@ object ProdukPage:
                 }
           },
 
-          div(cls := "field-group",
-            label("ID (Auto)"),
-            child <-- AppState.products.signal.map { ps =>
-              input(cls := "field-input readonly", typ := "text", readOnly := true,
-                value := BusinessLogic.generateNextProductId(ps))
-            }
-          ),
-          div(cls := "field-group", label("Nama Pupuk & Bobot"),
-            input(idAttr := "pf-name", cls := "field-input", typ := "text", placeholder := "Contoh: Urea 50kg")
-          ),
-          div(cls := "field-group", label("Kategori"),
-            select(idAttr := "pf-cat", cls := "field-select",
-              option(value := "Urea", "Urea"),
-              option(value := "NPK", "NPK"),
-              option(value := "Organik", "Organik"),
-              option(value := "Hayati", "Hayati"),
-              option(value := "Fosfat", "Fosfat")
+          // Baris 1: ID + Nama + Kategori
+          div(cls := "form-row",
+            div(cls := "field-group field-sm",
+              label("ID (Auto)"),
+              child <-- AppState.products.signal.map { ps =>
+                input(cls := "field-input readonly", typ := "text", readOnly := true,
+                  value := BusinessLogic.generateNextProductId(ps))
+              }
+            ),
+            div(cls := "field-group field-lg",
+              label("Nama Pupuk & Bobot"),
+              input(idAttr := "pf-name", cls := "field-input", typ := "text", placeholder := "Contoh: Urea Petrokimia 50kg")
+            ),
+            div(cls := "field-group field-md",
+              label("Kategori"),
+              select(idAttr := "pf-cat", cls := "field-select",
+                option(value := "Urea", "Urea"),
+                option(value := "NPK", "NPK"),
+                option(value := "Organik", "Organik"),
+                option(value := "Hayati", "Hayati"),
+                option(value := "Fosfat", "Fosfat")
+              )
             )
           ),
-          div(cls := "field-row-2",
-            div(cls := "field-group", label("Stok Awal"),
+
+          // Baris 2: Stok + Min + Harga Beli + Harga Jual + Kadaluarsa + Tombol
+          div(cls := "form-row",
+            div(cls := "field-group field-sm",
+              label("Stok Awal"),
               input(idAttr := "pf-stock", cls := "field-input", typ := "number", defaultValue := "10")
             ),
-            div(cls := "field-group", label("Batas Min"),
+            div(cls := "field-group field-sm",
+              label("Batas Min"),
               input(idAttr := "pf-min", cls := "field-input", typ := "number", defaultValue := "5")
-            )
-          ),
-          div(cls := "field-row-2",
-            div(cls := "field-group", label("Harga Beli (Rp)"),
+            ),
+            div(cls := "field-group field-md",
+              label("Harga Beli (Rp)"),
               input(idAttr := "pf-buy", cls := "field-input", typ := "number", defaultValue := "50000")
             ),
-            div(cls := "field-group", label("Harga Jual (Rp)"),
+            div(cls := "field-group field-md",
+              label("Harga Jual (Rp)"),
               input(idAttr := "pf-sell", cls := "field-input", typ := "number", defaultValue := "65000")
+            ),
+            div(cls := "field-group field-md",
+              label("Tanggal Kadaluarsa"),
+              input(idAttr := "pf-exp", cls := "field-input", typ := "date", defaultValue := "2027-01-01")
+            ),
+            div(cls := "field-group field-sm form-action",
+              label(" "),
+              button(cls := "btn-primary w-full", typ := "submit", "Simpan")
             )
-          ),
-          div(cls := "field-group", label("Tanggal Kadaluarsa"),
-            input(idAttr := "pf-exp", cls := "field-input", typ := "date", defaultValue := "2027-01-01")
-          ),
-          button(cls := "btn-primary w-full mt-2", typ := "submit", "Simpan Produk")
+          )
         )
       )
     )
