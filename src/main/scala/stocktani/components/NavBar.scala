@@ -7,14 +7,14 @@ import stocktani.router.{router as appRouter, LoginPage, ProdukPage, MutasiPage,
 
 object NavBar:
 
-  private case class NavItem(label: String, icon: String, page: Page, ownerOnly: Boolean = false)
+  private case class NavItem(label: String, page: Page, ownerOnly: Boolean = false)
 
   private val navItems = List(
-    NavItem("Produk",  "📦", ProdukPage),
-    NavItem("Mutasi",  "🔄", MutasiPage),
-    NavItem("Diskon",  "🏷️", DiskonPage),
-    NavItem("Laba",    "📊", LabaPage, ownerOnly = true),
-    NavItem("Akun",    "👥", AkunPage, ownerOnly = true),
+    NavItem("Produk",  ProdukPage),
+    NavItem("Mutasi",  MutasiPage),
+    NavItem("Diskon",  DiskonPage),
+    NavItem("Laba",    LabaPage, ownerOnly = true),
+    NavItem("Akun",    AkunPage, ownerOnly = true),
   )
 
   def apply(): Element =
@@ -56,7 +56,7 @@ object NavBar:
       cls := "sidebar",
       div(
         cls := "sidebar-brand",
-        span(cls := "brand-icon", "🌾"),
+        div(cls := "sidebar-brand-icon", "ST"),
         div(
           span(cls := "brand-name", "StockTani"),
           span(cls := "brand-sub", "Manajemen Pupuk")
@@ -77,7 +77,6 @@ object NavBar:
                 },
                 onClick.preventDefault --> { _ => appRouter.pushState(item.page) },
                 href := "#",
-                span(cls := "nav-icon", item.icon),
                 span(cls := "nav-label", item.label)
               )
           }
@@ -109,7 +108,7 @@ object NavBar:
             dom.window.localStorage.removeItem("stocktani_user_info")
             appRouter.pushState(LoginPage)
           },
-          "🚪 Keluar"
+          "Keluar"
         )
       )
     )
@@ -119,9 +118,9 @@ object NavBar:
       cls := "topbar",
       child <-- appRouter.currentPageSignal.map { page =>
         val (title, sub) = page match
-          case ProdukPage => ("Inventaris Pupuk",        "Kelola & pantau stok pupuk toko")
-          case MutasiPage => ("Mutasi Stok",             "Catat arus masuk & keluar barang")
-          case DiskonPage => ("Rekomendasi Diskon",      "Evaluasi harga berdasarkan kadaluarsa & kuantitas")
+          case ProdukPage => ("Inventaris Pupuk",        "Kelola dan pantau stok pupuk toko")
+          case MutasiPage => ("Mutasi Stok",             "Catat arus masuk dan keluar barang")
+          case DiskonPage => ("Rekomendasi Diskon",      "Evaluasi harga berdasarkan kadaluarsa dan kuantitas")
           case LabaPage   => ("Estimasi Laba",           "Kalkulasi keuangan gudang")
           case AkunPage   => ("Kelola Akun",             "Manajemen pengguna sistem")
           case _          => ("",                        "")
@@ -135,7 +134,7 @@ object NavBar:
         button(
           cls := "notif-btn",
           onClick --> { _ => AppState.showNotifModal.set(true) },
-          span(cls := "notif-icon", "🔔"),
+          "Notifikasi",
           child <-- AppState.alertCount.map { n =>
             if n > 0 then span(cls := "notif-badge", n.toString) else emptyNode
           }

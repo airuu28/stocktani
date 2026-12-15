@@ -18,7 +18,7 @@ object AkunPage:
       // ── Add user form ─────────────────────────────────────────────────────
       div(
         cls := "card",
-        div(cls := "card-header", h3(cls := "card-title", "👤 Tambah Akun Baru")),
+        div(cls := "card-header", h3(cls := "card-title", "Tambah Akun Baru")),
         div(
           cls := "card-body",
           child <-- formError.signal.map(e => if e.isEmpty then span() else div(cls := "alert-error small", e)),
@@ -65,7 +65,7 @@ object AkunPage:
       // ── Users table ───────────────────────────────────────────────────────
       div(
         cls := "card",
-        div(cls := "card-header", h3(cls := "card-title", "👥 Daftar Pengguna")),
+        div(cls := "card-header", h3(cls := "card-title", "Daftar Pengguna")),
         div(
           cls := "table-wrapper",
           table(

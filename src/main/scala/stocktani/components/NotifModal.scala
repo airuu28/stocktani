@@ -17,13 +17,12 @@ object NotifModal:
         div(
           cls := "modal-header",
           div(
-            span(cls := "modal-icon", "🔔"),
             div(
               h3("Peringatan Stok"),
               p(cls := "modal-sub", "Produk yang perlu segera ditangani")
             )
           ),
-          button(cls := "modal-close", onClick --> { _ => AppState.showNotifModal.set(false) }, "✕")
+          button(cls := "modal-close", onClick --> { _ => AppState.showNotifModal.set(false) }, "x")
         ),
 
         div(
@@ -33,7 +32,7 @@ object NotifModal:
             if list.isEmpty then span()
             else div(
               cls := "notif-section",
-              div(cls := "notif-section-title danger", "🚨 Stok Habis"),
+              div(cls := "notif-section-title danger", "Stok Habis"),
               list.map { p =>
                 div(cls := "notif-item danger",
                   div(cls := "notif-item-name", p.name),
@@ -47,7 +46,7 @@ object NotifModal:
             if list.isEmpty then span()
             else div(
               cls := "notif-section",
-              div(cls := "notif-section-title warn", "⚠️ Stok Menipis"),
+              div(cls := "notif-section-title warn", "Stok Menipis"),
               list.map { p =>
                 div(cls := "notif-item warn",
                   div(cls := "notif-item-name", p.name),
@@ -60,7 +59,6 @@ object NotifModal:
           child <-- AppState.alertCount.map { n =>
             if n == 0 then
               div(cls := "notif-empty",
-                span("✅"),
                 p("Semua stok dalam kondisi aman.")
               )
             else span()

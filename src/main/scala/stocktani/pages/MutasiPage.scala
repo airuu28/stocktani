@@ -17,7 +17,7 @@ object MutasiPage:
       // ── Form ──────────────────────────────────────────────────────────────
       div(
         cls := "card",
-        div(cls := "card-header", h3(cls := "card-title", "📝 Catat Arus Barang")),
+        div(cls := "card-header", h3(cls := "card-title", "Catat Arus Barang")),
         div(
           cls := "card-body",
           form(
@@ -50,8 +50,8 @@ object MutasiPage:
             ),
             div(cls := "field-group", label("Jenis Arus"),
               select(idAttr := "mf-type", cls := "field-select",
-                option(value := "IN",  "📥 Barang Masuk (Kulakan)"),
-                option(value := "OUT", "📤 Barang Keluar (Penjualan)")
+                option(value := "IN",  "Barang Masuk (Kulakan)"),
+                option(value := "OUT", "Barang Keluar (Penjualan)")
               )
             ),
             div(cls := "field-row-2",
@@ -73,7 +73,7 @@ object MutasiPage:
       // ── History ───────────────────────────────────────────────────────────
       div(
         cls := "card",
-        div(cls := "card-header", h3(cls := "card-title", "📜 Riwayat Mutasi")),
+        div(cls := "card-header", h3(cls := "card-title", "Riwayat Mutasi")),
         div(
           cls := "table-wrapper",
           table(
@@ -91,8 +91,8 @@ object MutasiPage:
                     ms.map { m =>
                       val nama = ps.find(_.id == m.productId).map(_.name).getOrElse(m.productId)
                       val (badgeCls, badgeText) =
-                        if m.mutationType == MutationType.In then ("badge-in", "📥 Masuk")
-                        else ("badge-out", "📤 Keluar")
+                        if m.mutationType == MutationType.In then ("badge-in", "Masuk")
+                        else ("badge-out", "Keluar")
                       tr(
                         td(span(cls := "id-badge small", m.id)),
                         td(m.date),

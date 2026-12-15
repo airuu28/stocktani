@@ -18,7 +18,7 @@ object DiskonPage:
 
       div(
         cls := "card",
-        div(cls := "card-header", h3(cls := "card-title", "🏷️ Tabel Evaluasi Diskon")),
+        div(cls := "card-header", h3(cls := "card-title", "Tabel Evaluasi Diskon")),
         div(
           cls := "table-wrapper",
           table(

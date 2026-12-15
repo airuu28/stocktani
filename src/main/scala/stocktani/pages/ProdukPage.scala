@@ -132,7 +132,7 @@ object ProdukPage:
   private def addForm(): Element =
     div(
       cls := "card",
-      div(cls := "card-header", h3(cls := "card-title", "➕ Tambah Pupuk Baru")),
+      div(cls := "card-header", h3(cls := "card-title", "Tambah Pupuk Baru")),
       div(
         cls := "card-body",
         child <-- formError.signal.map { e =>

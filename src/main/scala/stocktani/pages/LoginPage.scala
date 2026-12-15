@@ -21,7 +21,7 @@ object LoginPage:
         cls := "login-card",
         div(
           cls := "login-header",
-          div(cls := "login-logo", "🌾"),
+          div(cls := "login-logo-text", "ST"),
           h1("StockTani"),
           p("Sistem Manajemen Stok Pupuk")
         ),

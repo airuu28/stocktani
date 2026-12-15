@@ -19,10 +19,10 @@ object LabaPage:
           // ── KPI Cards ──────────────────────────────────────────────────────
           div(
             cls := "kpi-grid",
-            kpiCard("💰 Modal Gudang",    formatRp(modal),      "Total nilai beli semua stok",         "kpi-blue"),
-            kpiCard("📈 Proyeksi Omset",  formatRp(omset),      "Jika semua stok terjual harga penuh",  "kpi-purple"),
-            kpiCard("📊 Laba Kotor",      formatRp(labaKotor),  "Omset dikurangi modal pembelian",      "kpi-orange"),
-            kpiCard("✅ Laba Bersih Est.", formatRp(labaBersih), "Setelah ops. Rp 500rb & pajak 0,5%",  "kpi-green")
+            kpiCard("Modal Gudang",    formatRp(modal),      "Total nilai beli semua stok",         "kpi-blue"),
+            kpiCard("Proyeksi Omset",  formatRp(omset),      "Jika semua stok terjual harga penuh",  "kpi-purple"),
+            kpiCard("Laba Kotor",      formatRp(labaKotor),  "Omset dikurangi modal pembelian",      "kpi-orange"),
+            kpiCard("Laba Bersih Est.", formatRp(labaBersih), "Setelah ops. Rp 500rb dan pajak 0,5%","kpi-green")
           ),
 
           // ── Margin + per-product breakdown ──────────────────────────────
@@ -30,7 +30,7 @@ object LabaPage:
             cls := "page-grid-2 mt-4",
             div(
               cls := "card",
-              div(cls := "card-header", h3(cls := "card-title", "📐 Ringkasan Margin")),
+              div(cls := "card-header", h3(cls := "card-title", "Ringkasan Margin")),
               div(
                 cls := "card-body",
                 div(cls := "margin-display",
@@ -52,7 +52,7 @@ object LabaPage:
 
             div(
               cls := "card",
-              div(cls := "card-header", h3(cls := "card-title", "🏷️ Laba Per Produk")),
+              div(cls := "card-header", h3(cls := "card-title", "Laba Per Produk")),
               div(
                 cls := "table-wrapper",
                 table(
